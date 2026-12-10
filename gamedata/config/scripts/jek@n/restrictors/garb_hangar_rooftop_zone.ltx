@@ -1,0 +1,25 @@
+[logic]
+active                                   = sr_idle@1
+
+[sr_idle@1]
+on_info                                  = {+garb_hangar_anomaly_start} sr_idle@2
+
+[sr_idle@2]
+on_timer                                 = 5000 | sr_particle@1 %=play_snd_from_obj(8467:anomaly\emi_blowout)%
+
+[sr_particle@1]
+name                                     = anomaly2\psi_antenna
+path                                     = garb_hangar_rooftop_zone_point
+mode                                     = 2
+looped                                   = false
+on_signal                                = particle_end | sr_particle@2 %=play_snd_from_obj(8467:anomaly\emi_blowout)%
+on_info                                  = {+garb_hangar_anomaly_foto} nil
+
+[sr_particle@2]
+name                                     = anomaly2\psi_antenna
+path                                     = garb_hangar_rooftop_zone_point
+mode                                     = 2
+looped                                   = false
+on_signal                                = particle_end | sr_particle@1 %=play_snd_from_obj(8467:anomaly\emi_blowout)%
+on_info                                  = {+garb_hangar_anomaly_foto} nil
+

@@ -1,179 +1,169 @@
-local head = 0 -- ãîëîâà;
-local left_hand = 0 -- ëåâàÿ ðóêà;
-local right_hand = 0 -- ïðàâàÿ ðóêà;
-local tors = 0 -- òîðñ;
-local left_leg = 0 -- ëåâàÿ íîãà;
-local right_leg = 0 -- ïðàâàÿ íîãà;
+local head = 0 -- Ð³Ð¾Ð»Ð¾Ð²Ð°;
+local left_hand = 0 -- Ð»ÐµÐ²Ð°Ñ Ñ€ÑƒÐºÐ°;
+local right_hand = 0 -- Ð¿Ñ€Ð°Ð²Ð°Ñ Ñ€ÑƒÐºÐ°;
+local tors = 0 -- Ñ‚Ð¾Ñ€Ñ;
+local left_leg = 0 -- Ð»ÐµÐ²Ð°Ñ Ð½Ð¾Ð³Ð°;
+local right_leg = 0 -- Ð¿Ñ€Ð°Ð²Ð°Ñ Ð½Ð¾Ð³Ð°;
 
-local karma = 0 -- óäà÷à;
-local addiction = 0 -- ìîðôèíîâàÿ çàâèñèìîñòü;
-local sniping = 0 -- ñíàéïåðñêîå ìàñòåðñòâî;
-local buckshoot = 0 -- âûñòðåëû â óïîð äðîáüþ;
-local murder = 0 -- óáèéñòâà ëþäåé;
+local karma = 0 -- ÑƒÐ´Ð°Ñ‡Ð°;
+local addiction = 0 -- Ð¼Ð¾Ñ€Ñ„Ð¸Ð½Ð¾Ð²Ð°Ñ Ð·Ð°Ð²Ð¸ÑÐ¸Ð¼Ð¾ÑÑ‚ÑŒ;
+local sniping = 0 -- ÑÐ½Ð°Ð¹Ð¿ÐµÑ€ÑÐºÐ¾Ðµ Ð¼Ð°ÑÑ‚ÐµÑ€ÑÑ‚Ð²Ð¾;
+local buckshoot = 0 -- Ð²Ñ‹ÑÑ‚Ñ€ÐµÐ»Ñ‹ Ð² ÑƒÐ¿Ð¾Ñ€ Ð´Ñ€Ð¾Ð±ÑŒÑŽ;
+local murder = 0 -- ÑƒÐ±Ð¸Ð¹ÑÑ‚Ð²Ð° Ð»ÑŽÐ´ÐµÐ¹;
 
 function on_game_load()
-	head       = ogse.load_var( "head_health", 1 ) 
-	left_hand  = ogse.load_var( "left_hand_health", 1 ) 
-	right_hand = ogse.load_var( "right_hand_health", 1 )
-	tors       = ogse.load_var( "tors_health", 1 )  
-	left_leg   = ogse.load_var( "left_leg_health", 1 ) 
-	right_leg  = ogse.load_var( "right_leg_health", 1 ) 
+    head = ogse.load_var("head_health", 1)
+    left_hand = ogse.load_var("left_hand_health", 1)
+    right_hand = ogse.load_var("right_hand_health", 1)
+    tors = ogse.load_var("tors_health", 1)
+    left_leg = ogse.load_var("left_leg_health", 1)
+    right_leg = ogse.load_var("right_leg_health", 1)
 
-	karma      = ogse.load_var( "karma_cond", 1 ) 
-	addiction  = ogse.load_var( "addiction_cond", 0 ) 
-	sniping    = ogse.load_var( "sniping_cond", 0 ) 
-	buckshoot  = ogse.load_var( "buckshoot_cond", 0 ) 
-	murder	   = ogse.load_var( "murder_cond", 0 ) 
+    karma = ogse.load_var("karma_cond", 1)
+    addiction = ogse.load_var("addiction_cond", 0)
+    sniping = ogse.load_var("sniping_cond", 0)
+    buckshoot = ogse.load_var("buckshoot_cond", 0)
+    murder = ogse.load_var("murder_cond", 0)
 end
 
 function on_game_save()
-	ogse.save_var( "head_health", head )
-	ogse.save_var( "left_hand_health", left_hand )
-	ogse.save_var( "right_hand_health", right_hand )
-	ogse.save_var( "tors_health", tors )
-	ogse.save_var( "left_leg_health", left_leg )
-	ogse.save_var( "right_leg_health", right_leg )
+    ogse.save_var("head_health", head)
+    ogse.save_var("left_hand_health", left_hand)
+    ogse.save_var("right_hand_health", right_hand)
+    ogse.save_var("tors_health", tors)
+    ogse.save_var("left_leg_health", left_leg)
+    ogse.save_var("right_leg_health", right_leg)
 
-	ogse.save_var( "karma_cond", karma )
-	ogse.save_var( "addiction_cond", addiction )
-	ogse.save_var( "sniping_cond", sniping )
-	ogse.save_var( "buckshoot_cond", buckshoot )
-	ogse.save_var( "murder_cond", murder )
-end
-
-function get_head() -- ÷èòàåì èç äðóãîãî ñêðèïòà
-	return head
-end
-function set_head(val) -- èçìåíÿåì
-	head = val
-end
-function add_head(a) -- äîáàâëÿåì(îòíèìàåì) ê êàðìå íóæíóþ âåëè÷èíó
-	head = head + a
+    ogse.save_var("karma_cond", karma)
+    ogse.save_var("addiction_cond", addiction)
+    ogse.save_var("sniping_cond", sniping)
+    ogse.save_var("buckshoot_cond", buckshoot)
+    ogse.save_var("murder_cond", murder)
 end
 
-
-function get_left_hand() -- ÷èòàåì èç äðóãîãî ñêðèïòà
-	return left_hand
+function get_head() -- Ñ‡Ð¸Ñ‚Ð°ÐµÐ¼ Ð¸Ð· Ð´Ñ€ÑƒÐ³Ð¾Ð³Ð¾ ÑÐºÑ€Ð¸Ð¿Ñ‚Ð°
+    return head
 end
-function set_left_hand(val) -- èçìåíÿåì
-	left_hand = val
+function set_head(val) -- Ð¸Ð·Ð¼ÐµÐ½ÑÐµÐ¼
+    head = val
 end
-function add_left_hand(a) -- äîáàâëÿåì(îòíèìàåì) ê êàðìå íóæíóþ âåëè÷èíó
-	left_hand = left_hand + a
-end
-
-
-function get_right_hand() -- ÷èòàåì èç äðóãîãî ñêðèïòà
-	return right_hand
-end
-function set_right_hand(val) -- èçìåíÿåì
-	right_hand = val
-end
-function add_right_hand(a) -- äîáàâëÿåì(îòíèìàåì) ê êàðìå íóæíóþ âåëè÷èíó
-	right_hand = right_hand + a
+function add_head(a) -- Ð´Ð¾Ð±Ð°Ð²Ð»ÑÐµÐ¼(Ð¾Ñ‚Ð½Ð¸Ð¼Ð°ÐµÐ¼) Ðº ÐºÐ°Ñ€Ð¼Ðµ Ð½ÑƒÐ¶Ð½ÑƒÑŽ Ð²ÐµÐ»Ð¸Ñ‡Ð¸Ð½Ñƒ
+    head = head + a
 end
 
-
-function get_tors() -- ÷èòàåì èç äðóãîãî ñêðèïòà
-	return tors
+function get_left_hand() -- Ñ‡Ð¸Ñ‚Ð°ÐµÐ¼ Ð¸Ð· Ð´Ñ€ÑƒÐ³Ð¾Ð³Ð¾ ÑÐºÑ€Ð¸Ð¿Ñ‚Ð°
+    return left_hand
 end
-function set_tors(val) -- èçìåíÿåì
-	tors = val
+function set_left_hand(val) -- Ð¸Ð·Ð¼ÐµÐ½ÑÐµÐ¼
+    left_hand = val
 end
-function add_tors(a) -- äîáàâëÿåì(îòíèìàåì) ê êàðìå íóæíóþ âåëè÷èíó
-	tors = tors + a
-end
-
-
-function get_left_leg() -- ÷èòàåì èç äðóãîãî ñêðèïòà
-	return left_leg
-end
-function set_left_leg(val) -- èçìåíÿåì
-	left_leg = val
-end
-function add_left_leg(a) -- äîáàâëÿåì(îòíèìàåì) ê êàðìå íóæíóþ âåëè÷èíó
-	left_leg = left_leg + a
+function add_left_hand(a) -- Ð´Ð¾Ð±Ð°Ð²Ð»ÑÐµÐ¼(Ð¾Ñ‚Ð½Ð¸Ð¼Ð°ÐµÐ¼) Ðº ÐºÐ°Ñ€Ð¼Ðµ Ð½ÑƒÐ¶Ð½ÑƒÑŽ Ð²ÐµÐ»Ð¸Ñ‡Ð¸Ð½Ñƒ
+    left_hand = left_hand + a
 end
 
-
-function get_right_leg() -- ÷èòàåì èç äðóãîãî ñêðèïòà
-	return right_leg
+function get_right_hand() -- Ñ‡Ð¸Ñ‚Ð°ÐµÐ¼ Ð¸Ð· Ð´Ñ€ÑƒÐ³Ð¾Ð³Ð¾ ÑÐºÑ€Ð¸Ð¿Ñ‚Ð°
+    return right_hand
 end
-function set_right_leg(val) -- èçìåíÿåì
-	right_leg = val
+function set_right_hand(val) -- Ð¸Ð·Ð¼ÐµÐ½ÑÐµÐ¼
+    right_hand = val
 end
-function add_right_leg(a) -- äîáàâëÿåì(îòíèìàåì) ê êàðìå íóæíóþ âåëè÷èíó
-	right_leg = right_leg + a
-end
-
-
-function get_karma() -- ÷èòàåì èç äðóãîãî ñêðèïòà
-	return karma
-end
-function set_karma(val) -- èçìåíÿåì
-	karma = val
-end
-function add_karma(a) -- äîáàâëÿåì(îòíèìàåì) ê êàðìå íóæíóþ âåëè÷èíó
-	karma = karma + a
+function add_right_hand(a) -- Ð´Ð¾Ð±Ð°Ð²Ð»ÑÐµÐ¼(Ð¾Ñ‚Ð½Ð¸Ð¼Ð°ÐµÐ¼) Ðº ÐºÐ°Ñ€Ð¼Ðµ Ð½ÑƒÐ¶Ð½ÑƒÑŽ Ð²ÐµÐ»Ð¸Ñ‡Ð¸Ð½Ñƒ
+    right_hand = right_hand + a
 end
 
+function get_tors() -- Ñ‡Ð¸Ñ‚Ð°ÐµÐ¼ Ð¸Ð· Ð´Ñ€ÑƒÐ³Ð¾Ð³Ð¾ ÑÐºÑ€Ð¸Ð¿Ñ‚Ð°
+    return tors
+end
+function set_tors(val) -- Ð¸Ð·Ð¼ÐµÐ½ÑÐµÐ¼
+    tors = val
+end
+function add_tors(a) -- Ð´Ð¾Ð±Ð°Ð²Ð»ÑÐµÐ¼(Ð¾Ñ‚Ð½Ð¸Ð¼Ð°ÐµÐ¼) Ðº ÐºÐ°Ñ€Ð¼Ðµ Ð½ÑƒÐ¶Ð½ÑƒÑŽ Ð²ÐµÐ»Ð¸Ñ‡Ð¸Ð½Ñƒ
+    tors = tors + a
+end
+
+function get_left_leg() -- Ñ‡Ð¸Ñ‚Ð°ÐµÐ¼ Ð¸Ð· Ð´Ñ€ÑƒÐ³Ð¾Ð³Ð¾ ÑÐºÑ€Ð¸Ð¿Ñ‚Ð°
+    return left_leg
+end
+function set_left_leg(val) -- Ð¸Ð·Ð¼ÐµÐ½ÑÐµÐ¼
+    left_leg = val
+end
+function add_left_leg(a) -- Ð´Ð¾Ð±Ð°Ð²Ð»ÑÐµÐ¼(Ð¾Ñ‚Ð½Ð¸Ð¼Ð°ÐµÐ¼) Ðº ÐºÐ°Ñ€Ð¼Ðµ Ð½ÑƒÐ¶Ð½ÑƒÑŽ Ð²ÐµÐ»Ð¸Ñ‡Ð¸Ð½Ñƒ
+    left_leg = left_leg + a
+end
+
+function get_right_leg() -- Ñ‡Ð¸Ñ‚Ð°ÐµÐ¼ Ð¸Ð· Ð´Ñ€ÑƒÐ³Ð¾Ð³Ð¾ ÑÐºÑ€Ð¸Ð¿Ñ‚Ð°
+    return right_leg
+end
+function set_right_leg(val) -- Ð¸Ð·Ð¼ÐµÐ½ÑÐµÐ¼
+    right_leg = val
+end
+function add_right_leg(a) -- Ð´Ð¾Ð±Ð°Ð²Ð»ÑÐµÐ¼(Ð¾Ñ‚Ð½Ð¸Ð¼Ð°ÐµÐ¼) Ðº ÐºÐ°Ñ€Ð¼Ðµ Ð½ÑƒÐ¶Ð½ÑƒÑŽ Ð²ÐµÐ»Ð¸Ñ‡Ð¸Ð½Ñƒ
+    right_leg = right_leg + a
+end
+
+function get_karma() -- Ñ‡Ð¸Ñ‚Ð°ÐµÐ¼ Ð¸Ð· Ð´Ñ€ÑƒÐ³Ð¾Ð³Ð¾ ÑÐºÑ€Ð¸Ð¿Ñ‚Ð°
+    return karma
+end
+function set_karma(val) -- Ð¸Ð·Ð¼ÐµÐ½ÑÐµÐ¼
+    karma = val
+end
+function add_karma(a) -- Ð´Ð¾Ð±Ð°Ð²Ð»ÑÐµÐ¼(Ð¾Ñ‚Ð½Ð¸Ð¼Ð°ÐµÐ¼) Ðº ÐºÐ°Ñ€Ð¼Ðµ Ð½ÑƒÐ¶Ð½ÑƒÑŽ Ð²ÐµÐ»Ð¸Ñ‡Ð¸Ð½Ñƒ
+    karma = karma + a
+end
 
 function get_addiction()
-	return addiction
+    return addiction
 end
 function set_addiction(val)
-	addiction = val
+    addiction = val
 end
 function add_addiction(a)
-	addiction = addiction + a
+    addiction = addiction + a
 end
-
 
 function get_sniping()
-	return sniping
+    return sniping
 end
 function set_sniping(val)
-	sniping = val
+    sniping = val
 end
 function add_sniping(a)
-	sniping = sniping + a
+    sniping = sniping + a
 end
-
 
 function get_buckshoot()
-	return buckshoot
+    return buckshoot
 end
 function set_buckshoot(val)
-	buckshoot = val
+    buckshoot = val
 end
 function add_buckshoot(a)
-	buckshoot = buckshoot + a
+    buckshoot = buckshoot + a
 end
-
 
 function get_murder()
-	return murder
+    return murder
 end
 function set_murder(val)
-	murder = val
+    murder = val
 end
 function add_murder(a)
-	murder = murder + a
+    murder = murder + a
 end
 
 function on_chahge()
-	-- çàïóñêàåì ýôôåêòû ïðè äîñòèæåíèè êàêèõ-òî çíà÷åíèé
+    -- Ð·Ð°Ð¿ÑƒÑÐºÐ°ÐµÐ¼ ÑÑ„Ñ„ÐµÐºÑ‚Ñ‹ Ð¿Ñ€Ð¸ Ð´Ð¾ÑÑ‚Ð¸Ð¶ÐµÐ½Ð¸Ð¸ ÐºÐ°ÐºÐ¸Ñ…-Ñ‚Ð¾ Ð·Ð½Ð°Ñ‡ÐµÐ½Ð¸Ð¹
 
-	if addiction >0.5 then
-		get_hud():AddCustomStatic("addiction",true) 
-		if db.actor:dont_has_info("narko_addiction") then
-			db.actor:give_info_portion ("narko_addiction")
-		end
-	end
-	if addiction<=0.5 then
-		get_hud():RemoveCustomStatic("addiction",true)
-		if has_alife_info("narko_addiction") then
-			db.actor:disable_info_portion("narko_addiction")
-		end
-	end
+    if addiction > 0.5 then
+        get_hud():AddCustomStatic("addiction", true)
+        if db.actor:dont_has_info("narko_addiction") then
+            db.actor:give_info_portion("narko_addiction")
+        end
+    end
+    if addiction <= 0.5 then
+        get_hud():RemoveCustomStatic("addiction", true)
+        if has_alife_info("narko_addiction") then
+            db.actor:disable_info_portion("narko_addiction")
+        end
+    end
 end

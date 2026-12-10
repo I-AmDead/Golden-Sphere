@@ -1,0 +1,10 @@
+[collide]
+ignore_static
+
+[logic]
+active                                   = ph_idle
+
+[ph_idle]
+tips                                     = x18tubebox_use
+on_use                                   = {=actor_has_item(wrench1) +x18_tubezone3work} nil %=play_snd(interface\inv_attach_addon) +x18tubebox3_on%
+

@@ -1,0 +1,42 @@
+<notebook_spiral>
+    <corpus x="250" y="250" width="550" height="550" stretch="1">
+        <texture>ui\notebook\notebook_corpus</texture>
+    </corpus>
+
+    <art_name x="480" y="305" width="370" height="35">
+        <text x="0" y="0" r="225" g="218" b="118" font="letterica18">Спираль</text>
+    </art_name>
+
+    <art_icon x="430" y="340" width="155" height="135" stretch="1">
+        <texture>ui\notebook\icon_art_spiral</texture>
+    </art_icon>
+
+    <description1 x="330" y="480" width="370" height="35">
+        <text x="0" y="0" r="225" g="218" b="118" font="arial_14">Артефакт "неопределенной" группы. Похож на закрученную спираль,</text>
+    </description1>
+
+    <description2 x="330" y="500" width="370" height="35">
+        <text x="0" y="0" r="225" g="218" b="118" font="arial_14">отсюда и название. Состоит из странного материала, похожего на гипс</text>
+    </description2>
+
+    <description3 x="330" y="520" width="370" height="35">
+        <text x="0" y="0" r="225" g="218" b="118" font="arial_14">или мрамор. Благотворно влияет на здоровье, однако размягчает плоть</text>
+    </description3>
+
+    <description4 x="330" y="540" width="370" height="35">
+        <text x="0" y="0" r="225" g="218" b="118" font="arial_14">и повышает уязвимость от пуль и осколков. Часто встречающийся арте-</text>
+    </description4>
+
+    <description5 x="330" y="560" width="370" height="35">
+        <text x="0" y="0" r="225" g="218" b="118" font="arial_14">факт. Рождается в Аномальной зоне 6 (Склады).</text>
+    </description5>
+
+    <btn_1 x="330" y="595" width="70" height="20">
+        <texture_e>ui\notebook\notebook_file</texture_e>
+        <text x="0" y="0" r="225" g="118" b="118" font="letterica16"> Назад </text>
+    </btn_1>
+
+    <btn_quit x="690" y="610" width="18" height="18">
+        <text x="0" y="0" r="225" g="58" b="58" font="letterica16">OFF</text>
+    </btn_quit>
+</notebook_spiral>

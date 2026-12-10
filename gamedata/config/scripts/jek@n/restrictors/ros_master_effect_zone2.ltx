@@ -1,0 +1,10 @@
+[logic]
+active                                   = {+ros_blaster_dead} nil, sr_idle@1
+
+[sr_idle@1]
+on_info                                  = {+ros_blaster_dead} nil
+on_info2                                 = {=actor_see_ros_master} %=ros_master_psy_hit%
+
+[sr_idle@2]
+on_info                                  = {+ros_blaster_dead} nil
+on_info2                                 = {=actor_see_ros_blaster} %=ros_master_psy_hit%

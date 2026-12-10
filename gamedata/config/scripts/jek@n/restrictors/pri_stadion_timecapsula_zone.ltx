@@ -1,0 +1,9 @@
+[logic]
+active                                   = sr_idle@1
+
+[sr_idle@1]
+on_info                                  = {+pri_stadion_agent_info} sr_idle@2 %=add_self_spot(green_location:pri_stadion_capsula_zone_mark_text)%
+
+[sr_idle@2]
+on_actor_inside                          = {+pri_stadion_agent_info} nil %=pri_stadion_timecapsula_zone_action =remowe_self_spot(green_location:pri_stadion_capsula_zone_mark_text)%
+

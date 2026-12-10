@@ -1,0 +1,14 @@
+[logic]
+active                                   = sr_particle
+
+[sr_particle]
+name                                     = alwen\kaktus_group\artefact_gravi_idle_01
+path                                     = garb_hlust_art_point
+mode                                     = 2
+looped                                   = false
+on_info                                  = {+actor_has_af_loop} nil
+on_info2                                 = {=actor_has_item(af_loop)} sr_idle
+
+[sr_idle]
+on_info                                  = {+actor_has_af_loop} nil
+on_actor_outside                         = {~20} %=play_snd_from_obj(8268:characters_voice\human_01\killer\states\idle\idle_18) =garb_static_af_loop_spawn%

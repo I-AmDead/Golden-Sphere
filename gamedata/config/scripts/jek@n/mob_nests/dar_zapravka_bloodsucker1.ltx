@@ -1,0 +1,27 @@
+[smart_terrains]
+none                                     = true
+
+[logic]
+active                                   = mob_home@1
+on_death                                 = mob_death
+
+[mob_home@1]
+path_home                                = zapravka_bloodsuckers_point_house
+home_min_radius                          = 1
+home_max_radius                          = 2
+on_timer                                 = 1000 | mob_camp@2 %=alien_control(true) =make_invulnerable%
+
+[mob_camp@2]
+path_home                                = zapravka_bloodsuckers_point_house
+path_look                                = zapravka_bloodsuckers_point_house
+home_min_radius                          = 0
+home_max_radius                          = 0
+on_actor_dist_le_nvis                    = 10 | %=alien_control(false) =unmake_invulnerable%
+
+[mob_home@3]
+path_home                                = zapravka_bloodsuckers_point_house
+home_min_radius                          = 1
+home_max_radius                          = 3
+
+[mob_death]
+on_info                                  = %+dar_zapravka_bloodsucker1_dead%

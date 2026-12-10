@@ -4,690 +4,602 @@
 --/ OGS Evolution Team 2010 /--
 --/ version 2.5 (27/04/2011)/--
 
---/ Ìîäóëü ïðèáîðîâ íî÷íîãî âèäåíèÿ /--
+--/ ÐœÐ¾Ð´ÑƒÐ»ÑŒ Ð¿Ñ€Ð¸Ð±Ð¾Ñ€Ð¾Ð² Ð½Ð¾Ñ‡Ð½Ð¾Ð³Ð¾ Ð²Ð¸Ð´ÐµÐ½Ð¸Ñ /--
 
 function attach(sm)
-  sm:subscribe({ signal = "on_destroy",      fun = this.on_destroy      })
-  sm:subscribe({ signal = "on_hit",          fun = this.on_hit          })
-  sm:subscribe({ signal = "on_key_down",     fun = this.call_pnv        })
-  sm:subscribe({ signal = "on_load",         fun = this.on_game_load    })
-  sm:subscribe({ signal = "on_scope_zoom",   fun = this.on_scope_zoom   })
-  sm:subscribe({ signal = "on_sniper_mode",  fun = this.on_sniper_mode  })
-  sm:subscribe({ signal = "on_spawn",        fun = this.on_spawn        })
-  sm:subscribe({ signal = "on_drop",         fun = this.chek_drop_pnv   })
+    sm:subscribe({ signal = "on_destroy", fun = this.on_destroy })
+    sm:subscribe({ signal = "on_hit", fun = this.on_hit })
+    sm:subscribe({ signal = "on_key_down", fun = this.call_pnv })
+    sm:subscribe({ signal = "on_load", fun = this.on_game_load })
+    sm:subscribe({ signal = "on_scope_zoom", fun = this.on_scope_zoom })
+    sm:subscribe({ signal = "on_sniper_mode", fun = this.on_sniper_mode })
+    sm:subscribe({ signal = "on_spawn", fun = this.on_spawn })
+    sm:subscribe({ signal = "on_drop", fun = this.chek_drop_pnv })
 end
 
-
--- ôëàã çàùèòû îò îøèáî÷íîãî âêëþ÷åíèÿ (îáùèé)
+-- Ñ„Ð»Ð°Ð³ Ð·Ð°Ñ‰Ð¸Ñ‚Ñ‹ Ð¾Ñ‚ Ð¾ÑˆÐ¸Ð±Ð¾Ñ‡Ð½Ð¾Ð³Ð¾ Ð²ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ñ (Ð¾Ð±Ñ‰Ð¸Ð¹)
 local night_vision_fx_store = false
--- ôëàã çàùèòû îò îøèáî÷íîãî âêëþ÷åíèÿ (â îêíàõ èíòåðôåéñà)
+-- Ñ„Ð»Ð°Ð³ Ð·Ð°Ñ‰Ð¸Ñ‚Ñ‹ Ð¾Ñ‚ Ð¾ÑˆÐ¸Ð±Ð¾Ñ‡Ð½Ð¾Ð³Ð¾ Ð²ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ñ (Ð² Ð¾ÐºÐ½Ð°Ñ… Ð¸Ð½Ñ‚ÐµÑ€Ñ„ÐµÐ¹ÑÐ°)
 local night_vision_fx_not_inventory = true
--- ôëàã çàùèòû îò îøèáî÷íîãî âêëþ÷åíèÿ (â ðåæèìå ïðèöåëèâàíèÿ)
+-- Ñ„Ð»Ð°Ð³ Ð·Ð°Ñ‰Ð¸Ñ‚Ñ‹ Ð¾Ñ‚ Ð¾ÑˆÐ¸Ð±Ð¾Ñ‡Ð½Ð¾Ð³Ð¾ Ð²ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ñ (Ð² Ñ€ÐµÐ¶Ð¸Ð¼Ðµ Ð¿Ñ€Ð¸Ñ†ÐµÐ»Ð¸Ð²Ð°Ð½Ð¸Ñ)
 local night_vision_fx_not_sniper = true
--- ôëàã çàùèòû îò îøèáî÷íîãî âêëþ÷åíèÿ (ïðè ðàáîòå ñ áàãàæíèêîì òðàíñïîðòà)
+-- Ñ„Ð»Ð°Ð³ Ð·Ð°Ñ‰Ð¸Ñ‚Ñ‹ Ð¾Ñ‚ Ð¾ÑˆÐ¸Ð±Ð¾Ñ‡Ð½Ð¾Ð³Ð¾ Ð²ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ñ (Ð¿Ñ€Ð¸ Ñ€Ð°Ð±Ð¾Ñ‚Ðµ Ñ Ð±Ð°Ð³Ð°Ð¶Ð½Ð¸ÐºÐ¾Ð¼ Ñ‚Ñ€Ð°Ð½ÑÐ¿Ð¾Ñ€Ñ‚Ð°)
 local night_vision_fx_not_trunk = true
--- ôëàã çàùèòû îò îøèáî÷íîãî âêëþ÷åíèÿ (â ÁÒÐ)
+-- Ñ„Ð»Ð°Ð³ Ð·Ð°Ñ‰Ð¸Ñ‚Ñ‹ Ð¾Ñ‚ Ð¾ÑˆÐ¸Ð±Ð¾Ñ‡Ð½Ð¾Ð³Ð¾ Ð²ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ñ (Ð² Ð‘Ð¢Ð )
 local night_vision_fx_not_btr = true
--- ôëàã ðàáîòàþùåãî ÏÍÂ
+-- Ñ„Ð»Ð°Ð³ Ñ€Ð°Ð±Ð¾Ñ‚Ð°ÑŽÑ‰ÐµÐ³Ð¾ ÐŸÐÐ’
 local night_vision_fx_on = false
--- ôëàã àâòîâêëþ÷åíèÿ íî÷íîãî ðåæèìà â îïòè÷åñêîì ïðèöåëå (true)
+-- Ñ„Ð»Ð°Ð³ Ð°Ð²Ñ‚Ð¾Ð²ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ñ Ð½Ð¾Ñ‡Ð½Ð¾Ð³Ð¾ Ñ€ÐµÐ¶Ð¸Ð¼Ð° Ð² Ð¾Ð¿Ñ‚Ð¸Ñ‡ÐµÑÐºÐ¾Ð¼ Ð¿Ñ€Ð¸Ñ†ÐµÐ»Ðµ (true)
 local nv_scope_fx_autoenable = false
--- ôëàã ðàáîòàþùåãî íî÷íîãî ðåæèìà â îïòè÷åñêîì ïðèöåëå
+-- Ñ„Ð»Ð°Ð³ Ñ€Ð°Ð±Ð¾Ñ‚Ð°ÑŽÑ‰ÐµÐ³Ð¾ Ð½Ð¾Ñ‡Ð½Ð¾Ð³Ð¾ Ñ€ÐµÐ¶Ð¸Ð¼Ð° Ð² Ð¾Ð¿Ñ‚Ð¸Ñ‡ÐµÑÐºÐ¾Ð¼ Ð¿Ñ€Ð¸Ñ†ÐµÐ»Ðµ
 local night_vision_scope_fx_on = false
--- ôëàã ðàáîòàþùåãî íî÷íîãî ðåæèìà â áèíîêëå
+-- Ñ„Ð»Ð°Ð³ Ñ€Ð°Ð±Ð¾Ñ‚Ð°ÑŽÑ‰ÐµÐ³Ð¾ Ð½Ð¾Ñ‡Ð½Ð¾Ð³Ð¾ Ñ€ÐµÐ¶Ð¸Ð¼Ð° Ð² Ð±Ð¸Ð½Ð¾ÐºÐ»Ðµ
 local night_vision_binocular_fx_on = false
--- ôëàã ðàáîòàþùåãî ÏÍÂ ÁÒÐ
+-- Ñ„Ð»Ð°Ð³ Ñ€Ð°Ð±Ð¾Ñ‚Ð°ÑŽÑ‰ÐµÐ³Ð¾ ÐŸÐÐ’ Ð‘Ð¢Ð 
 local night_vision_btr_fx_on = false
 
--- ôëàã íàëîæåíèÿ ýôôåêòà âèçóàëüíîãî øóìà
+-- Ñ„Ð»Ð°Ð³ Ð½Ð°Ð»Ð¾Ð¶ÐµÐ½Ð¸Ñ ÑÑ„Ñ„ÐµÐºÑ‚Ð° Ð²Ð¸Ð·ÑƒÐ°Ð»ÑŒÐ½Ð¾Ð³Ð¾ ÑˆÑƒÐ¼Ð°
 local night_vision_noise_fx_on = false
--- èíòåíñèâíîñòü íàëàãàåìîãî ýôôåêòà âèçóàëüíîãî øóìà (0-255)
+-- Ð¸Ð½Ñ‚ÐµÐ½ÑÐ¸Ð²Ð½Ð¾ÑÑ‚ÑŒ Ð½Ð°Ð»Ð°Ð³Ð°ÐµÐ¼Ð¾Ð³Ð¾ ÑÑ„Ñ„ÐµÐºÑ‚Ð° Ð²Ð¸Ð·ÑƒÐ°Ð»ÑŒÐ½Ð¾Ð³Ð¾ ÑˆÑƒÐ¼Ð° (0-255)
 local night_vision_noise_fx_intensity = 200
 
--- çâóê âêëþ÷åíèÿ ÏÍÂ
-local snd_nv_start = xr_sound.get_safe_sound_object( "interface\\pnv_start" )
--- çâóê ðàáîòàþùåãî ÏÍÂ
+-- Ð·Ð²ÑƒÐº Ð²ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ñ ÐŸÐÐ’
+local snd_nv_start = xr_sound.get_safe_sound_object("interface\\pnv_start")
+-- Ð·Ð²ÑƒÐº Ñ€Ð°Ð±Ð¾Ñ‚Ð°ÑŽÑ‰ÐµÐ³Ð¾ ÐŸÐÐ’
 local snd_nv_work -- = xr_sound.get_safe_sound_object( "weapons\\nv_loop_old" )
--- çâóê âûêëþ÷åíèÿ ÏÍÂ
-local snd_nv_stop = xr_sound.get_safe_sound_object( "interface\\pnv_off" )
--- óðîâåíü ãðîìêîñòè çâóêîâ
-local snd_nv_fx_volume       = 0.5 -- îáùèé óðîâåíü ãðîìêîñòè çâóêîâ
-local snd_nv_start_subvolume = 1   -- ãðîìêîñòü çâóêà âêëþ÷åíèÿ ÏÍÂ
-local snd_nv_work_subvolume  = 0.3 -- ãðîìêîñòü çâóêà ðàáîòàþùåãî ÏÍÂ
-local snd_nv_stop_subvolume  = 1   -- ãðîìêîñòü çâóêà âûêëþ÷åíèÿ ÏÍÂ
+-- Ð·Ð²ÑƒÐº Ð²Ñ‹ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ñ ÐŸÐÐ’
+local snd_nv_stop = xr_sound.get_safe_sound_object("interface\\pnv_off")
+-- ÑƒÑ€Ð¾Ð²ÐµÐ½ÑŒ Ð³Ñ€Ð¾Ð¼ÐºÐ¾ÑÑ‚Ð¸ Ð·Ð²ÑƒÐºÐ¾Ð²
+local snd_nv_fx_volume = 0.5 -- Ð¾Ð±Ñ‰Ð¸Ð¹ ÑƒÑ€Ð¾Ð²ÐµÐ½ÑŒ Ð³Ñ€Ð¾Ð¼ÐºÐ¾ÑÑ‚Ð¸ Ð·Ð²ÑƒÐºÐ¾Ð²
+local snd_nv_start_subvolume = 1 -- Ð³Ñ€Ð¾Ð¼ÐºÐ¾ÑÑ‚ÑŒ Ð·Ð²ÑƒÐºÐ° Ð²ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ñ ÐŸÐÐ’
+local snd_nv_work_subvolume = 0.3 -- Ð³Ñ€Ð¾Ð¼ÐºÐ¾ÑÑ‚ÑŒ Ð·Ð²ÑƒÐºÐ° Ñ€Ð°Ð±Ð¾Ñ‚Ð°ÑŽÑ‰ÐµÐ³Ð¾ ÐŸÐÐ’
+local snd_nv_stop_subvolume = 1 -- Ð³Ñ€Ð¾Ð¼ÐºÐ¾ÑÑ‚ÑŒ Ð·Ð²ÑƒÐºÐ° Ð²Ñ‹ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ñ ÐŸÐÐ’
 
--- ñåêöèÿ ïîñòïðîöåññà ÏÍÂ ÁÒÐ
+-- ÑÐµÐºÑ†Ð¸Ñ Ð¿Ð¾ÑÑ‚Ð¿Ñ€Ð¾Ñ†ÐµÑÑÐ° ÐŸÐÐ’ Ð‘Ð¢Ð 
 local btr_nightvision_section = "effector_nightvision_elite"
--- óðîâåíü èíòåíñèâíîñòè ïîñòýôôåêòîâ
--- óðîâåíü èíòåíñèâíîñòè ïîñòýôôåêòà ÏÍÂ
+-- ÑƒÑ€Ð¾Ð²ÐµÐ½ÑŒ Ð¸Ð½Ñ‚ÐµÐ½ÑÐ¸Ð²Ð½Ð¾ÑÑ‚Ð¸ Ð¿Ð¾ÑÑ‚ÑÑ„Ñ„ÐµÐºÑ‚Ð¾Ð²
+-- ÑƒÑ€Ð¾Ð²ÐµÐ½ÑŒ Ð¸Ð½Ñ‚ÐµÐ½ÑÐ¸Ð²Ð½Ð¾ÑÑ‚Ð¸ Ð¿Ð¾ÑÑ‚ÑÑ„Ñ„ÐµÐºÑ‚Ð° ÐŸÐÐ’
 local nv_ppe_factor = 1.0 --0.8
--- óðîâåíü èíòåíñèâíîñòè ïîñòýôôåêòà íî÷íîãî ðåæèìà ïðèöåëà
+-- ÑƒÑ€Ð¾Ð²ÐµÐ½ÑŒ Ð¸Ð½Ñ‚ÐµÐ½ÑÐ¸Ð²Ð½Ð¾ÑÑ‚Ð¸ Ð¿Ð¾ÑÑ‚ÑÑ„Ñ„ÐµÐºÑ‚Ð° Ð½Ð¾Ñ‡Ð½Ð¾Ð³Ð¾ Ñ€ÐµÐ¶Ð¸Ð¼Ð° Ð¿Ñ€Ð¸Ñ†ÐµÐ»Ð°
 local nv_scope_ppe_factor = 1.0 --0.7
--- óðîâåíü èíòåíñèâíîñòè ïîñòýôôåêòà íî÷íîãî ðåæèìà áèíîêëÿ
+-- ÑƒÑ€Ð¾Ð²ÐµÐ½ÑŒ Ð¸Ð½Ñ‚ÐµÐ½ÑÐ¸Ð²Ð½Ð¾ÑÑ‚Ð¸ Ð¿Ð¾ÑÑ‚ÑÑ„Ñ„ÐµÐºÑ‚Ð° Ð½Ð¾Ñ‡Ð½Ð¾Ð³Ð¾ Ñ€ÐµÐ¶Ð¸Ð¼Ð° Ð±Ð¸Ð½Ð¾ÐºÐ»Ñ
 local nv_binocular_ppe_factor = 0.8
--- óðîâåíü èíòåíñèâíîñòè ïîñòýôôåêòà ÏÍÂ ÁÒÐ
+-- ÑƒÑ€Ð¾Ð²ÐµÐ½ÑŒ Ð¸Ð½Ñ‚ÐµÐ½ÑÐ¸Ð²Ð½Ð¾ÑÑ‚Ð¸ Ð¿Ð¾ÑÑ‚ÑÑ„Ñ„ÐµÐºÑ‚Ð° ÐŸÐÐ’ Ð‘Ð¢Ð 
 local nv_btr_ppe_factor = 1.0
 
-
 function on_spawn()
+    dsh.exec_on_update(this.on_first_update)
 
-  dsh.exec_on_update( this.on_first_update )
-
-  nv_scope_fx_autoenable = ogse.load_var_safe(
-    "ogse_night_vision.nv_scope_fx_autoenable", false
-  )
+    nv_scope_fx_autoenable = ogse.load_var_safe("ogse_night_vision.nv_scope_fx_autoenable", false)
 end
 
--- Âûçîâ âêë/âûêë ÏÍÂ èç êîëëáýêà íàæàòèÿ êëàâèøè
-function call_pnv( key, bind )
-  local wnd = level.main_input_receiver()
-  -- ïðîâåðêà íà àêòèâíîå îêíî GPS-ìåòêè
-	if bind ~= key_bindings.kNIGHT_VISION
-	or db.actor.inventory:is_active_slot_blocked()
-        or db.actor:item_in_slot(11) == nil
-	or level.main_input_receiver()
-	or not db.actor:alive() then return end
-
-      quicklaunch_nv_call()
-      quicklaunch_nv_scope_call()
-      quicklaunch_nv_binocular_call()
-      quicklaunch_nv_btr_call()
-
-end
-
-
--- Âêëþ÷åíèå/âûêëþ÷åíèå ÏÍÂ èç ìåíþ áûñòðîãî äîñòóïà
-function quicklaunch_nv_call()
-  if not night_vision_fx_on then
-  level.add_pp_effector( "black_fast.ppe", 105, false )
-    nv_fx( true  )
-  else
-  level.add_pp_effector( "black_fast_off.ppe", 105, false )
-    nv_fx( false )
-  end
-end
-
-
--- Ïîïûòàåìñÿ âîññòàíîâèòü ðàáîòó ÏÍÂ ïîñëå çàãðóçêè ñåéâà
-function try_to_restart_nv_fx()
-  local nv_fx_restore = ogse.load_var_safe( "pnv", false )
-  if nv_fx_restore then
-    if db.actor:alive() and not night_vision_fx_on then
-      nv_fx( true )
+-- Ð’Ñ‹Ð·Ð¾Ð² Ð²ÐºÐ»/Ð²Ñ‹ÐºÐ» ÐŸÐÐ’ Ð¸Ð· ÐºÐ¾Ð»Ð»Ð±ÑÐºÐ° Ð½Ð°Ð¶Ð°Ñ‚Ð¸Ñ ÐºÐ»Ð°Ð²Ð¸ÑˆÐ¸
+function call_pnv(key, bind)
+    local wnd = level.main_input_receiver()
+    -- Ð¿Ñ€Ð¾Ð²ÐµÑ€ÐºÐ° Ð½Ð° Ð°ÐºÑ‚Ð¸Ð²Ð½Ð¾Ðµ Ð¾ÐºÐ½Ð¾ GPS-Ð¼ÐµÑ‚ÐºÐ¸
+    if bind ~= key_bindings.kNIGHT_VISION or db.actor.inventory:is_active_slot_blocked() or db.actor:item_in_slot(11) == nil or level.main_input_receiver() or not db.actor:alive() then
+        return
     end
-  end
+
+    quicklaunch_nv_call()
+    quicklaunch_nv_scope_call()
+    quicklaunch_nv_binocular_call()
+    quicklaunch_nv_btr_call()
 end
 
+-- Ð’ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ðµ/Ð²Ñ‹ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ðµ ÐŸÐÐ’ Ð¸Ð· Ð¼ÐµÐ½ÑŽ Ð±Ñ‹ÑÑ‚Ñ€Ð¾Ð³Ð¾ Ð´Ð¾ÑÑ‚ÑƒÐ¿Ð°
+function quicklaunch_nv_call()
+    if not night_vision_fx_on then
+        level.add_pp_effector("black_fast.ppe", 105, false)
+        nv_fx(true)
+    else
+        level.add_pp_effector("black_fast_off.ppe", 105, false)
+        nv_fx(false)
+    end
+end
 
--- Ðåæèì ïðèöåëèâàíèÿ ÷åðåç îïòèêó
+-- ÐŸÐ¾Ð¿Ñ‹Ñ‚Ð°ÐµÐ¼ÑÑ Ð²Ð¾ÑÑÑ‚Ð°Ð½Ð¾Ð²Ð¸Ñ‚ÑŒ Ñ€Ð°Ð±Ð¾Ñ‚Ñƒ ÐŸÐÐ’ Ð¿Ð¾ÑÐ»Ðµ Ð·Ð°Ð³Ñ€ÑƒÐ·ÐºÐ¸ ÑÐµÐ¹Ð²Ð°
+function try_to_restart_nv_fx()
+    local nv_fx_restore = ogse.load_var_safe("pnv", false)
+    if nv_fx_restore then
+        if db.actor:alive() and not night_vision_fx_on then
+            nv_fx(true)
+        end
+    end
+end
+
+-- Ð ÐµÐ¶Ð¸Ð¼ Ð¿Ñ€Ð¸Ñ†ÐµÐ»Ð¸Ð²Ð°Ð½Ð¸Ñ Ñ‡ÐµÑ€ÐµÐ· Ð¾Ð¿Ñ‚Ð¸ÐºÑƒ
 local switch_1 = false
 local switch_2 = true
 
-function on_sniper_mode( mode )
-  if mode == nil then return end
-  if mode == true then
-    night_vision_fx_not_sniper = false
-    switch_2 = true
-    if nv_scope_fx_autoenable and not switch_1 then
-      -- âðóáàåì íî÷íîé ïðèöåë, åñëè çàäàíî àâòîâêëþ÷åíèå
-      nv_scope_fx( true )
-      switch_1 = true
+function on_sniper_mode(mode)
+    if mode == nil then
+        return
     end
-  elseif mode == false then
-    if switch_2 then
-      nv_scope_fx( false )      -- âûðóáàåì íî÷íîé ïðèöåë
-      switch_1 = false
-      nv_binocular_fx( false )  -- âûðóáàåì íî÷íîé áèíîêëü
-      night_vision_fx_not_sniper = true
-      switch_2 = false
+    if mode == true then
+        night_vision_fx_not_sniper = false
+        switch_2 = true
+        if nv_scope_fx_autoenable and not switch_1 then
+            -- Ð²Ñ€ÑƒÐ±Ð°ÐµÐ¼ Ð½Ð¾Ñ‡Ð½Ð¾Ð¹ Ð¿Ñ€Ð¸Ñ†ÐµÐ», ÐµÑÐ»Ð¸ Ð·Ð°Ð´Ð°Ð½Ð¾ Ð°Ð²Ñ‚Ð¾Ð²ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ðµ
+            nv_scope_fx(true)
+            switch_1 = true
+        end
+    elseif mode == false then
+        if switch_2 then
+            nv_scope_fx(false) -- Ð²Ñ‹Ñ€ÑƒÐ±Ð°ÐµÐ¼ Ð½Ð¾Ñ‡Ð½Ð¾Ð¹ Ð¿Ñ€Ð¸Ñ†ÐµÐ»
+            switch_1 = false
+            nv_binocular_fx(false) -- Ð²Ñ‹Ñ€ÑƒÐ±Ð°ÐµÐ¼ Ð½Ð¾Ñ‡Ð½Ð¾Ð¹ Ð±Ð¸Ð½Ð¾ÐºÐ»ÑŒ
+            night_vision_fx_not_sniper = true
+            switch_2 = false
+        end
     end
-  end
 end
 
-
-function on_scope_zoom( sect, mode )
-  if mode then
-    night_vision_fx_not_sniper = false
-    if can_light_sights( sect ) then
-      if nv_scope_fx_autoenable then
-        nv_scope_fx( true )
-      end
+function on_scope_zoom(sect, mode)
+    if mode then
+        night_vision_fx_not_sniper = false
+        if can_light_sights(sect) then
+            if nv_scope_fx_autoenable then
+                nv_scope_fx(true)
+            end
+        else
+            turn_off_scope_sights_lighting()
+        end
     else
-      turn_off_scope_sights_lighting()
+        night_vision_fx_not_sniper = true
+        night_vision_scope_fx_on = false
     end
-  else
-    night_vision_fx_not_sniper = true
-    night_vision_scope_fx_on   = false
-  end
 end
 
-
--- Äëÿ ïðîâåðêè ðàáîòû ÏÍÂ èç äðóãèõ ñêðèïòîâ
+-- Ð”Ð»Ñ Ð¿Ñ€Ð¾Ð²ÐµÑ€ÐºÐ¸ Ñ€Ð°Ð±Ð¾Ñ‚Ñ‹ ÐŸÐÐ’ Ð¸Ð· Ð´Ñ€ÑƒÐ³Ð¸Ñ… ÑÐºÑ€Ð¸Ð¿Ñ‚Ð¾Ð²
 function is_nv_working()
-  if
-    night_vision_fx_on
-    or night_vision_scope_fx_on
-    or night_vision_binocular_fx_on
-    or night_vision_btr_fx_on
-  then
-    return true
-  else
-    return false
-  end
+    if night_vision_fx_on or night_vision_scope_fx_on or night_vision_binocular_fx_on or night_vision_btr_fx_on then
+        return true
+    else
+        return false
+    end
 end
 
-
--- Àíòè÷èò âûêëàäûâàíèÿ ðàáîòàþùåãî ÏÍÂ â îêíàõ, êîòîðûå íå óäà¸òñÿ
--- îòëîâèòü øòàòíî
+-- ÐÐ½Ñ‚Ð¸Ñ‡Ð¸Ñ‚ Ð²Ñ‹ÐºÐ»Ð°Ð´Ñ‹Ð²Ð°Ð½Ð¸Ñ Ñ€Ð°Ð±Ð¾Ñ‚Ð°ÑŽÑ‰ÐµÐ³Ð¾ ÐŸÐÐ’ Ð² Ð¾ÐºÐ½Ð°Ñ…, ÐºÐ¾Ñ‚Ð¾Ñ€Ñ‹Ðµ Ð½Ðµ ÑƒÐ´Ð°Ñ‘Ñ‚ÑÑ
+-- Ð¾Ñ‚Ð»Ð¾Ð²Ð¸Ñ‚ÑŒ ÑˆÑ‚Ð°Ñ‚Ð½Ð¾
 function chek_drop_pnv(obj)
-  if not obj then return end
-  local s_obj = alife():object( obj:id() )
-  if not s_obj then return end
-  local obj_sec        = s_obj:section_name()
-  local outfit_slot    = db.actor:item_in_slot( 6 )
-  local outfit_slot_nv = outfit_slot
-    and sys_ini:line_exist( outfit_slot:section(), "nightvision_sect" )
-  local pnv_slot       =  db.actor:item_in_slot( 11 )
-  local pnv_slot_nv    = pnv_slot
-    and sys_ini:line_exist( pnv_slot:section(), "nightvision_sect" )
-  if not outfit_slot_nv and not pnv_slot_nv then
-    if night_vision_fx_on then
-      turn_off_nv_fx( obj_sec )
-      ogse.delete_var( "pnv" )
-      active_nv_device = nil
+    if not obj then
+        return
     end
-  end
+    local s_obj = alife():object(obj:id())
+    if not s_obj then
+        return
+    end
+    local obj_sec = s_obj:section_name()
+    local outfit_slot = db.actor:item_in_slot(6)
+    local outfit_slot_nv = outfit_slot and sys_ini:line_exist(outfit_slot:section(), "nightvision_sect")
+    local pnv_slot = db.actor:item_in_slot(11)
+    local pnv_slot_nv = pnv_slot and sys_ini:line_exist(pnv_slot:section(), "nightvision_sect")
+    if not outfit_slot_nv and not pnv_slot_nv then
+        if night_vision_fx_on then
+            turn_off_nv_fx(obj_sec)
+            ogse.delete_var("pnv")
+            active_nv_device = nil
+        end
+    end
 end
 
-
--- Ïðîâåðêà "äâîéíîãî" íàäåâàíèÿ ÏÍÂ ïðè ñìåíå êîñòþìà
-function chek_outfit_double_pnv( obj )
-  if not obj then return end
-  local nv_slot        = db.actor:item_in_slot( 11 )
-  local is_nv_obj      = sys_ini:line_exist( obj:section(), "nightvision_sect" )
-  local outfit_slot    = db.actor:item_in_slot(6)
-  local outfit_slot_nv = outfit_slot
-    and sys_ini:line_exist( outfit_slot:section(), "nightvision_sect" )
-  local is_outfit_nv   = obj:is_outfit() and is_nv_obj
-  if is_outfit_nv then
-    if nv_slot then
-      ogse.spawn_item_in_inv( nv_slot:section() )
-      ogse.remove_item( nv_slot )
+-- ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ° "Ð´Ð²Ð¾Ð¹Ð½Ð¾Ð³Ð¾" Ð½Ð°Ð´ÐµÐ²Ð°Ð½Ð¸Ñ ÐŸÐÐ’ Ð¿Ñ€Ð¸ ÑÐ¼ÐµÐ½Ðµ ÐºÐ¾ÑÑ‚ÑŽÐ¼Ð°
+function chek_outfit_double_pnv(obj)
+    if not obj then
+        return
     end
-    if night_vision_fx_on then
-      turn_off_nv_fx( nv_slot:section() )
-      ogse.delete_var( "pnv" )
-      active_nv_device = nil
+    local nv_slot = db.actor:item_in_slot(11)
+    local is_nv_obj = sys_ini:line_exist(obj:section(), "nightvision_sect")
+    local outfit_slot = db.actor:item_in_slot(6)
+    local outfit_slot_nv = outfit_slot and sys_ini:line_exist(outfit_slot:section(), "nightvision_sect")
+    local is_outfit_nv = obj:is_outfit() and is_nv_obj
+    if is_outfit_nv then
+        if nv_slot then
+            ogse.spawn_item_in_inv(nv_slot:section())
+            ogse.remove_item(nv_slot)
+        end
+        if night_vision_fx_on then
+            turn_off_nv_fx(nv_slot:section())
+            ogse.delete_var("pnv")
+            active_nv_device = nil
+        end
+    elseif is_nv_obj then
+        if outfit_slot_nv then
+            ogse.spawn_item_in_inv(obj:section())
+            ogse.remove_item(obj)
+        end
     end
-  elseif is_nv_obj then
-    if outfit_slot_nv then
-      ogse.spawn_item_in_inv( obj:section() )
-      ogse.remove_item( obj )
-    end
-  end
 end
 
--- "Ãîðÿ÷èé" ðåñòàðò ÏÍÂ
+-- "Ð“Ð¾Ñ€ÑÑ‡Ð¸Ð¹" Ñ€ÐµÑÑ‚Ð°Ñ€Ñ‚ ÐŸÐÐ’
 function reset_pnv()
-  standby_nv_fx( true  )
-  standby_nv_fx( false )
+    standby_nv_fx(true)
+    standby_nv_fx(false)
 end
 
--- "Æäóùèé ðåæèì" ÏÍÂ äëÿ îêîí ñ îòîáðàæàþùèìñÿ èíâåíòàð¸ì, êîòîðûå
--- ìîæíî "îòëîâèòü" øòàòíî, ðåæèìà ïðèöåëèâàíèÿ è äëÿ "ãîðÿ÷åãî"
--- ðåñòàðòà
-function standby_nv_fx( mode )
-  if mode == nil then return end
-  if mode == true then
-    if night_vision_fx_on == true then
-      night_vision_fx_store = true
-      nv_fx( false )
+-- "Ð–Ð´ÑƒÑ‰Ð¸Ð¹ Ñ€ÐµÐ¶Ð¸Ð¼" ÐŸÐÐ’ Ð´Ð»Ñ Ð¾ÐºÐ¾Ð½ Ñ Ð¾Ñ‚Ð¾Ð±Ñ€Ð°Ð¶Ð°ÑŽÑ‰Ð¸Ð¼ÑÑ Ð¸Ð½Ð²ÐµÐ½Ñ‚Ð°Ñ€Ñ‘Ð¼, ÐºÐ¾Ñ‚Ð¾Ñ€Ñ‹Ðµ
+-- Ð¼Ð¾Ð¶Ð½Ð¾ "Ð¾Ñ‚Ð»Ð¾Ð²Ð¸Ñ‚ÑŒ" ÑˆÑ‚Ð°Ñ‚Ð½Ð¾, Ñ€ÐµÐ¶Ð¸Ð¼Ð° Ð¿Ñ€Ð¸Ñ†ÐµÐ»Ð¸Ð²Ð°Ð½Ð¸Ñ Ð¸ Ð´Ð»Ñ "Ð³Ð¾Ñ€ÑÑ‡ÐµÐ³Ð¾"
+-- Ñ€ÐµÑÑ‚Ð°Ñ€Ñ‚Ð°
+function standby_nv_fx(mode)
+    if mode == nil then
+        return
     end
-  elseif
-    mode == false
-    and ( not night_vision_fx_on )
-    and night_vision_fx_not_inventory
-    and night_vision_fx_not_sniper
-    and night_vision_fx_not_trunk
-    and night_vision_fx_not_btr
-  then
-    if night_vision_fx_store == true then
-      night_vision_fx_store = false
-      nv_fx( true )
+    if mode == true then
+        if night_vision_fx_on == true then
+            night_vision_fx_store = true
+            nv_fx(false)
+        end
+    elseif mode == false and not night_vision_fx_on and night_vision_fx_not_inventory and night_vision_fx_not_sniper and night_vision_fx_not_trunk and night_vision_fx_not_btr then
+        if night_vision_fx_store == true then
+            night_vision_fx_store = false
+            nv_fx(true)
+        end
     end
-  end
 end
 
-
--- Ñòàðò/îñòàíîâêà ðàáîòû ÏÍÂ
+-- Ð¡Ñ‚Ð°Ñ€Ñ‚/Ð¾ÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ° Ñ€Ð°Ð±Ð¾Ñ‚Ñ‹ ÐŸÐÐ’
 local active_nv_device
 
-function nv_fx( mode )
-  if
-    mode == true
-    and ( not night_vision_fx_on )
-    and night_vision_fx_not_inventory
-    and night_vision_fx_not_sniper
-    and night_vision_fx_not_trunk
-    and night_vision_fx_not_btr
-  then
-    local nightvision_section, nv_item
-    local nv_in_outfit = db.actor:item_in_slot( 6 )
-    if nv_in_outfit and not nightvision_section then
-      local  nv_sect = nv_in_outfit:section()
-      if sys_ini:line_exist( nv_sect, "nightvision_sect" ) then
-        nightvision_section = sys_ini:r_string( nv_sect, "nightvision_sect" )
-        nv_item = nv_in_outfit
-      end
-    end
-    if not nightvision_section then
-      local nv_in_slot = db.actor:item_in_slot( 11 )
-      if nv_in_slot then
-        local nv_sect = nv_in_slot:section()
-        if sys_ini:line_exist( nv_sect, "nightvision_sect" ) then
-          nightvision_section = sys_ini:r_string( nv_sect, "nightvision_sect" )
-          nv_item = nv_in_slot
+function nv_fx(mode)
+    if mode == true and not night_vision_fx_on and night_vision_fx_not_inventory and night_vision_fx_not_sniper and night_vision_fx_not_trunk and night_vision_fx_not_btr then
+        local nightvision_section, nv_item
+        local nv_in_outfit = db.actor:item_in_slot(6)
+        if nv_in_outfit and not nightvision_section then
+            local nv_sect = nv_in_outfit:section()
+            if sys_ini:line_exist(nv_sect, "nightvision_sect") then
+                nightvision_section = sys_ini:r_string(nv_sect, "nightvision_sect")
+                nv_item = nv_in_outfit
+            end
         end
-      end
+        if not nightvision_section then
+            local nv_in_slot = db.actor:item_in_slot(11)
+            if nv_in_slot then
+                local nv_sect = nv_in_slot:section()
+                if sys_ini:line_exist(nv_sect, "nightvision_sect") then
+                    nightvision_section = sys_ini:r_string(nv_sect, "nightvision_sect")
+                    nv_item = nv_in_slot
+                end
+            end
+        end
+        if nightvision_section then
+            turn_on_nv_fx(nightvision_section, nv_item)
+            ogse.save_var("pnv", true)
+            active_nv_device = nv_item
+        end
+    elseif mode == false and night_vision_fx_on and night_vision_fx_not_sniper then
+        turn_off_nv_fx()
+        ogse.delete_var("pnv")
+        active_nv_device = nil
     end
-    if
-      nightvision_section
-    then
-      turn_on_nv_fx( nightvision_section, nv_item )
-      ogse.save_var( "pnv", true )
-      active_nv_device = nv_item
+end
+
+-- Ð¡Ñ‚Ð°Ñ€Ñ‚ ÐŸÐÐ’ (Ð½Ðµ Ð¸ÑÐ¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÑŒ Ð½Ð°Ð¿Ñ€ÑÐ¼ÑƒÑŽ)
+function turn_on_nv_fx(nightvision_section, nv_item)
+    if not is_nv_working() then
+        local nv_sect = nv_item:section()
+        if sys_ini:line_exist(nightvision_section, "pp_eff_name") then
+            local nightvision_fx = sys_ini:r_string(nightvision_section, "pp_eff_name")
+            level.add_pp_effector(nightvision_fx, 110, true)
+            level.set_pp_effector_factor(110, nv_ppe_factor)
+        end
+        night_vision_fx_on = true
+        snd_fx_start()
     end
-  elseif
-    mode == false and night_vision_fx_on and night_vision_fx_not_sniper
-  then
-    turn_off_nv_fx()
-    ogse.delete_var( "pnv" )
-    active_nv_device = nil
-  end
 end
 
-
--- Ñòàðò ÏÍÂ (íå èñïîëüçîâàòü íàïðÿìóþ)
-function turn_on_nv_fx( nightvision_section, nv_item )
-  if not is_nv_working() then
-    local nv_sect = nv_item:section()
-    if sys_ini:line_exist( nightvision_section, "pp_eff_name" ) then
-      local nightvision_fx = sys_ini:r_string(
-        nightvision_section, "pp_eff_name"
-      )
-      level.add_pp_effector( nightvision_fx, 110, true )
-      level.set_pp_effector_factor( 110, nv_ppe_factor )
+-- ÐžÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ° ÐŸÐÐ’ (Ð½Ðµ Ð¸ÑÐ¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÑŒ Ð½Ð°Ð¿Ñ€ÑÐ¼ÑƒÑŽ)
+function turn_off_nv_fx(section)
+    if is_nv_working() then
+        level.remove_pp_effector(110)
+        night_vision_fx_on = false
+        snd_fx_stop()
     end
-    night_vision_fx_on = true
-    snd_fx_start()
-  end
 end
 
-
--- Îñòàíîâêà ÏÍÂ (íå èñïîëüçîâàòü íàïðÿìóþ)
-function turn_off_nv_fx( section )
-  if is_nv_working() then
-
-    level.remove_pp_effector( 110 )
-    night_vision_fx_on = false
-    snd_fx_stop()
-  end
+-- ÐŸÐµÑ€ÐµÐ¼ÐµÑ‰ÐµÐ½Ð¸Ðµ ÐŸÐÐ’ Ð² Ñ€ÑŽÐºÐ·Ð°Ðº
+function nv_to_ruck(section)
+    if night_vision_fx_on == true then
+        turn_off_nv_fx(section)
+        ogse.delete_var("pnv")
+        active_nv_device = nil
+    end
 end
 
-
--- Ïåðåìåùåíèå ÏÍÂ â ðþêçàê
-function nv_to_ruck( section )
-  if night_vision_fx_on == true then
-    turn_off_nv_fx( section )
-    ogse.delete_var( "pnv" )
-    active_nv_device = nil
-  end
-end
-
-
--- Ñòàðò çâóêîâîãî ñîïðîâîæäåíèÿ ðàáîòû ÏÍÂ (íå èñïîëüçîâàòü íàïðÿìóþ)
+-- Ð¡Ñ‚Ð°Ñ€Ñ‚ Ð·Ð²ÑƒÐºÐ¾Ð²Ð¾Ð³Ð¾ ÑÐ¾Ð¿Ñ€Ð¾Ð²Ð¾Ð¶Ð´ÐµÐ½Ð¸Ñ Ñ€Ð°Ð±Ð¾Ñ‚Ñ‹ ÐŸÐÐ’ (Ð½Ðµ Ð¸ÑÐ¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÑŒ Ð½Ð°Ð¿Ñ€ÑÐ¼ÑƒÑŽ)
 function snd_fx_start()
-  if snd_nv_start then
-    snd_nv_start:play_at_pos(
-      db.actor, vector():set( 0, 0, 0 ), 0, sound_object.s2d
-    )
-    snd_nv_start.volume = snd_nv_fx_volume * snd_nv_start_subvolume
-  end
-  if snd_nv_work then
-    snd_nv_work:play_at_pos(
-      db.actor, vector():set( 0, 0, 0 ), 0,
-      sound_object.s2d + sound_object.looped
-    )
-    snd_nv_work.volume = snd_nv_fx_volume * snd_nv_work_subvolume
-  end
+    if snd_nv_start then
+        snd_nv_start:play_at_pos(db.actor, vector():set(0, 0, 0), 0, sound_object.s2d)
+        snd_nv_start.volume = snd_nv_fx_volume * snd_nv_start_subvolume
+    end
+    if snd_nv_work then
+        snd_nv_work:play_at_pos(db.actor, vector():set(0, 0, 0), 0, sound_object.s2d + sound_object.looped)
+        snd_nv_work.volume = snd_nv_fx_volume * snd_nv_work_subvolume
+    end
 end
 
-
--- Îñòàíîâêà çâóêîâîãî ñîïðîâîæäåíèÿ ðàáîòû ÏÍÂ (íå èñïîëüçîâàòü íàïðÿìóþ)
+-- ÐžÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ° Ð·Ð²ÑƒÐºÐ¾Ð²Ð¾Ð³Ð¾ ÑÐ¾Ð¿Ñ€Ð¾Ð²Ð¾Ð¶Ð´ÐµÐ½Ð¸Ñ Ñ€Ð°Ð±Ð¾Ñ‚Ñ‹ ÐŸÐÐ’ (Ð½Ðµ Ð¸ÑÐ¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÑŒ Ð½Ð°Ð¿Ñ€ÑÐ¼ÑƒÑŽ)
 function snd_fx_stop()
-  if snd_nv_start:playing() then
-    snd_nv_start:stop()
-  end
-  if snd_nv_work and snd_nv_work:playing() then
-    snd_nv_work:stop()
-  end
-  if snd_nv_stop then
-    snd_nv_stop:play_at_pos(
-      db.actor, vector():set( 0, 0, 0 ), 0, sound_object.s2d
-    )
-    snd_nv_stop.volume = snd_nv_fx_volume * snd_nv_stop_subvolume
-  end
+    if snd_nv_start:playing() then
+        snd_nv_start:stop()
+    end
+    if snd_nv_work and snd_nv_work:playing() then
+        snd_nv_work:stop()
+    end
+    if snd_nv_stop then
+        snd_nv_stop:play_at_pos(db.actor, vector():set(0, 0, 0), 0, sound_object.s2d)
+        snd_nv_stop.volume = snd_nv_fx_volume * snd_nv_stop_subvolume
+    end
 end
 
-
--- Âêëþ÷åíèå/âûêëþ÷åíèå ÏÍÂ ïðèöåëà èç ìåíþ áûñòðîãî äîñòóïà
+-- Ð’ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ðµ/Ð²Ñ‹ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ðµ ÐŸÐÐ’ Ð¿Ñ€Ð¸Ñ†ÐµÐ»Ð° Ð¸Ð· Ð¼ÐµÐ½ÑŽ Ð±Ñ‹ÑÑ‚Ñ€Ð¾Ð³Ð¾ Ð´Ð¾ÑÑ‚ÑƒÐ¿Ð°
 function quicklaunch_nv_scope_call()
-  if not night_vision_scope_fx_on then
-    nv_scope_fx( true )
-  else
-    nv_scope_fx( false )
-    nv_scope_fx_autoenable = false
-  end
-  ogse.save_var(
-    "ogse_night_vision.nv_scope_fx_autoenable", nv_scope_fx_autoenable
-  )
+    if not night_vision_scope_fx_on then
+        nv_scope_fx(true)
+    else
+        nv_scope_fx(false)
+        nv_scope_fx_autoenable = false
+    end
+    ogse.save_var("ogse_night_vision.nv_scope_fx_autoenable", nv_scope_fx_autoenable)
 end
 
-
--- Ñòàðò/îñòàíîâêà ðàáîòû ÏÍÂ â ïðèöåëå
+-- Ð¡Ñ‚Ð°Ñ€Ñ‚/Ð¾ÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ° Ñ€Ð°Ð±Ð¾Ñ‚Ñ‹ ÐŸÐÐ’ Ð² Ð¿Ñ€Ð¸Ñ†ÐµÐ»Ðµ
 local active_nv_scope_device
 
-function nv_scope_fx( mode )
-  if
-    mode == true
-    and ( not night_vision_scope_fx_on )
-    and ( not night_vision_fx_not_sniper )
-  then
-    local act_it = db.actor:active_item()
-    if act_it and act_it:is_weapon() then
-      local scope_section = get_active_scope_section( act_it )
-      if scope_section then
-        -- k01jan (ïîäñâåòêà ïðèöåëüíûõ ñåòîê)
-        local scope_sights_lighting = get_string(
-          scope_section, "scope_sights_lighting"
-        )
-        if scope_sights_lighting then
-          turn_on_scope_sights_lighting(
-            scope_section, scope_sights_lighting
-          )
-          nv_scope_fx_autoenable = true
+function nv_scope_fx(mode)
+    if mode == true and not night_vision_scope_fx_on and not night_vision_fx_not_sniper then
+        local act_it = db.actor:active_item()
+        if act_it and act_it:is_weapon() then
+            local scope_section = get_active_scope_section(act_it)
+            if scope_section then
+                -- k01jan (Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ° Ð¿Ñ€Ð¸Ñ†ÐµÐ»ÑŒÐ½Ñ‹Ñ… ÑÐµÑ‚Ð¾Ðº)
+                local scope_sights_lighting = get_string(scope_section, "scope_sights_lighting")
+                if scope_sights_lighting then
+                    turn_on_scope_sights_lighting(scope_section, scope_sights_lighting)
+                    nv_scope_fx_autoenable = true
+                end
+                -- EOF k01jan
+                local nightvision_section = get_string(scope_section, "nightvision_sect")
+                if nightvision_section and dsh_acumm.has_power() > 0 then
+                    turn_on_nv_scope_fx(nightvision_section)
+                    nv_scope_fx_autoenable = true
+                    active_nv_scope_device = act_it
+                end
+            end
         end
-        -- EOF k01jan
-        local nightvision_section = get_string(
-          scope_section, "nightvision_sect"
-        )
-        if nightvision_section and dsh_acumm.has_power() > 0 then
-          turn_on_nv_scope_fx( nightvision_section )
-          nv_scope_fx_autoenable = true
-          active_nv_scope_device = act_it
-        end
-      end
+    elseif mode == false and night_vision_scope_fx_on then
+        turn_off_nv_scope_fx()
+        turn_off_scope_sights_lighting()
+        active_nv_scope_device = nil
     end
-  elseif mode == false and night_vision_scope_fx_on then
-    turn_off_nv_scope_fx()
-    turn_off_scope_sights_lighting()
-    active_nv_scope_device = nil
-  end
 end
 
-
--- Ñòàðò íî÷íèêà â ïðèöåëå (íå èñïîëüçîâàòü íàïðÿìóþ)
+-- Ð¡Ñ‚Ð°Ñ€Ñ‚ Ð½Ð¾Ñ‡Ð½Ð¸ÐºÐ° Ð² Ð¿Ñ€Ð¸Ñ†ÐµÐ»Ðµ (Ð½Ðµ Ð¸ÑÐ¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÑŒ Ð½Ð°Ð¿Ñ€ÑÐ¼ÑƒÑŽ)
 local night_vision_scope_fx_eff = false
 
-function turn_on_nv_scope_fx( nightvision_section )
-  local nightvision_fx = get_string( nightvision_section, "pp_eff_name" )
-  if nightvision_fx then
-    standby_nv_fx( true )
-    level.add_pp_effector( nightvision_fx, 2998, true )
-    level.set_pp_effector_factor( 2998, nv_scope_ppe_factor )
-    night_vision_scope_fx_on  = true
-    night_vision_scope_fx_eff = true
-  end
-end
-
--- Îñòàíîâêà íî÷íèêà â ïðèöåëå (íå èñïîëüçîâàòü íàïðÿìóþ)
-function turn_off_nv_scope_fx()
-  if night_vision_scope_fx_eff then
-    level.add_pp_effector( "nv_off.ppe", 2998, false )
-    night_vision_scope_fx_eff = false
-  end
-  night_vision_scope_fx_on = false
-  standby_nv_fx( false )
-end
-
-
--- Âêëþ÷åíèå/âûêëþ÷åíèå ÏÍÂ áèíîêëÿ èç ìåíþ áûñòðîãî äîñòóïà
-function quicklaunch_nv_binocular_call()
-  if not night_vision_binocular_fx_on then
-    nv_binocular_fx( true  )
-  else
-    nv_binocular_fx( false )
-  end
-end
-
--- Ñòàðò/îñòàíîâêà ðàáîòû ÏÍÂ â áèíîêëå
-function nv_binocular_fx( mode )
-  if
-    mode == true
-    and ( not night_vision_binocular_fx_on )
-    and ( not night_vision_fx_not_sniper )
-  then
-    local act_it = db.actor:active_item()
-    if act_it and act_it:is_binoculars() then
-      local nightvision_section = get_string(
-        act_it:section(), "nightvision_sect"
-      )
-      if nightvision_section and dsh_acumm.has_power() > 0 then
-        turn_on_nv_binocular_fx( nightvision_section )
-      end
+function turn_on_nv_scope_fx(nightvision_section)
+    local nightvision_fx = get_string(nightvision_section, "pp_eff_name")
+    if nightvision_fx then
+        standby_nv_fx(true)
+        level.add_pp_effector(nightvision_fx, 2998, true)
+        level.set_pp_effector_factor(2998, nv_scope_ppe_factor)
+        night_vision_scope_fx_on = true
+        night_vision_scope_fx_eff = true
     end
-  elseif mode == false and night_vision_binocular_fx_on then
-    turn_off_nv_binocular_fx()
-  end
 end
 
-
--- Ñòàðò íî÷íèêà â áèíîêëå (íå èñïîëüçîâàòü íàïðÿìóþ)
-function turn_on_nv_binocular_fx( nightvision_section )
-  local nightvision_fx = get_string( nightvision_section, "pp_eff_name" )
-  if nightvision_fx then
-    level.add_pp_effector( nightvision_fx, 2999, true )
-    level.set_pp_effector_factor( 2999, nv_binocular_ppe_factor )
-    night_vision_binocular_fx_on = true
-  end
+-- ÐžÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ° Ð½Ð¾Ñ‡Ð½Ð¸ÐºÐ° Ð² Ð¿Ñ€Ð¸Ñ†ÐµÐ»Ðµ (Ð½Ðµ Ð¸ÑÐ¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÑŒ Ð½Ð°Ð¿Ñ€ÑÐ¼ÑƒÑŽ)
+function turn_off_nv_scope_fx()
+    if night_vision_scope_fx_eff then
+        level.add_pp_effector("nv_off.ppe", 2998, false)
+        night_vision_scope_fx_eff = false
+    end
+    night_vision_scope_fx_on = false
+    standby_nv_fx(false)
 end
 
+-- Ð’ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ðµ/Ð²Ñ‹ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ðµ ÐŸÐÐ’ Ð±Ð¸Ð½Ð¾ÐºÐ»Ñ Ð¸Ð· Ð¼ÐµÐ½ÑŽ Ð±Ñ‹ÑÑ‚Ñ€Ð¾Ð³Ð¾ Ð´Ð¾ÑÑ‚ÑƒÐ¿Ð°
+function quicklaunch_nv_binocular_call()
+    if not night_vision_binocular_fx_on then
+        nv_binocular_fx(true)
+    else
+        nv_binocular_fx(false)
+    end
+end
 
--- Îñòàíîâêà íî÷íèêà â áèíîêëå (íå èñïîëüçîâàòü íàïðÿìóþ)
+-- Ð¡Ñ‚Ð°Ñ€Ñ‚/Ð¾ÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ° Ñ€Ð°Ð±Ð¾Ñ‚Ñ‹ ÐŸÐÐ’ Ð² Ð±Ð¸Ð½Ð¾ÐºÐ»Ðµ
+function nv_binocular_fx(mode)
+    if mode == true and not night_vision_binocular_fx_on and not night_vision_fx_not_sniper then
+        local act_it = db.actor:active_item()
+        if act_it and act_it:is_binoculars() then
+            local nightvision_section = get_string(act_it:section(), "nightvision_sect")
+            if nightvision_section and dsh_acumm.has_power() > 0 then
+                turn_on_nv_binocular_fx(nightvision_section)
+            end
+        end
+    elseif mode == false and night_vision_binocular_fx_on then
+        turn_off_nv_binocular_fx()
+    end
+end
+
+-- Ð¡Ñ‚Ð°Ñ€Ñ‚ Ð½Ð¾Ñ‡Ð½Ð¸ÐºÐ° Ð² Ð±Ð¸Ð½Ð¾ÐºÐ»Ðµ (Ð½Ðµ Ð¸ÑÐ¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÑŒ Ð½Ð°Ð¿Ñ€ÑÐ¼ÑƒÑŽ)
+function turn_on_nv_binocular_fx(nightvision_section)
+    local nightvision_fx = get_string(nightvision_section, "pp_eff_name")
+    if nightvision_fx then
+        level.add_pp_effector(nightvision_fx, 2999, true)
+        level.set_pp_effector_factor(2999, nv_binocular_ppe_factor)
+        night_vision_binocular_fx_on = true
+    end
+end
+
+-- ÐžÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ° Ð½Ð¾Ñ‡Ð½Ð¸ÐºÐ° Ð² Ð±Ð¸Ð½Ð¾ÐºÐ»Ðµ (Ð½Ðµ Ð¸ÑÐ¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÑŒ Ð½Ð°Ð¿Ñ€ÑÐ¼ÑƒÑŽ)
 function turn_off_nv_binocular_fx()
-  level.add_pp_effector( "nv_off.ppe", 2999, false )
-  night_vision_binocular_fx_on = false
+    level.add_pp_effector("nv_off.ppe", 2999, false)
+    night_vision_binocular_fx_on = false
 end
 
-
--- Âêëþ÷åíèå/âûêëþ÷åíèå ÏÍÂ ÁÒÐ
+-- Ð’ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ðµ/Ð²Ñ‹ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ðµ ÐŸÐÐ’ Ð‘Ð¢Ð 
 function quicklaunch_nv_btr_call()
-  if not night_vision_btr_fx_on then
-    nv_btr_fx( true  )
-  else
-    nv_btr_fx( false )
-  end
+    if not night_vision_btr_fx_on then
+        nv_btr_fx(true)
+    else
+        nv_btr_fx(false)
+    end
 end
 
-
--- Ñòàðò/îñòàíîâêà ðàáîòû ÏÍÂ ÁÒÐ
-function nv_btr_fx( mode )
-  if mode == true and not night_vision_fx_not_btr then
-    turn_on_nv_btr_fx( btr_nightvision_section )
-  elseif mode == false and night_vision_btr_fx_on then
-    turn_off_nv_btr_fx()
-  end
+-- Ð¡Ñ‚Ð°Ñ€Ñ‚/Ð¾ÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ° Ñ€Ð°Ð±Ð¾Ñ‚Ñ‹ ÐŸÐÐ’ Ð‘Ð¢Ð 
+function nv_btr_fx(mode)
+    if mode == true and not night_vision_fx_not_btr then
+        turn_on_nv_btr_fx(btr_nightvision_section)
+    elseif mode == false and night_vision_btr_fx_on then
+        turn_off_nv_btr_fx()
+    end
 end
 
-
--- Ñòàðò ÏÍÂ ÁÒÐ (íå èñïîëüçîâàòü íàïðÿìóþ)
-function turn_on_nv_btr_fx( nightvision_section )
-  local nightvision_fx = get_string(
-    nightvision_section, "pp_eff_name"
-  )
-  if nightvision_fx then
-    level.add_pp_effector( nightvision_fx, 2996, true )
-    level.set_pp_effector_factor( 2996, nv_btr_ppe_factor )
-    night_vision_btr_fx_on = true
-  end
+-- Ð¡Ñ‚Ð°Ñ€Ñ‚ ÐŸÐÐ’ Ð‘Ð¢Ð  (Ð½Ðµ Ð¸ÑÐ¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÑŒ Ð½Ð°Ð¿Ñ€ÑÐ¼ÑƒÑŽ)
+function turn_on_nv_btr_fx(nightvision_section)
+    local nightvision_fx = get_string(nightvision_section, "pp_eff_name")
+    if nightvision_fx then
+        level.add_pp_effector(nightvision_fx, 2996, true)
+        level.set_pp_effector_factor(2996, nv_btr_ppe_factor)
+        night_vision_btr_fx_on = true
+    end
 end
 
-
--- Îñòàíîâêà ÏÍÂ ÁÒÐ (íå èñïîëüçîâàòü íàïðÿìóþ)
+-- ÐžÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ° ÐŸÐÐ’ Ð‘Ð¢Ð  (Ð½Ðµ Ð¸ÑÐ¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÑŒ Ð½Ð°Ð¿Ñ€ÑÐ¼ÑƒÑŽ)
 function turn_off_nv_btr_fx()
-  level.remove_pp_effector( 2996 )
-  night_vision_btr_fx_on = false
+    level.remove_pp_effector(2996)
+    night_vision_btr_fx_on = false
 end
-
-
-
 
 function get_active_nv_device()
-  if night_vision_scope_fx_on then
-    return active_nv_scope_device
-  elseif night_vision_fx_on then
-    return active_nv_device
-  end
-  return nil
-end
-
-
-function on_hit( obj, amount, local_direction, who, bone_index )
-  if amount > 0 and bone_index and bone_index > 0 and db.actor:alive() then
-    if bone_index >= 11 and bone_index < 18 then -- ïîïàäàíèå â ãîëîâó
-      local active_nv = get_active_nv_device()
-      if active_nv then
-        if math.random() < 0.9 then
-          db.actor:move_to_ruck( active_nv )
-        end
-      end
+    if night_vision_scope_fx_on then
+        return active_nv_scope_device
+    elseif night_vision_fx_on then
+        return active_nv_device
     end
-  end
+    return nil
 end
 
+function on_hit(obj, amount, local_direction, who, bone_index)
+    if amount > 0 and bone_index and bone_index > 0 and db.actor:alive() then
+        if bone_index >= 11 and bone_index < 18 then -- Ð¿Ð¾Ð¿Ð°Ð´Ð°Ð½Ð¸Ðµ Ð² Ð³Ð¾Ð»Ð¾Ð²Ñƒ
+            local active_nv = get_active_nv_device()
+            if active_nv then
+                if math.random() < 0.9 then
+                    db.actor:move_to_ruck(active_nv)
+                end
+            end
+        end
+    end
+end
 
 function on_destroy()
-  turn_off_scope_sights_lighting()
-  get_grids():reset()
+    turn_off_scope_sights_lighting()
+    get_grids():reset()
 end
-
 
 local GRIDS
 function get_grids()
-  if not GRIDS then
-    GRIDS = grid_static()
-  end
-  return GRIDS
+    if not GRIDS then
+        GRIDS = grid_static()
+    end
+    return GRIDS
 end
-
 
 function on_game_load()
-  if GRIDS then
-    GRIDS:reset()
-    GRIDS:update_rects()
-  else
-    GRIDS = grid_static()
-  end
+    if GRIDS then
+        GRIDS:reset()
+        GRIDS:update_rects()
+    else
+        GRIDS = grid_static()
+    end
 end
-
 
 function on_main_menu()
-  get_grids():update_rects()
+    get_grids():update_rects()
 end
 
-
-class "grid_static" ( CUIScriptWnd )
-function grid_static:__init() super()
-  self.xml = CScriptXmlInit()
-  self.xml:ParseFile( "ui_scope_grids.xml" )
-  self:Init( 0, 0, 1024, 768 )
-  self.initialized = false
-  self.statics     = {}
+class "grid_static"(CUIScriptWnd)
+function grid_static:__init()
+    super()
+    self.xml = CScriptXmlInit()
+    self.xml:ParseFile("ui_scope_grids.xml")
+    self:Init(0, 0, 1024, 768)
+    self.initialized = false
+    self.statics = {}
 end
-
 
 function grid_static:reset()
-  if self.initialized then
-    get_hud():RemoveDialogToRender( self )
-    self.initialized = false
-  end
+    if self.initialized then
+        get_hud():RemoveDialogToRender(self)
+        self.initialized = false
+    end
 end
-
 
 function grid_static:add_to_render()
-  if not self.initialized then
-    get_hud():AddDialogToRender( self )
-    self.initialized = true
-  end
+    if not self.initialized then
+        get_hud():AddDialogToRender(self)
+        self.initialized = true
+    end
 end
-
 
 function grid_static:update_rects()
-  local dev    = device()
-  local ratio  = dev.width / dev.height
-  local width  = math.floor( 1024 * 1.6 / ratio )
-  local offset = math.ceil( ( 1024 - width ) / 2 )
-  for k, st in pairs( self.statics ) do
-    st:SetWndRect( offset, 0, width, 768 )
-    st:Show( false )
-    st:SetStretchTexture( true )
-  end
+    local dev = device()
+    local ratio = dev.width / dev.height
+    local width = math.floor(1024 * 1.6 / ratio)
+    local offset = math.ceil((1024 - width) / 2)
+    for k, st in pairs(self.statics) do
+        st:SetWndRect(offset, 0, width, 768)
+        st:Show(false)
+        st:SetStretchTexture(true)
+    end
 end
-
 
 function grid_static:is_active()
-  for k, st in pairs( self.statics ) do
-    if st:IsShown() then return true end
-  end
-  return false
-end
-
-
-function grid_static:show_static( static, status )
-  local st = self.statics[ static ]
-  if not st then
-    st = self.xml:InitStatic( static, self )
-    self.statics[ static ] = st
-    self:update_rects()
-  end
-  st:Show( true )
-  if status then
-    self:add_to_render()
-  end
-end
-
-
-function grid_static:hide_static( static )
-  if not static then
-    for k, st in pairs( self.statics ) do
-      if st:IsShown() then
-        static = k
-        break
-      end
+    for k, st in pairs(self.statics) do
+        if st:IsShown() then
+            return true
+        end
     end
-  end
-  if not static then return end
-  local st = self.statics[ static ]
-  if st and st:IsShown() then
-    st:Show( false )
-    self:reset()
-  end
+    return false
 end
 
+function grid_static:show_static(static, status)
+    local st = self.statics[static]
+    if not st then
+        st = self.xml:InitStatic(static, self)
+        self.statics[static] = st
+        self:update_rects()
+    end
+    st:Show(true)
+    if status then
+        self:add_to_render()
+    end
+end
 
-function can_light_sights( sect )
-  return true
---[=[
+function grid_static:hide_static(static)
+    if not static then
+        for k, st in pairs(self.statics) do
+            if st:IsShown() then
+                static = k
+                break
+            end
+        end
+    end
+    if not static then
+        return
+    end
+    local st = self.statics[static]
+    if st and st:IsShown() then
+        st:Show(false)
+        self:reset()
+    end
+end
+
+function can_light_sights(sect)
+    return true
+    --[=[
   if
     get_bool( sect, "ogse_night_vision.acog_tritium", false )
     or dsh_acumm.has_power() > 0
@@ -698,90 +610,89 @@ function can_light_sights( sect )
 --]=]
 end
 
-
 local replaced_textures = {}
 
-function turn_on_scope_sights_lighting( scope_sect, texture )
-  if not can_light_sights( scope_sect ) then return end
-  night_vision_scope_fx_on = true
-  if
-    get_bool( scope_sect, "ignore_scope_texture", false )
-    or not get_string( scope_sect, "scope_texture" )
-  then
-    local t = parse_names( texture )
-    for i = 1, table.getn( t ), 2 do
-      local tex1, tex2 = t[ i ], t[ i + 1 ]
-      if not replaced_textures[ tex1 ] then
-        local textures   = texture_find( tex1 )
-        local texture    = textures[ tex1 ]
-        texture:load( tex2 )
-        replaced_textures[ tex1 ] = texture
-      end
+function turn_on_scope_sights_lighting(scope_sect, texture)
+    if not can_light_sights(scope_sect) then
+        return
     end
-  else
-    get_grids():show_static( texture, true )
-    ogse_signals.get_mgr():call( "on_scope_sights_lighting" )
-  end
+    night_vision_scope_fx_on = true
+    if get_bool(scope_sect, "ignore_scope_texture", false) or not get_string(scope_sect, "scope_texture") then
+        local t = parse_names(texture)
+        for i = 1, table.getn(t), 2 do
+            local tex1, tex2 = t[i], t[i + 1]
+            if not replaced_textures[tex1] then
+                local textures = texture_find(tex1)
+                local texture = textures[tex1]
+                texture:load(tex2)
+                replaced_textures[tex1] = texture
+            end
+        end
+    else
+        get_grids():show_static(texture, true)
+        ogse_signals.get_mgr():call("on_scope_sights_lighting")
+    end
 end
-
 
 function turn_off_scope_sights_lighting()
-  for name, texture in pairs( replaced_textures ) do
-    texture:load( name )
-    replaced_textures[ name ] = nil
-  end
-  get_grids():hide_static()
-  night_vision_scope_fx_on = false
+    for name, texture in pairs(replaced_textures) do
+        texture:load(name)
+        replaced_textures[name] = nil
+    end
+    get_grids():hide_static()
+    night_vision_scope_fx_on = false
 end
 
-
-function get_active_scope_section( wpn )
-	if not wpn then wpn = db.actor:active_item() end
-  if not wpn then return end
-  if     ogse_wpn_utils.get_scope_status( wpn ) == 1 then
-    return wpn:section()
-  elseif ogse_wpn_utils.get_scope_status( wpn ) == 2 then
-	local scope_status = ogse_wpn_utils.get_scope_flag( wpn )
-	if scope_status then
-		local sect       = wpn:section()
-      if get_bool( sect, "ignore_scope_texture", false ) then
-        return sect
-      end
-      local scope_sect = get_string_wq( sect, "scope_name" )
-		if scope_sect then return scope_sect end
-	end
+function get_active_scope_section(wpn)
+    if not wpn then
+        wpn = db.actor:active_item()
+    end
+    if not wpn then
+        return
+    end
+    if ogse_wpn_utils.get_scope_status(wpn) == 1 then
+        return wpn:section()
+    elseif ogse_wpn_utils.get_scope_status(wpn) == 2 then
+        local scope_status = ogse_wpn_utils.get_scope_flag(wpn)
+        if scope_status then
+            local sect = wpn:section()
+            if get_bool(sect, "ignore_scope_texture", false) then
+                return sect
+            end
+            local scope_sect = get_string_wq(sect, "scope_name")
+            if scope_sect then
+                return scope_sect
+            end
+        end
+    end
 end
-end
-
 
 local scope_colored = false
 
 function turn_on_scope_color()
-  if scope_colored then return end
-  local scope_sect = get_active_scope_section()
-  if scope_sect then
-    if night_vision_scope_fx_on == false then -- íî÷íîé ðåæèì íå âêëþ÷åí
-      local scope_color = get_string(
-        scope_sect, "scope_color_sect", "0,0,0,0"
-      )
-      cmd( "r2_color_grading", scope_color )
+    if scope_colored then
+        return
     end
-  end
-  scope_colored = true
+    local scope_sect = get_active_scope_section()
+    if scope_sect then
+        if night_vision_scope_fx_on == false then -- Ð½Ð¾Ñ‡Ð½Ð¾Ð¹ Ñ€ÐµÐ¶Ð¸Ð¼ Ð½Ðµ Ð²ÐºÐ»ÑŽÑ‡ÐµÐ½
+            local scope_color = get_string(scope_sect, "scope_color_sect", "0,0,0,0")
+            cmd("r2_color_grading", scope_color)
+        end
+    end
+    scope_colored = true
 end
-
 
 function turn_off_scope_color()
-  if scope_colored then
-    cmd( "r2_color_grading", "0,0,0,0" )
-    scope_colored = false
-  end
+    if scope_colored then
+        cmd("r2_color_grading", "0,0,0,0")
+        scope_colored = false
+    end
 end
 
-
 function on_first_update()
-  local sm = ogse_signals.get_mgr()
-  sm:subscribe({ signal = "on_item_to_ruck", fun = this.chek_drop_pnv })
-  sm:subscribe({ signal = "on_item_to_slot", fun = this.chek_outfit_double_pnv })
-  try_to_restart_nv_fx()
+    local sm = ogse_signals.get_mgr()
+    sm:subscribe({ signal = "on_item_to_ruck", fun = this.chek_drop_pnv })
+    sm:subscribe({ signal = "on_item_to_slot", fun = this.chek_outfit_double_pnv })
+    try_to_restart_nv_fx()
 end

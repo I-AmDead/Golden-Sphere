@@ -1,0 +1,142 @@
+[detector_base_hud]
+attach_place_idx                         = 1
+
+hands_position                           = 0.0, 0.0, 0.0
+hands_orientation                        = 0.0, 0.0, 0.0
+hands_position_16x9                      = 0.0, 0.0, 0.0
+hands_orientation_16x9                   = 0.0, 0.0, 0.0
+
+aim_hud_offset_pos                       = 0, 0, 0
+aim_hud_offset_rot                       = 0, 0, 0
+
+aim_hud_offset_pos_16x9                  = 0, 0, 0
+aim_hud_offset_rot_16x9                  = 0, 0, 0
+
+gl_hud_offset_pos                        = 0, 0, 0
+gl_hud_offset_rot                        = 0, 0, 0
+
+gl_hud_offset_pos_16x9                   = 0, 0, 0
+gl_hud_offset_rot_16x9                   = 0, 0, 0
+
+lean_hud_offset_pos                      = 0, 0, 0
+lean_hud_offset_rot                      = 0, 0, 0
+
+anm_idle_moving_speed_k                  = 1.0
+anm_idle_moving_slow_speed_k             = 0.8
+anm_idle_moving_crouch_speed_k           = 0.6
+anm_idle_moving_crouch_slow_speed_k      = 0.4
+
+hud_fov                                  = 0.7
+
+freelook_z_offset_mul                    = 0.6
+
+[afscanner]:identity_immunities
+class                                    = DET_ELIT
+cform                                    = skeleton
+visual                                   = dynamics\devices\dev_detector_3\dev_detector_3
+
+hud                                      = detector_elite_hud
+animation_slot                           = 7
+
+inv_name                                 = st_detector3
+inv_name_short                           = st_detector3
+description                              = st_detector3_descr
+
+slot                                     = 8
+ef_detector_type                         = 1
+inv_weight                               = 0.5
+
+inv_grid_width                           = 1
+inv_grid_height                          = 1
+inv_grid_x                               = 5
+inv_grid_y                               = 0
+cost                                     = 50000
+default_to_ruck                          = false
+
+ui_p                                     = -0.0302, -0.0222, -0.0113
+ui_r                                     = -3, -40, -0.4
+
+af_radius                                = 35
+af_vis_radius                            = 5
+
+af_class_all                             = true
+af_sound_all_                            = detectors\art_beep1
+af_freq_all                              = 0.05, 2
+
+zone_class_all                           = true
+zone_sound_all_                          = detectors\DA-2_beep1
+zone_freq_all                            = 0.5, 30
+
+attach_angle_offset                      = -1.303, -1.493, -1.202
+attach_position_offset                   = 0.110, -0.019, 0.000
+attach_bone_name                         = bip01_l_hand
+auto_attach                              = false
+
+snd_draw                                 = weapons\detector_draw
+snd_holster                              = weapons\detector_hide
+snd_draw_fast                            = weapons\detector_draw
+snd_holster_fast                         = weapons\detector_hide
+
+snd_sprint_start                         = weapons\sprint_start
+snd_sprint_idle                          = weapons\draw_silent
+snd_sprint_end                           = weapons\sprint_end
+
+snd_gasmask                              = weapons\base_mask_use
+snd_device_switch                        = weapons\base_torch_use
+
+[detector_elite_hud]:detector_base_hud
+
+;ui_bone                 = cover_power
+item_position                            = 0, 0, 0
+item_orientation                         = 0, 0, 0
+
+hands_position                           = 0.023100, -0.069500, -0.061300
+hands_orientation                        = 0.0, 0.0, 0.0
+hands_position_16x9                      = 0.023100, -0.069500, -0.061300
+hands_orientation_16x9                   = 0.0, 0.0, 0.0
+
+item_visual                              = dynamics\devices\dev_detector_3\dev_detector_3_hud
+
+anm_show                                 = veles_draw
+anm_show_fast                            = veles_draw_fast
+anm_hide                                 = veles_hide
+anm_hide_fast                            = veles_hide_fast
+anm_idle                                 = veles_idle
+anm_idle_moving                          = veles_walk
+anm_idle_moving_slow                     = veles_walk
+anm_idle_moving_crouch                   = veles_walk
+anm_idle_moving_crouch_slow              = veles_walk
+
+anm_idle_sprint_start                    = veles_sprint_start
+anm_idle_sprint                          = veles_sprint
+anm_idle_sprint_end                      = veles_sprint_end
+
+;GUNSLINGER SET
+anm_show_wpn                             = veles_hand_draw
+anm_hide_wpn                             = veles_hand_hide
+
+anm_idle_aim_start_wpn                   = veles_aim_start
+anm_idle_aim_wpn                         = veles_aim
+anm_idle_aim_end_wpn                     = veles_aim_end
+
+anm_shots_wpn                            = veles_shoot
+anm_shots_l_wpn                          = veles_shoot
+anm_shots_aim_wpn                        = veles_aim_shoot
+anm_shots_aim_last_wpn                   = veles_aim_shoot
+
+anm_firemode_wpn                         = veles_firemode
+anm_firemode_aim_wpn                     = veles_aim
+
+anm_attack_wpn                           = veles_knife_kick_1
+anm_attack2_wpn                          = veles_knife_kick_2
+
+anm_throw_begin_wpn                      = veles_bolt_start
+anm_throw_start_wpn                      = veles_bolt_start
+anm_throw_idle_wpn                       = veles_bolt_idle
+anm_throw_wpn                            = veles_bolt_end
+
+anm_switch_device                        = veles_headflash
+anm_switch_device_wpn                    = veles_headflash
+
+anm_gasmask                              = veles_clear
+anm_gasmask_wpn                          = veles_clear

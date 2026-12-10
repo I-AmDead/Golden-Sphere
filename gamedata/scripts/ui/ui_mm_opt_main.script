@@ -1,222 +1,467 @@
--- Меню настроек для Теней Чернобыля.
--- KRodin (c) 2018
--- Вырезал поддержку загрузки патчей, первого рендера (т.к. он не поддерживается движком) и прочий мусор.
--- Сделано специально для использования с движком OGSR.
+class "CUIOptionDescrText"
+function CUIOptionDescrText:__init(owner)
+    local xml = CScriptXmlInit()
+    xml:ParseFile("ui_mm_opt.xml")
 
-class "options_dialog" (CUIScriptWnd)
-function options_dialog:__init() super()
-	self:SetFont(GetFontMedium())
+    self.owner = owner
+    self.bg = xml:InitFrame("frame_hint", self.owner)
+    self.bg:SetAutoDelete(true)
+    self.bg:Show(false)
 
-	self.hint_name = nil
-	self.hint_caption = nil
-	self.current_view = nil
+    self.text = xml:InitStatic("hint_description", self.bg)
+    self.text:SetAutoDelete(true)
+    self.text:Show(false)
+end
 
-	self:InitControls()
-	self:InitCallBacks()
-	self:UpdateOptValues()
-	
-	mm = _G.main_menu.get_main_menu()
+function CUIOptionDescrText:ShowText(key)
+    if not key or key == "" then
+        return
+    end
+    local txt = game.translate_string(key)
+    self.text:SetText(txt)
+    self.text:AdjustHeightToText()
+    local x, y = self.owner:GetMousePosX(), self.owner:GetMousePosY()
+    local scr_w, scr_h = 1024, 768
+    local nx = math.min(x + 16, scr_w - self.text:GetWidth() - 20)
+    local ny = math.min(y + 16, scr_h - self.text:GetHeight() - 20)
+    self.bg:SetWndPos(nx, ny)
+    self.bg:SetWndSize(self.text:GetWidth() + 10, self.text:GetHeight() + 10)
+    self.bg:Show(true)
+    self.text:Show(true)
+end
+
+function CUIOptionDescrText:Hide()
+    self.bg:Show(false)
+    self.text:Show(false)
+end
+
+local hint_colors = {
+    ["gray"] = { 255, 255, 255, 255 },
+    ["white"] = { 255, 255, 255, 255 },
+    ["green"] = { 255, 0, 128, 0 },
+    ["yellow"] = { 255, 186, 149, 0 },
+    ["red"] = { 255, 255, 0, 0 },
+}
+
+local function separator(text)
+    return { "", "", "separator", { text, hint_colors.gray } }
+end
+
+local gameplay_params = {
+    { "hud_crosshair", "mm_opt_gameplay", "track", { "ui_mm_show_crosshair", "", hint_colors.white }, { is_bool = true } },
+    { "cl_dynamiccrosshair", "mm_opt_gameplay", "track", { "ui_mm_dyn_crosshair", "", hint_colors.white }, { is_bool = true } },
+    { "hud_crosshair_hard", "mm_opt_gameplay", "track", { "ui_mm_crosshair_hard", "", hint_colors.white }, { is_bool = true } },
+    { "hud_info", "mm_opt_gameplay", "track", { "ui_mm_tips", "", hint_colors.white }, { is_bool = true } },
+    { "hud_crosshair_dist", "mm_opt_gameplay", "track", { "ui_mm_crosshair_distance", "", hint_colors.white }, { is_bool = true } },
+
+    { "g_hand_switch", "mm_opt_gameplay", "track", { "ui_mm_hand_switch", "", hint_colors.white }, { is_bool = true } },
+
+    { "opt_eat_animations", "script", "track", { "ui_mm_eat_animations", "", hint_colors.white }, { is_bool = true } },
+
+    { "opt_wpn_recoil", "script", "track", { "ui_mm_wpn_recoil", "", hint_colors.white }, { is_bool = true } },
+
+    { "g_3d_scopes", "mm_opt_gameplay", "track", { "ui_mm_3d_scopes", "", hint_colors.white }, { is_bool = true } },
+    { "g_3d_pda", "mm_opt_gameplay", "track", { "ui_mm_3d_pda", "", hint_colors.white }, { is_bool = true } },
+
+    { "opt_pop_up_desc", "script", "track", { "ui_mm_pop_up_desc", "", hint_colors.white }, { is_bool = true } },
+
+    { "opt_autosave", "script", "track", { "ui_mm_autosave", "", hint_colors.white }, { is_bool = true } },
+
+    { "keypress_on_start", "mm_opt_gameplay", "track", { "ui_mm_keypress_on_start", "", hint_colors.white }, { is_bool = true } },
+    { "wpn_aim_toggle", "mm_opt_gameplay", "track", { "ui_mm_aim_toggle", "", hint_colors.white }, { is_bool = true } },
+    { "g_mouse_wheel_switch_slot", "mm_opt_gameplay", "track", { "ui_mm_switch_slot", "", hint_colors.white }, { is_bool = true } },
+}
+
+local control_params = {
+    { "mouse_sens", "mm_opt_controls", "track", { "ui_mm_mouse_sense", "", hint_colors.white }, { step = 0.01 } },
+    { "mouse_invert", "mm_opt_controls", "track", { "ui_mm_invert_mouse", "", hint_colors.white }, { is_bool = true } },
+}
+
+local audio_params = {
+    {
+        "snd_device",
+        "mm_opt_sound",
+        "track",
+        { "ui_mm_snd_device", "", hint_colors.white },
+        { is_token = true, depend = "snd" },
+    },
+    { "snd_volume_eff", "mm_opt_sound", "track", { "ui_mm_master_volume", "", hint_colors.white }, { step = 0.01 } },
+    { "snd_volume_music", "mm_opt_sound", "track", { "ui_mm_music_volume", "", hint_colors.white }, { step = 0.01 } },
+    { "snd_efx", "mm_opt_sound", "track", { "ui_mm_eax", "", hint_colors.white }, { is_bool = true } },
+    {
+        "g_music_tracks",
+        "mm_opt_sound",
+        "track",
+        { "ui_mm_ambient", "", hint_colors.white },
+        { is_bool = true, depend = "restart" },
+    },
+}
+
+local video_params = {
+    {
+        "vid_mode",
+        "mm_opt_video",
+        "track",
+        { "ui_mm_resolution", "", hint_colors.white },
+        { is_token = true, depend = "restart" },
+    },
+    {
+        "_preset",
+        "mm_opt_video_preset",
+        "track",
+        { "ui_mm_quality_presets", "", hint_colors.white },
+        { is_token = true, id = "combo_preset", depend = "restart" },
+    },
+    { "r_fps_lock", "mm_opt_video", "track", { "ui_mm_fps_lock", "", hint_colors.white }, { is_token = true } },
+    { "rs_v_sync", "mm_opt_video", "track", { "ui_mm_vsync", "video_settings_desc_16", hint_colors.white }, { is_bool = true } },
+
+    { "g_font_scale_x", "mm_opt_video", "track", { "ui_mm_font_scale_x", "", hint_colors.white }, { step = 0.01 } },
+    { "g_font_scale_y", "mm_opt_video", "track", { "ui_mm_font_scale_y", "", hint_colors.white }, { step = 0.01 } },
+
+    { "ssfx_saturation", "mm_opt_video", "track", { "ui_mm_gamma", "", hint_colors.white }, { step = 0.01 } },
+    { "ssfx_exposure", "mm_opt_video", "track", { "ui_mm_contrast", "", hint_colors.white }, { step = 0.01 } },
+    { "ssfx_gamma", "mm_opt_video", "track", { "ui_mm_brightness", "", hint_colors.white }, { step = 0.01 } },
+
+    { "fov", "mm_opt_video_adv", "track", { "ui_mm_fov", "video_settings_desc_61", hint_colors.white }, { step = 1 } },
+
+    { "rs_vis_distance", "mm_opt_video", "track", { "ui_mm_vis_distance", "video_settings_desc_2", hint_colors.yellow }, { step = 0.1 } },
+    { "r___geometry_lod", "mm_opt_video", "track", { "ui_mm_geometry_lod", "video_settings_desc_3", hint_colors.yellow }, { step = 0.1 } },
+
+    {
+        "r__detail_radius",
+        "mm_opt_video_adv",
+        "track",
+        { "ui_mm_detail_distance", "video_settings_desc_5", hint_colors.red },
+        { step = 1, is_integer = true, smooth = false },
+    },
+    {
+        "r__detail_density",
+        "mm_opt_video_adv",
+        "track",
+        { "ui_mm_detail_density", "video_settings_desc_4", hint_colors.red },
+        { step = 0.01, invert = true, smooth = false },
+    },
+    {
+        "r__detail_scale",
+        "mm_opt_video_adv",
+        "track",
+        { "ui_mm_detail_scale", "", hint_colors.green },
+        { step = 0.01, smooth = false },
+    },
+
+    { "r_aa_mode", "mm_opt_video_adv", "track", { "ui_mm_r_aa_mode", "video_settings_desc_19", hint_colors.green }, { is_token = true } },
+    { "r_aa_cas", "mm_opt_video", "track", { "ui_mm_cas", "video_settings_desc_20", hint_colors.white }, { step = 0.1 } },
+
+    { "r2_ssao", "mm_opt_video_adv", "track", { "ui_mm_ssao_quality", "video_settings_desc_37", hint_colors.red }, { is_token = true } },
+    { "r_ao_mode", "mm_opt_video_adv", "track", { "ui_mm_ao_mode", "video_settings_desc_38", hint_colors.red }, { is_token = true } },
+
+    --{ "r__smap_size",                "mm_opt_video_adv", "track", { "ui_mm_r_smap_size", "ui_mm_r_smap_size_desc", hint_colors.red },                                         { is_token = true, depend = "vid" } },
+    {
+        "r2_sun_quality",
+        "mm_opt_video_adv",
+        "track",
+        { "ui_mm_r2_sun_quality", "", hint_colors.yellow },
+        { is_token = true, depend = "vid" },
+    },
+    { "r2_actor_shadow", "mm_opt_video_adv", "track", { "ui_mm_r2_actor_shadow", "", hint_colors.red }, { is_bool = true } },
+    { "r_sunshafts_mode", "mm_opt_video_adv", "track", { "ui_mm_r2_sunshafts_mode", "video_settings_desc_29", hint_colors.yellow }, { is_token = true } },
+    { "r2_sun_details", "mm_opt_video_adv", "track", { "ui_mm_r2_sun_details", "video_settings_desc_12", hint_colors.red }, { is_bool = true } },
+
+    {
+        "r3_dynamic_wet_surfaces",
+        "mm_opt_video_adv",
+        "track",
+        { "ui_mm_r3_dynamic_wet_surfaces", "video_settings_desc_49", hint_colors.yellow },
+        { is_bool = true, depend = "vid" },
+    },
+    {
+        "r_sslr_enable",
+        "mm_opt_video_adv",
+        "track",
+        { "r_sslr_enable", "video_settings_desc_51", hint_colors.yellow },
+        { is_bool = true, depend = "vid" },
+    },
+
+    {
+        "r4_enable_tessellation",
+        "mm_opt_video_adv",
+        "track",
+        { "ui_mm_r4_enable_tessellation", "video_settings_desc_52", hint_colors.yellow },
+        { is_bool = true, depend = "vid" },
+    },
+
+    { "r2_steep_parallax", "mm_opt_video_adv", "track", { "ui_mm_r2_steep_parallax", "video_settings_desc_39", hint_colors.yellow }, { is_bool = true } },
+
+    { "g_dof_reload", "mm_opt_video_adv", "track", { "ui_mm_r2_reload_dof", "video_settings_desc_41", hint_colors.white }, { is_bool = true } },
+    { "g_dof_zoom", "mm_opt_video_adv", "track", { "ui_mm_r2_zoom_dof", "video_settings_desc_42", hint_colors.white }, { is_bool = true } },
+    { "ssfx_wpn_dof_2", "mm_opt_video_adv", "track", { "ui_mm_dof_zoom_param", "", hint_colors.white }, { step = 0.01 } },
+
+    {
+        "r2_mblur_enable",
+        "mm_opt_video_adv",
+        "track",
+        { "ui_mm_mblur", "video_settings_desc_1", hint_colors.white },
+        { is_bool = true, depend = "restart" },
+    },
+    { "r2_mblur", "mm_opt_video_adv", "track", { "ui_mm_mblur_param", "", hint_colors.white }, { step = 0.01 } },
+
+    { "r2_mask", "mm_opt_video_adv", "track", { "ui_mm_r2_mask", "", hint_colors.white }, { is_bool = true } },
+    { "r2_visor_refl", "mm_opt_video_adv", "track", { "ui_mm_r2_visor_refl", "", hint_colors.white }, { is_bool = true } },
+    { "r2_rain_drops", "mm_opt_video_adv", "track", { "ui_mm_r2_rain_drops", "video_settings_desc_47", hint_colors.white }, { is_bool = true } },
+
+    { "r2_volumetric_lights", "mm_opt_video_adv", "track", { "ui_mm_volumetric_light", "video_settings_desc_50", hint_colors.yellow }, { is_bool = true } },
+    { "ai_use_torch_dynamic_lights", "mm_opt_video_adv", "track", { "ui_mm_npc_torch", "video_settings_desc_14", hint_colors.yellow }, { is_bool = true } },
+
+    { "r3_volumetric_smoke", "mm_opt_video_adv", "track", { "ui_mm_r3_volumetric_smoke", "", hint_colors.yellow }, { is_bool = true } },
+
+    { "r_lens_flare", "mm_opt_video_adv", "track", { "ui_mm_r2_lens_flare", "", hint_colors.white }, { is_bool = true } },
+}
+
+--local adv_opt_params = {}
+
+--function append_opt(t)
+--    for _, v in ipairs(t) do
+--        table.insert(adv_opt_params, v)
+--    end
+--end
+
+class "options_dialog"(CUIScriptWnd)
+function options_dialog:__init(owner)
+    super()
+    self:SetFont(GetFontMedium())
+    self.owner = owner
+
+    self.current_view = nil
+
+    self:InitControls()
+    self:InitCallBacks()
+
+    self:SetPage(1)
 end
 
 function options_dialog:__finalize()
-	--log1("--options_dialog:__finalize() called!")
+    --log1("--options_dialog:__finalize() called!")
 end
 
 function options_dialog:InitControls()
-	self:Init(0,0,1024,768)
-	self:Enable(true)
+    self:Init(0, 0, 1024, 768)
+    self:Enable(true)
 
-	local xml = CScriptXmlInit()
-	xml:ParseFile("ui_mm_opt.xml")
+    local xml = CScriptXmlInit()
+    xml:ParseFile("ui_mm_opt.xml")
 
-	xml:InitStatic("background", self)
-	self.dialog = xml:InitStatic("main_dialog:dialog", self)
+    if self.owner then
+        xml:InitStatic("background", self)
+    end
 
-	xml:InitFrame("frame_hint", self)
-	self.hint_name = xml:InitStatic("hint_name", self)
-	self.hint_caption = xml:InitStatic("hint_caption", self)	
-	self.current_view = 1
+    local live_mode = not self.owner
 
-	xml:InitStatic("main_dialog:cap_options", self.dialog)
+    if live_mode then
+        self.dialog = xml:InitStatic("main_dialog:dialog_ingame", self)
+    else
+        self.dialog = xml:InitStatic("main_dialog:dialog", self)
+    end
 
-	self.dlg_video = ui_mm_opt_video.opt_video()
-	self.dlg_video:InitControls(55, 74, xml, self)
-	self.dialog:AttachChild(self.dlg_video)
+    self.frame_buttons = xml:InitFrame("main_dialog:frame_buttons", self)
 
-	self.dlg_sound = ui_mm_opt_sound.opt_sound()
-	self.dlg_sound:InitControls(55, 74, xml, self)
-	self.dlg_sound:Show(false)
-	self.dialog:AttachChild(self.dlg_sound)
+    self.opt_descr_wnd = CUIOptionDescrText(self)
 
-	self.dlg_gameplay = ui_mm_opt_gameplay.opt_gameplay()
-	self.dlg_gameplay:InitControls(55, 74, xml, self)
-	self.dlg_gameplay:Show(false)
-	self.dialog:AttachChild(self.dlg_gameplay)
+    local pages = {}
 
-	self.dlg_controls = ui_mm_opt_controls.opt_controls()
-	self.dlg_controls:InitControls(55, 74, xml, self)
-	self.dlg_controls:Show(false)
-	self.dialog:AttachChild(self.dlg_controls)
+    local function add_page(title, control)
+        control.title = game.translate_string(title)
+        table.insert(pages, control)
+    end
 
-	self.dlg_video_adv = ui_mm_opt_video_adv.opt_video_adv()
-	self.dlg_video_adv:InitControls(55, 74, xml, self)
-	self.dlg_video_adv:Show(false)
-	self.dialog:AttachChild(self.dlg_video_adv)
+    add_page("ui_mm_video", ui_mm_opt_adv.opt_adv(video_params, live_mode))
+    add_page("ui_mm_sound", ui_mm_opt_adv.opt_adv(audio_params, live_mode))
+    add_page("ui_mm_gameplay", ui_mm_opt_adv.opt_adv(gameplay_params, live_mode))
+    add_page("ui_mm_controls", ui_mm_opt_controls.opt_controls())
 
-	local btn = xml:Init3tButton("main_dialog:btn_accept", self.dialog)
-	self:Register(btn, "btn_accept")
+    self.pages = pages
 
-	btn = xml:Init3tButton("main_dialog:btn_cancel", self.dialog)
-	self:Register(btn, "btn_cancel")
+    for i, v in ipairs(self.pages) do
+        v:Init(0, 0, 738, 500)
+        v:SetAutoDelete(true)
 
-	self.tab = xml:InitTab("main_dialog:tab", self.dialog)
-	self:Register(self.tab, "tab")
+        xml:InitFrame("frame", v)
 
-	self.message_box = CUIMessageBoxEx()
-	self.message_box:Init("message_box_restart_game")
+        v:InitControls(xml, self)
+        v:Show(false)
+        self.dialog:AttachChild(v)
+
+        local btn = xml:Init3tButton("main_dialog:btn_item", self.frame_buttons)
+        btn:SetText(v.title)
+        btn:SetWndPos((i - 1) * btn:GetWidth(), 0)
+        v.button = btn
+
+        local goToPage = function()
+            self:SetPage(i)
+        end
+
+        self:Register(btn, "btn_to_controls_" .. i)
+        self:AddCallback("btn_to_controls_" .. i, ui_events.BUTTON_CLICKED, goToPage)
+    end
+
+    local btn = xml:Init3tButton("main_dialog:btn_accept", self.dialog)
+    self:Register(btn, "btn_accept")
+
+    btn = xml:Init3tButton("main_dialog:btn_cancel", self.dialog)
+    self:Register(btn, "btn_cancel")
+
+    if not live_mode then
+        self.search_edit = xml:InitEditBox("main_dialog:search_edit", self.dialog)
+        self:Register(self.search_edit, "search_edit")
+        self:AddCallback("search_edit", ui_events.EDIT_TEXT_CHANGED, self.OnSearchChanged, self)
+    end
+
+    self.message_box = CUIMessageBoxEx()
+    self.message_box:Init("message_box_restart_game")
 end
 
-function options_dialog:UpdateOptValues(flag) --true - применить настройки, false - отменить настройки, nil - просто обновить дефолтные значения
-	local OptMgr = COptionsManager()
-	local opt_tbl = {"mm_opt_video_preset", "mm_opt_video", "mm_opt_video_adv", "mm_opt_gameplay", "mm_opt_sound", "mm_opt_controls", "key_binding"}
-	for _, opt_name in ipairs(opt_tbl) do
-		if flag == true then
-			OptMgr:SaveValues(opt_name)
-		elseif flag == false then
-			OptMgr:UndoGroup(opt_name)
-		end
-	end
-	if flag == true then
-		OptMgr:OptionsPostAccept()
-	end
-	for _, opt_name in ipairs(opt_tbl) do
-		OptMgr:SetCurrentValues(opt_name)
-		OptMgr:SaveBackupValues(opt_name)
-	end
+local opt_tbl = { "mm_opt_video_preset", "mm_opt_video", "mm_opt_video_adv", "mm_opt_gameplay", "mm_opt_sound", "mm_opt_controls", "key_binding" }
+
+function options_dialog:UpdateOptValues(flag)
+    if flag == false then
+        game_options.init()
+    end
+
+    local OptMgr = COptionsManager()
+    for _, opt_name in ipairs(opt_tbl) do
+        if flag == true then
+            OptMgr:SaveValues(opt_name)
+        elseif flag == false then
+            OptMgr:UndoGroup(opt_name)
+        end
+    end
+    if flag == true then
+        OptMgr:OptionsPostAccept()
+    end
+    for _, opt_name in ipairs(opt_tbl) do
+        OptMgr:SetCurrentValues(opt_name)
+        OptMgr:SaveBackupValues(opt_name)
+    end
+
+    for _, v in ipairs(self.pages) do
+        if flag == true and v.script_save then
+            v:script_save()
+        elseif v.script_load then
+            v:script_load()
+        end
+    end
+
+    if flag == true then
+        game_options.save()
+    end
 end
 
 function options_dialog:InitCallBacks()
-	self:AddCallback("tab", ui_events.TAB_CHANGED, self.OnTabChange, self)
-	self:AddCallback("btn_advanced_graphic", ui_events.BUTTON_CLICKED, self.OnBtnAdvGraphic, self)
-	self:AddCallback("btn_accept", ui_events.BUTTON_CLICKED, self.OnBtnAccept, self)
-	self:AddCallback("btn_cancel", ui_events.BUTTON_CLICKED, self.OnBtnCancel, self)
-	self:AddCallback("combo_preset", ui_events.LIST_ITEM_SELECT, self.OnPresetChanged, self)	
-	self:AddCallback("btn_simply_graphic", ui_events.BUTTON_CLICKED, self.OnSimplyGraphic, self)	
-	self:AddCallback("btn_keyb_default", ui_events.BUTTON_CLICKED, self.Onbtn_keyb_default, self)
-	self:AddCallback("btn_advanced_graphic", ui_events.STATIC_FOCUS_RECEIVED, self.HintRefresh, self)
-	self:AddCallback("btn_accept",           ui_events.STATIC_FOCUS_RECEIVED, self.HintRefresh, self)
-	self:AddCallback("btn_cancel",           ui_events.STATIC_FOCUS_RECEIVED, self.HintRefresh, self)
-	self:AddCallback("btn_default_graphic",  ui_events.STATIC_FOCUS_RECEIVED, self.HintRefresh, self)
-	self:AddCallback("btn_default_sound",    ui_events.STATIC_FOCUS_RECEIVED, self.HintRefresh, self)
-	self:AddCallback("btn_simply_graphic",   ui_events.STATIC_FOCUS_RECEIVED, self.HintRefresh, self)
+    self:AddCallback("combo_preset", ui_events.LIST_ITEM_SELECT, self.OnPresetChanged, self)
+
+    self:AddCallback("btn_ingame", ui_events.BUTTON_CLICKED, self.OpenInGame, self)
+    self:AddCallback("btn_accept", ui_events.BUTTON_CLICKED, self.OnBtnAccept, self)
+    self:AddCallback("btn_cancel", ui_events.BUTTON_CLICKED, self.OnBtnCancel, self)
+    self:AddCallback("btn_default", ui_events.BUTTON_CLICKED, self.OnBtnDefault, self)
 end
 
-
-function options_dialog:HintRefresh()
-	self.hint_name:SetText(game.translate_string("hint_name_text"))
-	if self.current_view == 1 then
-		self.hint_caption:SetText(game.translate_string("hint_caption_text"))
-	else
-		self.hint_caption:SetText(game.translate_string("hint_caption_adv_text"))
-	end
+function options_dialog:OpenInGame()
+    get_console():execute("main_menu off")
+    if db.actor then
+        local binder = db.actor:binded_object()
+        binder:show_ingame_options()
+    end
 end
 
-function options_dialog:Onbtn_keyb_default()
-	cmd("unbindall")
-
-	local opt = COptionsManager()
-	opt:SetCurrentValues("mm_opt_controls")
-	opt:SetCurrentValues("key_binding")
+function options_dialog:OnSearchChanged()
+    local text = self.search_edit:GetText()
+    if self.current_view and self.pages[self.current_view].filter then
+        self.pages[self.current_view]:filter(text)
+    end
 end
+
+function options_dialog:OnBtnDefault()
+    cmd("unbindall")
+
+    local opt = COptionsManager()
+    opt:SetCurrentValues("key_binding")
+end
+
+local need_restart = false
 
 function options_dialog:OnPresetChanged()
-	local opt = COptionsManager()
-	opt:SetCurrentValues("mm_opt_video")
-	opt:SetCurrentValues("mm_opt_video_adv")
+    local opt = COptionsManager()
 
-	self:show_need_restart_wnd()
+    opt:SetCurrentValues("mm_opt_video")
+    opt:SetCurrentValues("mm_opt_video_adv")
+
+    self:show_need_restart_wnd()
 end
 
 function options_dialog:OnBtnAccept()
-	self:UpdateOptValues(true)
+    if need_restart then
+        self:GetHolder():start_stop_menu(self.message_box, true)
+        need_restart = false
+    end
 
-	self:GetHolder():start_stop_menu(self, true)
-	self.owner:Show(true)
+    self:UpdateOptValues(true)
 
-	self:HintRefresh()
+    self:GetHolder():start_stop_menu(self, true)
 
-	cmd("cfg_save") -- сохраняем файл настроек на диск
+    cmd("cfg_save")
 end
 
 function options_dialog:OnBtnCancel()
-	self:UpdateOptValues(false)
+    self:UpdateOptValues(false)
 
-	self:GetHolder():start_stop_menu(self, true)
-	self.owner:Show(true)
-
-	self:HintRefresh()
+    self:GetHolder():start_stop_menu(self, true)
 end
 
-function options_dialog:OnTabChange()
-	self.dlg_video:Show(false)
-	self.dlg_sound:Show(false)
-	self.dlg_gameplay:Show(false)
-	self.dlg_controls:Show(false)
-	self.dlg_video_adv:Show(false)
-	self.current_view = 1
+function options_dialog:SetPage(index)
+    for _, v in ipairs(self.pages) do
+        v:Show(false)
+        v.button:SetCheck(false)
+    end
 
-	self:HintRefresh()
+    self.current_view = index
+    self.pages[index]:Show(true)
+    self.pages[index].button:SetCheck(true)
 
-	local i = self.tab:GetActiveIndex()
-	if i == 0 then
-		self.dlg_video:Show(true)		
-	elseif i == 1 then
-		self.dlg_sound:Show(true)
-	elseif i == 2 then
-		self.dlg_gameplay:Show(true)
-	elseif i == 3 then
-		self.dlg_controls:Show(true)
-	end
-end
-
-function options_dialog:OnBtnAdvGraphic()
-	self.dlg_video:Show(false)
-	self.dlg_video_adv:Show(true)
-
-	self.current_view = 2
-	self:HintRefresh()
-end
-
-function options_dialog:OnSimplyGraphic()
-	self.dlg_video:Show(true)
-	self.dlg_video_adv:Show(false)
-
-	self.current_view = 1
-	self:HintRefresh()
+    if self.search_edit then
+        self.search_edit:Show(index ~= 4) -- Hide search for CONTROLS (index 4)
+        if self.pages[index].filter then
+            self.pages[index]:filter(self.search_edit:GetText())
+        end
+    end
 end
 
 function options_dialog:OnKeyboard(dik, keyboard_action)
-	if CUIScriptWnd.OnKeyboard( self, dik, keyboard_action ) then
-		return true
-	end
-	if keyboard_action == ui_events.WINDOW_KEY_PRESSED then
-		if dik_to_bind(dik) == key_bindings.kQUIT then
-			if self.dlg_video_adv:IsShown() then
-				self.dlg_video_adv:Show(false)
-				self.dlg_video:Show(true)
-				self.current_view = 1
-			else
-				self:GetHolder():start_stop_menu(self, true)
-				self.owner:Show(true)
-			end
-			self:HintRefresh()
-		end
-		return true
-	end
+    if CUIScriptWnd.OnKeyboard(self, dik, keyboard_action) then
+        return true
+    end
+    if keyboard_action == ui_events.WINDOW_KEY_PRESSED then
+        if dik_to_bind(dik) == key_bindings.kQUIT then
+            self:OnBtnCancel()
+        end
+        if dik == DIK_keys.DIK_RETURN or dik == DIK_keys.DIK_NUMPADENTER then
+            self:OnBtnAccept()
+        end
+        return true
+    end
 
-	return false
+    return false
 end
 
 function options_dialog:show_need_restart_wnd()
-	self:GetHolder():start_stop_menu(self.message_box, true)
+    need_restart = true
+end
+
+function options_dialog:OnOptionFocus(hint)
+    if not hint or hint == "" then
+        return
+    end
+    self.opt_descr_wnd:ShowText(hint)
+end
+
+function options_dialog:OnOptionBlur()
+    self.opt_descr_wnd:Hide()
 end

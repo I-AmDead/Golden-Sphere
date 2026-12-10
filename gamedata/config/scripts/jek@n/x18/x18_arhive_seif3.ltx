@@ -1,0 +1,23 @@
+[logic]
+active                                   = ph_code
+
+[ph_code]
+code                                     = 214123453453254065309645067536
+tips                                     = x18_archive_safe_use3
+on_code                                  = sr_idle@open %=play_snd(device\metal_small_close_stop)%
+on_info                                  = {=actor_has_item_on_belt(af_marouders_hand)} ph_idle@hand
+on_info2                                 = {=actor_has_item(x18coder)} ph_idle@coder
+
+[ph_idle@hand]
+tips                                     = safe_use_with_maroders_hand
+on_use                                   = ph_idle@open %=play_snd(device\metal_small_close_stop) =karma_down%
+on_info                                  = {!actor_has_item_on_belt(af_marouders_hand)} ph_code
+
+[ph_idle@coder]
+tips                                     = safe_use_with_coder
+on_use                                   = ph_idle@open %=play_snd(device\metal_small_close_stop)%
+on_info                                  = {!actor_has_item(x18coder)} ph_code
+
+[ph_idle@open]
+nonscript_usable                         = true
+tips                                     = st_search_treasure

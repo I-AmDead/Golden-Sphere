@@ -1,15 +1,20 @@
-  function action_timer()
-news_manager.send_tip(db.actor,"Æåêàí, ýòî Àáäóëü. Ñîâñåì çàáûë òåáå ñêàçàòü, ÷òî îáðàòíàÿ äîðîãà íà Ñâàëêó îòêðûòà. Ñêèäûâàþ òåáå èíôîðìàöèþ ïî áåçîïàñíîé òðîïêå â òåõ îêðåñòíîñòÿõ. Íå áîëåé.", nil, nil, 10000)
-     myscript2.start_timer()  
-   end
- 
-  function start_timer()
-      local iTimer = time_global() + 6000
- 
+function action_timer()
+    news_manager.send_tip(
+        db.actor,
+        "Ð–ÐµÐºÐ°Ð½, ÑÑ‚Ð¾ ÐÐ±Ð´ÑƒÐ»ÑŒ. Ð¡Ð¾Ð²ÑÐµÐ¼ Ð·Ð°Ð±Ñ‹Ð» Ñ‚ÐµÐ±Ðµ ÑÐºÐ°Ð·Ð°Ñ‚ÑŒ, Ñ‡Ñ‚Ð¾ Ð¾Ð±Ñ€Ð°Ñ‚Ð½Ð°Ñ Ð´Ð¾Ñ€Ð¾Ð³Ð° Ð½Ð° Ð¡Ð²Ð°Ð»ÐºÑƒ Ð¾Ñ‚ÐºÑ€Ñ‹Ñ‚Ð°. Ð¡ÐºÐ¸Ð´Ñ‹Ð²Ð°ÑŽ Ñ‚ÐµÐ±Ðµ Ð¸Ð½Ñ„Ð¾Ñ€Ð¼Ð°Ñ†Ð¸ÑŽ Ð¿Ð¾ Ð±ÐµÐ·Ð¾Ð¿Ð°ÑÐ½Ð¾Ð¹ Ñ‚Ñ€Ð¾Ð¿ÐºÐµ Ð² Ñ‚ÐµÑ… Ð¾ÐºÑ€ÐµÑÑ‚Ð½Ð¾ÑÑ‚ÑÑ…. ÐÐµ Ð±Ð¾Ð»ÐµÐ¹.",
+        nil,
+        nil,
+        10000
+    )
+    myscript2.start_timer()
+end
 
-  local function check_timer()
-         return time_global() > iTimer
-      end
- 
-      level.add_call(check_timer, action_timer)
-   end
+function start_timer()
+    local iTimer = time_global() + 6000
+
+    local function check_timer()
+        return time_global() > iTimer
+    end
+
+    level.add_call(check_timer, action_timer)
+end

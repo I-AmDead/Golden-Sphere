@@ -1,5 +1,3 @@
-local ANIMS_ENABLED = true
-
 local cfg = {
     ["eat_health"] = function(v)
         db.actor.health = v
@@ -11,7 +9,7 @@ local cfg = {
         db.actor.radiation = v
     end,
     ["eat_satiety"] = function(v)
-        db.actor.satiety =v
+        db.actor.satiety = v
     end,
     ["eat_thirst"] = function(v)
         db.actor.thirst = v
@@ -24,13 +22,19 @@ local cfg = {
     end,
     ["wounds_heal_perc"] = function(v)
         db.actor:heal_wounds(v)
-    end
+    end,
 }
 
-local function apply_boost(sect)
-    local boost_time = get_float(sect, "boost_time", 0)
-    if boost_time then
-        laucer_item_special_effect.on_item_use(sect)
+local snd_in_use = false
+
+local ANM_SPEED = 1.1
+
+local function animation_off()
+    level.only_allow_movekeys(false)
+    level.set_actor_allow_ladder(true)
+
+    if snd_in_use then
+        snd_in_use:stop()
     end
 end
 
@@ -41,13 +45,26 @@ local function apply_item(sect)
             func(val)
         end
     end
+end
 
-    --apply_boost(sect)
+local function transform_dir(cd, dir)
+    if dir == "left" then
+        local tmp = cd.x
+        cd.x = -cd.z
+        cd.z = tmp
+    elseif dir == "right" then
+        local tmp = cd.x
+        cd.x = cd.z
+        cd.z = -tmp
+    end
+    return cd
 end
 
 local function spawn_trash(sect)
     local trash_section = get_string(sect, "trash_section", nil)
-    if not trash_section then return end
+    if not trash_section then
+        return
+    end
 
     local pos = device().cam_pos
     local dir = device().cam_dir
@@ -61,40 +78,6 @@ local function spawn_trash(sect)
     alife():create(trash_section, pos:add(dir), db.actor:level_vertex_id(), db.actor:game_vertex_id())
 end
 
---/ Обработка дирекции
-function transform_dir(cd, dir)
-    if dir == "left" then 
-        local tmp = cd.x
-        cd.x = -cd.z
-        cd.z = tmp
-    elseif dir == "right" then
-        local tmp = cd.x
-        cd.x = cd.z
-        cd.z = -tmp
-    end
-    return cd
-end
-
-local bugfix_detector = false
-local function detector_hide(anm_time)
-    if anm_time then
-        dsh.timeout(anm_time, function() get_actor_obj():DetectorToogle(true) end)
-        bugfix_detector = false
-    else
-        if not bugfix_detector then
-            if get_actor_obj():IsDetectorActive() then
-                get_actor_obj():DetectorToogle(true)
-                bugfix_detector = true
-            end
-        else
-            get_actor_obj():DetectorToogle(true)
-            bugfix_detector = false
-        end
-    end
-end
-
-local snd_in_use = false
-
 local function play_use_sound(sect, snd_name)
     local snd = snd_name or get_string(sect, "snd_use")
     if snd then
@@ -107,7 +90,6 @@ local function play_use_sound(sect, snd_name)
 end
 
 local function play_item_use(item)
-    local exo = nil
     local item_hud = get_string(item, "hud")
     local cam_effect = get_string(item, "cam_effect", nil)
     local used_time = get_u32(item, "item_used_timing")
@@ -115,83 +97,77 @@ local function play_item_use(item)
     local snd = get_string(item, "snd_use_anm")
     local outfit = db.actor:item_in_slot(6)
 
-    if outfit then
-        exo = get_string(outfit:section(), "exo")
-        if exo and (string.find(item, "^medkit") or item == "antirad") then
+    if outfit and get_con_bool("g_hand_switch") then
+        if string.find(outfit:section(), "exo") and (string.find(item, "^medkit") or item == "antirad") then
             item_hud = get_string(item, "hud_exo")
-            used_time = get_string(item, "item_used_timing_exo")
+            used_time = get_u32(item, "item_used_timing_exo")
             snd = get_string(item, "snd_use_exo_anm")
-            cam_effect = get_string(item, "cam_effect_exo")
+            cam_effect = get_string(item, "cam_effect_exo", nil)
         end
     end
 
     if level.get_inventory_wnd():IsShown() then
         level.start_stop_menu(level.get_inventory_wnd(), true)
     elseif level.get_car_body_wnd():IsShown() then
-        level.start_stop_menu(level.get_car_body_wnd(), true)			
+        level.start_stop_menu(level.get_car_body_wnd(), true)
     end
 
-    ogsr_actor_animation.animation_on()
+    level.only_allow_movekeys(true)
 
     local prev_active_slot = db.actor:active_slot()
     db.actor:activate_slot(255)
-    detector_hide()
 
-    dsh.wait_condition(function() return not db.actor:active_item() and not get_actor_obj():IsDetectorActive() end, 
-    function()
+    dsh.wait_condition(function()
+        return not db.actor:active_item()
+    end, function()
         snd_in_use = sound_object(snd)
         snd_in_use:play(db.actor, 0, sound_object.s2d)
+        snd_in_use.frequency = ANM_SPEED
 
-        local anm_duration = game.play_hud_motion(2, item_hud, "anm_use", false, 1, true)
+        local anm_duration = game.play_hud_motion(2, item_hud, "anm_use", false, ANM_SPEED, true)
         if cam_effect then
-            level.add_cam_effector(cam_effect, 7538, false, "", 0, false)
+            level.add_cam_effector(cam_effect, 7538, false, ANM_SPEED)
         end
 
-        dsh.timeout(used_time, function() apply_item(item) end)
+        dsh.timeout(math.min(used_time, anm_duration), function()
+            apply_item(item)
+        end)
 
         if trash_spawn_time > 0 and not string.find(item_hud, "_exo_hud") then
-            dsh.timeout(trash_spawn_time, function() spawn_trash(item) end)
+            dsh.timeout(trash_spawn_time, function()
+                spawn_trash(item)
+            end)
         end
 
         dsh.timeout(anm_duration, function()
-            ogsr_actor_animation.animation_off()
+            animation_off()
             db.actor:activate_slot(prev_active_slot)
-            detector_hide()
         end)
     end)
 end
 
+function allow_animation()
+    local active_item = db.actor:active_item()
+    return game.hud_motion_allowed() and not level.only_movekeys_allowed() and (not active_item or active_item:get_hud_item_state() == 0)
+end
+
 local function on_actor_before_use(obj, sobj)
     local sect = obj:section()
-
-    if ANIMS_ENABLED then
+    if game_options.opt_eat_animations then
         local hud = get_string(sect, "hud") or get_string(sect, "hud_exo")
-        local slot_was_blocked = db.actor.inventory:is_active_slot_blocked()
-        if hud and not (slot_was_blocked and not level.main_input_receiver()) and not level.only_movekeys_allowed() then
+        if hud then
             obj:zero_effects()
             play_item_use(sect)
-        elseif hud and db.actor:has_info("ui_talk") then -- Нужно для того что бы диалог не обрывался если мы решили выпить\перекусить с собеседником
-            play_use_sound(sect)
         else
-            return
+            play_use_sound(sect)
         end
     else
         play_use_sound(sect)
     end
 end
 
-local function animation_off()
-    level.only_allow_movekeys(false)
-    level.set_actor_allow_ladder(true)
-    game.stop_hud_motion()
-    game.stop_all_hud_anms()
-    if snd_in_use then
-        snd_in_use:stop()
-    end
-end
-
-function attach( sm )
-	sm:subscribe({ signal = "on_actor_before_use", fun = on_actor_before_use })
-	sm:subscribe({ signal = "on_first_update",     fun = animation_off })
-	sm:subscribe({ signal = "on_actor_death",      fun = animation_off })
+function attach(sm)
+    sm:subscribe({ signal = "on_actor_before_use", fun = on_actor_before_use })
+    sm:subscribe({ signal = "on_first_update", fun = animation_off })
+    sm:subscribe({ signal = "on_actor_death", fun = animation_off })
 end

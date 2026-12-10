@@ -1,0 +1,33 @@
+[smart_terrains]
+none                                     = true
+
+[logic]
+active                                   = walker@start
+combat_ignore                            = combat_ignore
+on_death                                 = death
+trade                                    = misc\trade\trade_nothing.ltx
+
+[walker@start]
+path_walk                                = x18_cattle2_walk1
+path_look                                = x18_cattle2_look1
+show_spot                                = false
+on_timer                                 = 1 | walker %=make_invulnerable%
+
+[walker]
+path_walk                                = x18_cattle2_walk1
+path_look                                = x18_cattle2_look1
+danger                                   = danger_condition
+combat_ignore_cond                       = always
+show_spot                                = false
+meet                                     = no_meet
+on_info                                  = {+x18_ratfarm_door_open} nil
+
+[danger_condition]
+ignore_distance                          = 0
+ignore_distance_corpse                   = 0
+
+[combat_ignore]
+combat_ignore                            = always
+
+[death]
+on_info                                  = %+x18_cattle2_dead%

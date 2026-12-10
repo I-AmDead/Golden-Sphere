@@ -1,7 +1,5 @@
 <ui_texture>
-
     <file_name>ui\ui_inventory2</file_name>
-   
     <texture id="ui_trade_wnd" x="0" y="218" width="1024" height="531" />
     <texture id="ui_charinfo_left" x="0" y="0" width="210" height="218" />
     <texture id="ui_charinfo_right" x="813" y="0" width="211" height="218" />
@@ -15,7 +13,7 @@
     <texture id="ui_icon_ENDURANCE" x="326" y="0" width="19" height="19" />
     <texture id="ui_icon_BLOOD" x="307" y="19" width="19" height="19" />
     <texture id="ui_slots_armory" x="1035" y="5" width="330" height="445" />
-	<!--<texture id="ui_slots_belt" x="1035" y="5" width="330" height="445" />-->
+    <!--<texture id="ui_slots_belt" x="1035" y="5" width="330" height="445" />-->
     <texture id="ui_bottom_background" x="0" y="926" width="1024" height="32" />
     <texture id="ui_scale_three" x="404" y="15" width="164" height="55" />
     <texture id="ui_scale_blue_1" x="404" y="121" width="128" height="9" />
@@ -26,5 +24,4 @@
     <texture id="ui_scale_green" x="325" y="41" width="9" height="128" />
     <texture id="ui_scale_one_bottom" x="343" y="42" width="44" height="176" />
     <texture id="ui_scale_one_top" x="723" y="0" width="90" height="76" />
-
 </ui_texture>

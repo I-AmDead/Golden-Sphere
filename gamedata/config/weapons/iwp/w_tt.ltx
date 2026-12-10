@@ -1,0 +1,302 @@
+; Пистолет обр. 1933 г., ТТ (56-А-132)
+;-(TrickSR, Ga2z)-----------------------------------------
+; калибр 				7.62х25 мм
+; длина ствола 				116 мм
+; магазин				8
+; вес с пустым магазином		0.854 кг
+; максимальная дальность стрельбы	1650 м
+; эффективная дальность стрельбы	50 м
+; прицельная дальность			50 м
+; дульная скорость пули			430 м/с
+; темп стрельбы				40-48 в/м
+;---------------------------------------------------
+
+[wpn_tt]:wpn_defines,hud_wpn_fx.pm
+cform                                    = skeleton
+class                                    = WP_PM
+description                              = enc_weapons1_wpn_tt
+
+ef_main_weapon_type                      = 0
+ef_weapon_type                           = 5
+
+inv_name                                 = wpn_tt
+inv_name_short                           = wpn_tt_short
+
+inv_grid_width                           = 2
+inv_grid_height                          = 1
+inv_grid_x                               = 4
+inv_grid_y                               = 22
+
+kill_msg_x                               = 0
+kill_msg_y                               = 200
+kill_msg_width                           = 37
+kill_msg_height                          = 24
+
+cost                                     = 8000
+weapon_class                             = 
+inv_weight                               = 0.85
+hud                                      = wpn_tt_hud
+visual                                   = dynamics\weapons\wpn_tt33\wpn_tt33
+
+ph_mass                                  = 1
+
+ammo_class                               = ammo_7.62x25_p, ammo_7.62x25_ps
+
+startup_ammo                             = 90
+ammo_current                             = 90
+ammo_elapsed                             = 8
+ammo_limit                               = 105
+ammo_mag_size                            = 8
+fire_modes                               = 1
+
+grenade_class                            = 
+
+launch_speed                             = 0
+hand_dependence                          = 1
+single_handed                            = 1
+
+hit_power                                = 0.65
+hit_impulse                              = 62
+hit_type                                 = fire_wound
+fire_distance                            = 63
+bullet_speed                             = 355
+rpm                                      = 350
+rpm_empty_click                          = 120
+
+use_aim_bullet                           = true
+time_to_aim                              = 0.5
+
+misfire_probability                      = 0.0005
+misfire_start_condition                  = 0.6
+misfire_end_condition                    = 0.1
+misfire_start_prob                       = 0.0085
+misfire_end_prob                         = 0.085
+condition_shot_dec                       = 0.0001
+condition_queue_shot_dec                 = 0.0001
+
+zoom_dof                                 = -1000, 1, 1000
+reload_dof                               = 0, 0.5, 5, 1.7
+
+fire_dispersion_base                     = 0.18
+fire_dispersion_condition_factor         = 1.5
+control_inertion_factor                  = 1.19f
+crosshair_inertion                       = 3.25
+
+cam_return                               = 0
+cam_relax_speed                          = 6
+cam_relax_speed_ai                       = 360
+cam_dispersion                           = 1.5
+cam_dispersion_inc                       = 0.1
+cam_dispersion_frac                      = 1.0
+cam_max_angle                            = 7.0
+cam_max_angle_horz                       = 3.0
+cam_step_angle_horz                      = 1.0
+
+zoom_cam_relax_speed                     = 10
+zoom_cam_relax_speed_ai                  = 120.75
+zoom_cam_dispersion                      = 0.3
+zoom_cam_dispersion_inc                  = 0.75
+zoom_cam_dispersion_frac                 = 0.7
+zoom_cam_max_angle                       = 5.0
+zoom_cam_max_angle_horz                  = 10
+zoom_cam_step_angle_horz                 = 1.5
+
+PDM_disp_base                            = 0.5
+PDM_disp_vel_factor                      = 1.1
+PDM_disp_accel_factor                    = 1.1
+PDM_disp_crouch                          = 1
+PDM_disp_crouch_no_acc                   = 1
+
+min_radius                               = 0
+max_radius                               = 35
+
+holder_range_modifier                    = 1
+holder_fov_modifier                      = 1
+
+slot                                     = 1
+animation_slot                           = 1
+
+position                                 = -0.021, -0.092, 0
+orientation                              = 0, 0, 0
+
+fire_point                               = 0, 0.133, 0.161
+fire_point2                              = 0, 0.133, 0.161
+
+flame_particles                          = weapons\new_effects\pistol_9x18
+smoke_particles                          = weapons\new_effects\smoke_muzzle_00
+silencer_smoke_particles                 = weapons\new_effects\smoke_sincer_pistol
+
+flame_particles                          = weapons\generic_weapon05
+smoke_particles                          = weapons\generic_shoot_00
+shell_point                              = 0, 0.133, 0.047
+shell_dir                                = 0, 0, 0.4
+shell_particles                          = weapons\arsenal_shells1
+
+light_disabled                           = false
+light_color                              = 0.6, 0.5, 0.3
+light_range                              = 3.0
+light_var_color                          = 0.05
+light_var_range                          = 0.5
+light_time                               = 0.2
+
+scope_status                             = 0
+silencer_status                          = 0
+grenade_launcher_status                  = 0
+
+zoom_enabled                             = true
+zoom_rotate_time                         = 0.15
+scope_zoom_factor                        = 1
+
+silencer_hit_power                       = 0.67
+
+;silencer_hit_impulse	 		= 62
+silencer_fire_distance                   = 68
+silencer_bullet_speed                    = 360
+
+silencer_light_color                     = 0.6, 0.5, 0.3
+silencer_light_range                     = 0.01
+silencer_light_var_color                 = 0.05
+silencer_light_var_range                 = 0.5
+silencer_light_time                      = 0.2
+
+snd_draw                                 = weapons\pistol_draw
+snd_holster                              = weapons\pistol_holster
+
+snd_empty                                = weapons\colt\colt_empty
+
+snd_reload                               = weapons\tt33\tt33_reload
+snd_reload_empty                         = weapons\tt33\tt33_reload_empty
+snd_reload_jammed                        = weapons\tt33\tt33_misfire
+
+snd_shoot                                = weapons\tt33\tt33_muzzle_stereo
+snd_silncer_shot                         = weapons\tt33\tt33_muzzle_stereo
+
+snd_sprint_idle                          = weapons\sprint_pistol
+
+snd_gasmask                              = weapons\pistol_mask_use
+snd_device_switch                        = weapons\pistol_torch_use
+
+[wpn_tt_hud]:hud_base
+item_visual                              = dynamics\weapons\wpn_tt33\wpn_tt33_hud
+
+item_position                            = 0, 0, 0
+item_orientation                         = 0, 0, 0
+
+hands_position                           = 0.000000, -0.077200, -0.008500
+hands_position_16x9                      = 0.000000, -0.077200, -0.008500
+hands_orientation                        = 0.0, 0.0, 0.0
+hands_orientation_16x9                   = 0.0, 0.0, 0.0
+
+aim_hud_offset_pos                       = -0.074901, 0.0271999, -0.06
+aim_hud_offset_pos_16x9                  = -0.074901, 0.0271999, -0.06
+aim_hud_offset_rot                       = -0.0105, 0.0007, -0.009
+aim_hud_offset_rot_16x9                  = -0.0105, 0.0007, -0.009
+
+lowered_hud_offset_pos                   = 0.04, -0.22, -0.06
+lowered_hud_offset_pos_16x9              = 0.04, -0.22, -0.06
+lowered_hud_offset_rot                   = -0.7, 0, -0.05
+lowered_hud_offset_rot_16x9              = -0.7, 0, -0.05
+
+lean_hud_offset_pos                      = 0, 0, 0
+lean_hud_offset_rot                      = 0, 0, 0
+
+;Доставание///////////////////////////////////////////////////
+anm_show                                 = tt33_draw
+anm_show_empty                           = tt33_draw, idle_empty
+anm_show_jammed                          = tt33_draw
+
+;Убирание/////////////////////////////////////////////////////
+anm_hide                                 = tt33_holster
+anm_hide_empty                           = tt33_holster, idle_empty
+anm_hide_jammed                          = tt33_holster
+
+;Бездействие//////////////////////////////////////////////////
+anm_idle                                 = tt33_idle
+anm_idle_empty                           = tt33_idle, idle_empty
+anm_idle_jammed                          = tt33_idle
+
+;Бездействие в прицеливании///////////////////////////////////
+anm_idle_aim                             = tt33_idle_aim
+anm_idle_aim_empty                       = tt33_idle_aim, idle_empty
+anm_idle_aim_jammed                      = tt33_idle_aim
+
+;Ходьба ВПЕРЕД//////////////////////////////////////////////////////////////////////////
+anm_idle_moving                          = tt33_moving
+anm_idle_moving_jammed                   = tt33_moving
+anm_idle_moving_empty                    = tt33_moving, idle_empty
+
+;Ходьба медленная (SHIFT) ВПЕРЕД//////////////////////////////////////////////////////////////////////////
+anm_idle_moving_slow                     = tt33_moving
+anm_idle_moving_slow_jammed              = tt33_moving
+anm_idle_moving_slow_empty               = tt33_moving, idle_empty
+
+;Ходьба в полуприсяди (CTRL) ВПЕРЕД//////////////////////////////////////////////////////////////////////////
+anm_idle_moving_crouch                   = tt33_moving
+anm_idle_moving_crouch_jammed            = tt33_moving
+anm_idle_moving_crouch_empty             = tt33_moving, idle_empty
+
+;Ходьба в присяде (CTRL+SHIFT) ВПЕРЕД/////////////////////////////////////////////////////////////////////////
+anm_idle_moving_crouch_slow              = tt33_moving
+anm_idle_moving_crouch_slow_jammed       = tt33_moving
+anm_idle_moving_crouch_slow_empty        = tt33_moving, idle_empty
+
+;Бег//////////////////////////////////////////////////////////////////
+anm_idle_sprint_start                    = tt33_sprint_start
+anm_idle_sprint_start_empty              = tt33_sprint_start, idle_empty
+anm_idle_sprint_start_jammed             = tt33_sprint_start
+
+anm_idle_sprint                          = tt33_sprint
+anm_idle_sprint_empty                    = tt33_sprint, idle_empty
+anm_idle_sprint_jammed                   = tt33_sprint
+
+anm_idle_sprint_end                      = tt33_sprint_end
+anm_idle_sprint_end_empty                = tt33_sprint_end, idle_empty
+anm_idle_sprint_end_jammed               = tt33_sprint_end
+
+;Выстрелы обычными патронами/////////////////////////////////////////////////////////////////////
+anm_shots                                = tt33_shoot, shoot
+anm_shots_l                              = tt33_shoot, idle_empty
+anm_shots_aim                            = tt33_shoot_aim, shoot
+anm_shots_aim_last                       = tt33_shoot_aim, idle_empty
+
+;Перезарядка/////////////////////////////////////////////////////////////////////
+anm_reload                               = tt33_reload, reload
+anm_reload_empty                         = tt33_reload_empty, reload_empty
+anm_reload_jammed                        = tt33_misfire, misfire
+
+anm_switch_device                        = tt33_flash
+anm_switch_device_empty                  = tt33_flash, idle_empty
+
+anm_gasmask                              = tt33_clear
+anm_gasmask_empty                        = tt33_clear, idle_empty
+
+anm_hide_detector                        = tt33_hand_holster
+anm_hide_detector_empty                  = tt33_hand_holster, idle_empty
+anm_show_detector                        = tt33_hand_draw
+anm_show_detector_empty                  = tt33_hand_draw, idle_empty
+
+anm_idle_moving_slow_speed_k             = 0.7
+anm_idle_moving_slow_empty_speed_k       = 0.7
+anm_idle_moving_slow_jammed_speed_k      = 0.7
+anm_idle_moving_crouch_speed_k           = 0.5
+anm_idle_moving_crouch_empty_speed_k     = 0.5
+anm_idle_moving_crouch_jammed_speed_k    = 0.5
+anm_idle_moving_crouch_slow_speed_k      = 0.3
+anm_idle_moving_crouch_slow_empty_speed_k = 0.3
+anm_idle_moving_crouch_slow_jammed_speed_k = 0.3
+
+shell_bone                               = wpn_body
+shell_point                              = 0.03, 0.09, 0.15
+
+fire_bone                                = wpn_body
+fire_point                               = -0.010000, 0.069300, 0.257401
+
+shoot_point                              = -0.010000, 0.069300, 0.457401
+
+;-----------------------------------------------------------------------------
+; Ржавый-аномальный:
+;-----------------------------------------------------------------------------
+
+[wpn_tt_rusty]:wpn_tt
+
+[wpn_tt_rusty_hud]:wpn_tt_hud

@@ -1,6 +1,6 @@
 local xvars = get_stored_vars()
 
---------------| Публичный интерфейс модуля |-----------------------------------
+--------------| РџСѓР±Р»РёС‡РЅС‹Р№ РёРЅС‚РµСЂС„РµР№СЃ РјРѕРґСѓР»СЏ |-----------------------------------
 
 function unpack_value(value)
     if type(value) == "userdata" then
@@ -27,7 +27,7 @@ function get_value(name, default_value)
     return unpack_value(value)
 end
 
--- в случае, если не существует, просто вернуть nil
+-- РІ СЃР»СѓС‡Р°Рµ, РµСЃР»Рё РЅРµ СЃСѓС‰РµСЃС‚РІСѓРµС‚, РїСЂРѕСЃС‚Рѕ РІРµСЂРЅСѓС‚СЊ nil
 function get_value_safe(name)
     return unpack_value(xvars[name])
 end

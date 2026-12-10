@@ -27,8 +27,6 @@ cbuffer dynamic_transforms
     uniform float4 L_hotness;
 }
 
-cbuffer shader_params { uniform float m_AlphaRef; }
-
 cbuffer static_globals
 {
     uniform float3x4 m_V;
@@ -61,6 +59,8 @@ cbuffer static_globals
     uniform float4 parallax;
     uniform float4 rain_params; // x = raindensity, y = wetness
     uniform float4 screen_res; // Screen resolution (x-Width,y-Height, zw - 1/resolution)
+    uniform float4 render_res; // Physical scene resolution (xy) and reciprocal (zw)
+    uniform float4 display_res; // Display/post-process resolution (xy) and reciprocal (zw)
 
     uniform float4 pp_img_corrections;
     uniform float4 pp_img_cg;
@@ -92,6 +92,9 @@ float2 calc_xz_wave(float2 dir2D, float frac)
 }
 
 #define SKY_EPS float(0.001)
-#define MAT_FLORA 6.0
+
+// Material table
+#define MAT_FLORA 0.15f
+#define MAT_FLORA_ELIPSON 0.04f
 
 #endif

@@ -1,0 +1,12 @@
+[collide]
+ignore_static
+
+[logic]
+active                                   = ph_button@unpressed
+
+[ph_button@unpressed]
+anim_blend                               = true
+anim                                     = lab_primary_switcher_idle
+tooltip                                  = niva_empty_use
+on_press                                 = {+garb_zaz_empty_akum +garb_zaz_empty_wheel1 +garb_zaz_empty_wheel2 +garb_zaz_empty_wheel3 +garb_zaz_empty_wheel4 +garb_zaz_empty_bearing +garb_zaz_empty_tank} %=gar_zapor_empty_delete =spawn_gar_zapor_empty_unfuel =gar_zapor_empty_info_clear%, {!actor_has_item(repair_kit)} %=send_tip(dont_has_repair_kit:default)%, {=actor_has_item(repair_kit)} %=gar_zapor_empty_use%
+

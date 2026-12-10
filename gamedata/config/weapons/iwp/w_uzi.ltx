@@ -1,0 +1,304 @@
+; Пистолет-пулемет Uzi
+;-(TrickSR, Ga2z)-----------------------------------------
+; калибр 				9х19 мм
+; длина ствола 				260 мм
+; магазин				32
+; вес с пустым магазином и прикладом	3.5 кг
+; максимальная дальность стрельбы	-- м
+; эффективная дальность стрельбы	-- м
+; прицельная дальность			200 м
+; дульная скорость пули			400 м/с
+; темп стрельбы				600 в/м
+;---------------------------------------------------
+
+[wpn_uzi]:wpn_defines,hud_wpn_fx.pm
+cform                                    = skeleton
+class                                    = WP_LR300
+description                              = mac10_descr
+
+ef_main_weapon_type                      = 2
+ef_weapon_type                           = 6
+
+inv_name                                 = mac10_name
+inv_name_short                           = mac10_name
+
+inv_grid_width                           = 3
+inv_grid_height                          = 2
+inv_grid_x                               = 5
+inv_grid_y                               = 25
+
+kill_msg_x                               = 72
+kill_msg_y                               = 82
+kill_msg_width                           = 56
+kill_msg_height                          = 23
+
+cost                                     = 10000
+weapon_class                             = assault_rifle
+inv_weight                               = 3.5
+hud                                      = wpn_uzi_hud
+visual                                   = dynamics\weapons\wpn_mp9\wpn_mp9
+
+ph_mass                                  = 2
+
+ammo_class                               = ammo_9x19_fmj, ammo_9x19_pbp
+
+startup_ammo                             = 90
+ammo_current                             = 180
+ammo_elapsed                             = 32
+ammo_limit                               = 210
+ammo_mag_size                            = 32
+
+fire_modes                               = 1, 2, 3, -1
+
+launch_speed                             = 0
+hand_dependence                          = 1
+single_handed                            = 0
+
+hit_power                                = 0.60
+hit_impulse                              = 52
+hit_type                                 = fire_wound
+fire_distance                            = 120
+bullet_speed                             = 400
+rpm                                      = 600
+rpm_empty_click                          = 200
+
+use_aim_bullet                           = true
+time_to_aim                              = 0.5
+
+misfire_probability                      = 0.0005
+misfire_start_condition                  = 0.6
+misfire_end_condition                    = 0.1
+misfire_start_prob                       = 0.004
+misfire_end_prob                         = 0.057
+condition_shot_dec                       = 0.0001
+condition_queue_shot_dec                 = 0.0001
+
+zoom_dof                                 = 0.5, 1, 180
+reload_dof                               = 0, 0.5, 5, 2
+
+fire_dispersion_base                     = 0.32
+fire_dispersion_condition_factor         = 2.5
+control_inertion_factor                  = 1.05f
+crosshair_inertion                       = 4.0
+
+cam_return                               = 0
+cam_relax_speed                          = 5
+cam_relax_speed_ai                       = 120.75
+cam_dispersion                           = 0.5
+cam_dispersion_inc                       = 0.25
+cam_dispersion_frac                      = 1
+cam_max_angle                            = 50
+cam_max_angle_horz                       = 50
+cam_step_angle_horz                      = 1.5
+
+zoom_cam_relax_speed                     = 10
+zoom_cam_relax_speed_ai                  = 120.75
+zoom_cam_dispersion                      = 0.5
+zoom_cam_dispersion_inc                  = 0.25
+zoom_cam_dispersion_frac                 = 1
+zoom_cam_max_angle                       = 50
+zoom_cam_max_angle_horz                  = 50
+zoom_cam_step_angle_horz                 = 1.5
+
+PDM_disp_base                            = 0.5
+PDM_disp_vel_factor                      = 1.5
+PDM_disp_accel_factor                    = 1.5
+PDM_disp_crouch                          = 1
+PDM_disp_crouch_no_acc                   = 1
+
+min_radius                               = 30
+max_radius                               = 40
+
+holder_range_modifier                    = 1
+holder_fov_modifier                      = 1
+
+slot                                     = 2
+animation_slot                           = 1
+
+position                                 = -0.026, -0.125, -0.03
+orientation                              = 0, -10, 0
+
+fire_point                               = 0, 0.188, 0.392
+fire_point2                              = 0, 0.188, 0.392
+
+flame_particles                          = weapons\new_effects\pistol_9x18
+smoke_particles                          = weapons\new_effects\smoke_muzzle_00
+silencer_smoke_particles                 = weapons\new_effects\smoke_sincer_pistol
+
+shell_point                              = 0, 0.133, 0.047
+shell_dir                                = 0, 0, 0.4
+shell_particles                          = weapons\generic_shells
+
+strap_position                           = -0.16, -0.36, 0.15
+strap_orientation                        = -10, -5, 10
+strap_bone0                              = bip01_spine2
+strap_bone1                              = bip01_spine1
+
+light_disabled                           = false
+light_color                              = 0.6, 0.5, 0.3
+light_range                              = 5
+light_var_color                          = 0.05
+light_var_range                          = 0.5
+light_time                               = 0.2
+
+scope_status                             = 0
+silencer_status                          = 2
+grenade_launcher_status                  = 0
+
+zoom_enabled                             = true
+zoom_rotate_time                         = 0.15
+scope_zoom_factor                        = 1
+
+silencer_name                            = wpn_addon_sil_1143_p ;section name for the attachable silencer
+silencer_x                               = 74 ;offset in inventory icon
+silencer_y                               = 10
+
+silencer_hit_power                       = 0.62
+silencer_hit_impulse                     = 52
+silencer_fire_distance                   = 130
+silencer_bullet_speed                    = 410
+
+silencer_light_color                     = 0.6, 0.5, 0.3
+silencer_light_range                     = 0.01
+silencer_light_var_color                 = 0.05
+silencer_light_var_range                 = 0.5
+silencer_light_time                      = 0.2
+
+snd_draw                                 = weapons\assault_draw
+snd_holster                              = weapons\assault_holster
+
+snd_empty                                = weapons\mp9\mp9_empty, 0.5
+snd_fire_modes                           = weapons\l85\l85_firemode
+
+snd_reload                               = weapons\mp9\mp9_reload
+snd_reload_empty                         = weapons\mp9\mp9_reload_empty
+snd_reload_jammed                        = weapons\mp9\mp9_misfire
+snd_reload_jammed_last                   = weapons\mp9\mp9_misfire
+
+snd_shoot                                = weapons\mp9\muzzle_mp9_stereo
+snd_silncer_shot                         = weapons\mp9\silencer_mp9_stereo
+
+[wpn_uzi_hud]
+item_visual                              = dynamics\weapons\wpn_mp9\wpn_mp9_hud
+
+item_position                            = 0, 0, 0
+item_orientation                         = 0, 0, 0
+
+hands_position                           = -0.072000, -0.172000, -0.309230
+hands_position_16x9                      = -0.072000, -0.172000, -0.309230
+hands_orientation                        = 0.550000, 0.810002, 0.149999
+hands_orientation_16x9                   = 0.550000, 0.810002, 0.149999
+
+aim_hud_offset_pos                       = -0.042065, 0.039526, -0.107022
+aim_hud_offset_pos_16x9                  = -0.042065, 0.039526, -0.107022
+aim_hud_offset_rot                       = 0.014124, 0.009908, -0.000778
+aim_hud_offset_rot_16x9                  = 0.014124, 0.009908, -0.000778
+
+lowered_hud_offset_pos                   = 0.171565, -0.030826, 0.036905
+lowered_hud_offset_pos_16x9              = 0.171565, -0.030826, 0.036905
+lowered_hud_offset_rot                   = -0.002000, -0.936016, 0.113000
+lowered_hud_offset_rot_16x9              = -0.002000, -0.936016, 0.113000
+
+lean_hud_offset_pos                      = 0, 0, 0
+lean_hud_offset_rot                      = 0, 0, 0
+
+;Доставание///////////////////////////////////////////////////
+anm_show                                 = mp9_draw
+anm_show_empty                           = mp9_draw, idle_empty
+anm_show_jammed                          = mp9_draw
+
+;Убирание/////////////////////////////////////////////////////
+anm_hide                                 = mp9_holster
+anm_hide_empty                           = mp9_holster, idle_empty
+anm_hide_jammed                          = mp9_holster
+
+;Бездействие//////////////////////////////////////////////////
+anm_idle                                 = mp9_idle
+anm_idle_empty                           = mp9_idle, idle_empty
+anm_idle_jammed                          = mp9_idle
+
+;Бездействие в прицеливании///////////////////////////////////
+anm_idle_aim                             = mp9_idle_aim
+anm_idle_aim_empty                       = mp9_idle_aim, idle_empty
+anm_idle_aim_jammed                      = mp9_idle_aim
+anm_idle_aim_scope                       = mp9_idle_aim
+anm_idle_aim_scope_empty                 = mp9_idle_aim, idle_empty
+anm_idle_aim_scope_jammed                = mp9_idle_aim
+
+;Ходьба ВПЕРЕД//////////////////////////////////////////////////////////////////////////
+anm_idle_moving                          = mp9_moving
+anm_idle_moving_jammed                   = mp9_moving
+anm_idle_moving_empty                    = mp9_moving, idle_empty
+
+;Ходьба медленная (SHIFT) ВПЕРЕД//////////////////////////////////////////////////////////////////////////
+anm_idle_moving_slow                     = mp9_moving
+anm_idle_moving_slow_jammed              = mp9_moving
+anm_idle_moving_slow_empty               = mp9_moving, idle_empty
+
+;Ходьба в полуприсяди (CTRL) ВПЕРЕД//////////////////////////////////////////////////////////////////////////
+anm_idle_moving_crouch                   = mp9_moving
+anm_idle_moving_crouch_jammed            = mp9_moving
+anm_idle_moving_crouch_empty             = mp9_moving, idle_empty
+
+;Ходьба в присяде (CTRL+SHIFT) ВПЕРЕД/////////////////////////////////////////////////////////////////////////
+anm_idle_moving_crouch_slow              = mp9_moving
+anm_idle_moving_crouch_slow_jammed       = mp9_moving
+anm_idle_moving_crouch_slow_empty        = mp9_moving, idle_empty
+
+;Бег//////////////////////////////////////////////////////////////////
+anm_idle_sprint_start                    = mp9_sprint_start
+anm_idle_sprint_start_empty              = mp9_sprint_start, idle_empty
+anm_idle_sprint_start_jammed             = mp9_sprint_start
+
+anm_idle_sprint                          = mp9_sprint
+anm_idle_sprint_empty                    = mp9_sprint, idle_empty
+anm_idle_sprint_jammed                   = mp9_sprint
+
+anm_idle_sprint_end                      = mp9_sprint_end
+anm_idle_sprint_end_empty                = mp9_sprint_end, idle_empty
+anm_idle_sprint_end_jammed               = mp9_sprint_end
+
+;Выстрелы обычными патронами/////////////////////////////////////////////////////////////////////
+anm_shots                                = mp9_shoot, shoot
+anm_shots_l                              = mp9_shoot, idle_empty
+anm_shots_aim                            = mp9_shoot_aim, shoot
+anm_shots_aim_last                       = mp9_shoot_aim, idle_empty
+
+;Перезарядка/////////////////////////////////////////////////////////////////////
+anm_reload                               = mp9_reload, reload
+anm_reload_empty                         = mp9_reload_empty, reload_empty
+anm_reload_jammed                        = mp9_misfire, misfire
+anm_reload_jammed_last                   = mp9_misfire, misfire
+
+;Переключение режимов огня///////////////////////////////////////////////////////////////
+anm_firemode                             = mp9_firemode
+anm_firemode_empty                       = mp9_firemode, idle_empty
+
+anm_gasmask                              = mp9_clear
+anm_gasmask_empty                        = mp9_clear, idle_empty
+
+anm_switch_device                        = mp9_flash
+anm_switch_device_empty                  = mp9_flash, idle_empty
+
+anm_idle_moving_slow_speed_k             = 0.8
+anm_idle_moving_slow_empty_speed_k       = 0.8
+anm_idle_moving_slow_jammed_speed_k      = 0.8
+anm_idle_moving_crouch_speed_k           = 0.6
+anm_idle_moving_crouch_empty_speed_k     = 0.6
+anm_idle_moving_crouch_jammed_speed_k    = 0.6
+anm_idle_moving_crouch_slow_speed_k      = 0.4
+anm_idle_moving_crouch_slow_empty_speed_k = 0.4
+anm_idle_moving_crouch_slow_jammed_speed_k = 0.4
+
+shell_bone                               = wpn_body
+shell_dir                                = 0.0, 1.0, 0.0
+shell_point                              = 0.019000, 0.043800, -0.003200
+
+fire_bone                                = wpn_body
+fire_bone2                               = wpn_body
+fire_point                               = 0, 0.037504, 0.269238
+fire_point2                              = 0.0, -0.029, 0.525
+
+freelook_z_offset_mul                    = 0.3
+
+[wpn_mac10]:wpn_uzi

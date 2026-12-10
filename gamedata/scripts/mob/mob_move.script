@@ -1,118 +1,125 @@
 ---=============================================================================================---
 ---------------------------------------------------------------------------------------------------
------------------------------------(Ñõåìà äâèæåíèÿ ìîíñòðà)----------------------------------------
+-----------------------------------(Ð¡Ñ…ÐµÐ¼Ð° Ð´Ð²Ð¸Ð¶ÐµÐ½Ð¸Ñ Ð¼Ð¾Ð½ÑÑ‚Ñ€Ð°)----------------------------------------
 ---------------------------------------------------------------------------------------------------
 ---=============================================================================================---
 class "mob_move"
 function mob_move:__init(obj, storage)
-   self.object = obj
-   self.st = storage
-   self:activate_scheme()
+    self.object = obj
+    self.st = storage
+    self:activate_scheme()
 end
 function mob_move:activate_scheme()
-   self.st.signals = {}
-   sgm_flags.table_mod_schemes[self.object:id()]={}
-   sgm_flags.table_mod_schemes[self.object:id()].in_center_signalled=false
-   sgm_flags.table_mod_schemes[self.object:id().."precond_start"]=0
-   sgm_flags.table_mod_schemes[self.object:id().."precond_end"]=0
-   xr_logic.mob_capture(self.object,true)
+    self.st.signals = {}
+    sgm_flags.table_mod_schemes[self.object:id()] = {}
+    sgm_flags.table_mod_schemes[self.object:id()].in_center_signalled = false
+    sgm_flags.table_mod_schemes[self.object:id() .. "precond_start"] = 0
+    sgm_flags.table_mod_schemes[self.object:id() .. "precond_end"] = 0
+    xr_logic.mob_capture(self.object, true)
 end
 function mob_move:update(delta)
-   if not self.object:alive() then
-      xr_logic.mob_release(self.object)
-      return
-   end
-   if sgm_flags.table_mod_schemes[self.object:id()].update==nil then
-      self:check_logic_condlists(self.object,self.st.saved_ini,self.st.saved_section)
-      sgm_flags.table_mod_schemes[self.object:id()].update=time_global()+2000
-   end
-   if sgm_flags.table_mod_schemes[self.object:id()].update~=nil then
-      if time_global()>=sgm_flags.table_mod_schemes[self.object:id()].update then
-         sgm_flags.table_mod_schemes[self.object:id()].update=nil
-      end
-   end
-   local monster=self.object
-   local monster_id=monster:id()
-   local monster_lv=monster:level_vertex_id()
-   local actor_lv=db.actor:level_vertex_id()
-   local scheme_param=sgm_flags.table_mod_schemes[monster_id]
-   if scheme_param.approach_info~=nil and scheme_param.approach_info[1]~=nil and scheme_param.approach_info[2]~=nil and dont_has_alife_info(scheme_param.approach_info[1]) then
-      local dist_type="<="
-      if scheme_param.approach_info[3]~=nil then dist_type=scheme_param.approach_info[3] end
-      if dist_type=="<=" and distance_between(db.actor,monster)<=tonumber(scheme_param.approach_info[2]) then give_info(scheme_param.approach_info[1])
-      elseif dist_type==">=" and distance_between(db.actor,monster)>=tonumber(scheme_param.approach_info[2]) then give_info(scheme_param.approach_info[1])
-      elseif dist_type=="<" and distance_between(db.actor,monster)<tonumber(scheme_param.approach_info[2]) then give_info(scheme_param.approach_info[1])
-      elseif dist_type==">" and distance_between(db.actor,monster)>tonumber(scheme_param.approach_info[2]) then give_info(scheme_param.approach_info[1])
-      elseif dist_type=="=" and distance_between(db.actor,monster)==tonumber(scheme_param.approach_info[2]) then give_info(scheme_param.approach_info[1])
-      end
-   end
-   if scheme_param.monster_dead=="true" then
-      set_hit_damage_to(monster,hit.wound,1000,1)
-   end
-   if scheme_param.target_point~=nil and scheme_param.target_point=="actor" then
-      addon_2.mob_send_to(monster,actor_lv)
-      addon_2.mob_recapture(self.object)
-   elseif scheme_param.target_point~=nil and scheme_param.target_point~="actor" then
-      addon_2.mob_send_to(monster,scheme_param.target_point)
-      addon_2.mob_recapture(self.object)
-      if monster_lv==scheme_param.target_point then
-         if scheme_param.in_center_signalled==false then
-            scheme_param.in_center_signalled=true
-            self.st.signals["in_center"]=true
-         end
-      else
-         addon_2.mob_teleport_to_home_position(monster,scheme_param.target_point,scheme_param.home_teleport)
-      end
-   end
-   if scheme_param.captured_actor=="true" then
-      if sgm_flags.table_m_capture_hits[monster_id]==nil or sgm_flags.table_m_capture_hits[monster_id]==false then
-         addon_2.mob_recapture(monster)
-         addon_2.mob_teleport_to_actor(monster)
-         if distance_to_object(monster,">",6) then
-	    addon_2.mob_send_to(monster,actor_lv)
-         elseif distance_to_object(monster,"<=",6) then
-	    addon_2.mob_look_to(monster,actor_lv)
-         end
-      else
-         xr_logic.mob_release(monster)
-      end
-   end
+    if not self.object:alive() then
+        xr_logic.mob_release(self.object)
+        return
+    end
+    if sgm_flags.table_mod_schemes[self.object:id()].update == nil then
+        self:check_logic_condlists(self.object, self.st.saved_ini, self.st.saved_section)
+        sgm_flags.table_mod_schemes[self.object:id()].update = time_global() + 2000
+    end
+    if sgm_flags.table_mod_schemes[self.object:id()].update ~= nil then
+        if time_global() >= sgm_flags.table_mod_schemes[self.object:id()].update then
+            sgm_flags.table_mod_schemes[self.object:id()].update = nil
+        end
+    end
+    local monster = self.object
+    local monster_id = monster:id()
+    local monster_lv = monster:level_vertex_id()
+    local actor_lv = db.actor:level_vertex_id()
+    local scheme_param = sgm_flags.table_mod_schemes[monster_id]
+    if scheme_param.approach_info ~= nil and scheme_param.approach_info[1] ~= nil and scheme_param.approach_info[2] ~= nil and dont_has_alife_info(scheme_param.approach_info[1]) then
+        local dist_type = "<="
+        if scheme_param.approach_info[3] ~= nil then
+            dist_type = scheme_param.approach_info[3]
+        end
+        if dist_type == "<=" and distance_between(db.actor, monster) <= tonumber(scheme_param.approach_info[2]) then
+            give_info(scheme_param.approach_info[1])
+        elseif dist_type == ">=" and distance_between(db.actor, monster) >= tonumber(scheme_param.approach_info[2]) then
+            give_info(scheme_param.approach_info[1])
+        elseif dist_type == "<" and distance_between(db.actor, monster) < tonumber(scheme_param.approach_info[2]) then
+            give_info(scheme_param.approach_info[1])
+        elseif dist_type == ">" and distance_between(db.actor, monster) > tonumber(scheme_param.approach_info[2]) then
+            give_info(scheme_param.approach_info[1])
+        elseif dist_type == "=" and distance_between(db.actor, monster) == tonumber(scheme_param.approach_info[2]) then
+            give_info(scheme_param.approach_info[1])
+        end
+    end
+    if scheme_param.monster_dead == "true" then
+        set_hit_damage_to(monster, hit.wound, 1000, 1)
+    end
+    if scheme_param.target_point ~= nil and scheme_param.target_point == "actor" then
+        addon_2.mob_send_to(monster, actor_lv)
+        addon_2.mob_recapture(self.object)
+    elseif scheme_param.target_point ~= nil and scheme_param.target_point ~= "actor" then
+        addon_2.mob_send_to(monster, scheme_param.target_point)
+        addon_2.mob_recapture(self.object)
+        if monster_lv == scheme_param.target_point then
+            if scheme_param.in_center_signalled == false then
+                scheme_param.in_center_signalled = true
+                self.st.signals["in_center"] = true
+            end
+        else
+            addon_2.mob_teleport_to_home_position(monster, scheme_param.target_point, scheme_param.home_teleport)
+        end
+    end
+    if scheme_param.captured_actor == "true" then
+        if sgm_flags.table_m_capture_hits[monster_id] == nil or sgm_flags.table_m_capture_hits[monster_id] == false then
+            addon_2.mob_recapture(monster)
+            addon_2.mob_teleport_to_actor(monster)
+            if distance_to_object(monster, ">", 6) then
+                addon_2.mob_send_to(monster, actor_lv)
+            elseif distance_to_object(monster, "<=", 6) then
+                addon_2.mob_look_to(monster, actor_lv)
+            end
+        else
+            xr_logic.mob_release(monster)
+        end
+    end
 end
-function mob_move:check_logic_condlists(monster,ini,section)
-   local scheme_param=sgm_flags.table_mod_schemes[monster:id()]
---/if scheme_param.section==nil or (scheme_param.section~=nil and scheme_param.section~=self.st.saved_section) then --/Áåç ïîñòîÿííîãî îáíîâëåíèÿ.
---/   scheme_param.section = self.st.saved_section
-      scheme_param.approach_info  = addon_2.check_section_stick(ini,section,"approach_info",nil)                                                   --'Âûäà÷à èíôîïîðòàöèè íà îïðåäåë¸ííîé äèñòàíöèè (èíôà|äèñòàíöèÿ|çíàê).
-      scheme_param.target_point   = to_string(addon_2.check_section_condlist(ini,section,"target_point",nil))                                      --'Íàçíà÷åííûé âåðòåêñ äâèæåíèÿ.
-      scheme_param.monster_dead   = to_string(addon_2.check_section_condlist(ini,section,"monster_dead","false"))                                  --'Áóäåò ëè ìîíñòð èçíà÷àëüíî ì¸ðòâûì.
-      scheme_param.captured_actor = to_string(addon_2.check_section_condlist(ini,section,"captured_actor","false"))                                --'Íàõîäèòñÿ ëè ìîíñòð ïîä êîíòðîëåì ÃÃ.
-      scheme_param.home_teleport  = to_string(addon_2.check_section_condlist(ini,section,"home_teleport","false"))                                 --'Òåëåïîðòàöèÿ â ïóíêò íàçíà÷åíèÿ, ïðè îòõîäå îò íåãî.
---/end
+function mob_move:check_logic_condlists(monster, ini, section)
+    local scheme_param = sgm_flags.table_mod_schemes[monster:id()]
+    --/if scheme_param.section==nil or (scheme_param.section~=nil and scheme_param.section~=self.st.saved_section) then --/Ð‘ÐµÐ· Ð¿Ð¾ÑÑ‚Ð¾ÑÐ½Ð½Ð¾Ð³Ð¾ Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¸Ñ.
+    --/   scheme_param.section = self.st.saved_section
+    scheme_param.approach_info = addon_2.check_section_stick(ini, section, "approach_info", nil) --'Ð’Ñ‹Ð´Ð°Ñ‡Ð° Ð¸Ð½Ñ„Ð¾Ð¿Ð¾Ñ€Ñ‚Ð°Ñ†Ð¸Ð¸ Ð½Ð° Ð¾Ð¿Ñ€ÐµÐ´ÐµÐ»Ñ‘Ð½Ð½Ð¾Ð¹ Ð´Ð¸ÑÑ‚Ð°Ð½Ñ†Ð¸Ð¸ (Ð¸Ð½Ñ„Ð°|Ð´Ð¸ÑÑ‚Ð°Ð½Ñ†Ð¸Ñ|Ð·Ð½Ð°Ðº).
+    scheme_param.target_point = to_string(addon_2.check_section_condlist(ini, section, "target_point", nil)) --'ÐÐ°Ð·Ð½Ð°Ñ‡ÐµÐ½Ð½Ñ‹Ð¹ Ð²ÐµÑ€Ñ‚ÐµÐºÑ Ð´Ð²Ð¸Ð¶ÐµÐ½Ð¸Ñ.
+    scheme_param.monster_dead = to_string(addon_2.check_section_condlist(ini, section, "monster_dead", "false")) --'Ð‘ÑƒÐ´ÐµÑ‚ Ð»Ð¸ Ð¼Ð¾Ð½ÑÑ‚Ñ€ Ð¸Ð·Ð½Ð°Ñ‡Ð°Ð»ÑŒÐ½Ð¾ Ð¼Ñ‘Ñ€Ñ‚Ð²Ñ‹Ð¼.
+    scheme_param.captured_actor = to_string(addon_2.check_section_condlist(ini, section, "captured_actor", "false")) --'ÐÐ°Ñ…Ð¾Ð´Ð¸Ñ‚ÑÑ Ð»Ð¸ Ð¼Ð¾Ð½ÑÑ‚Ñ€ Ð¿Ð¾Ð´ ÐºÐ¾Ð½Ñ‚Ñ€Ð¾Ð»ÐµÐ¼ Ð“Ð“.
+    scheme_param.home_teleport = to_string(addon_2.check_section_condlist(ini, section, "home_teleport", "false")) --'Ð¢ÐµÐ»ÐµÐ¿Ð¾Ñ€Ñ‚Ð°Ñ†Ð¸Ñ Ð² Ð¿ÑƒÐ½ÐºÑ‚ Ð½Ð°Ð·Ð½Ð°Ñ‡ÐµÐ½Ð¸Ñ, Ð¿Ñ€Ð¸ Ð¾Ñ‚Ñ…Ð¾Ð´Ðµ Ð¾Ñ‚ Ð½ÐµÐ³Ð¾.
+    --/end
 end
-function mob_move:hit_callback(victim,amount,local_direction,killer,bone_index)
-   local is_scheme_victim,is_scheme_killer=self.object:id()==victim:id(),self.object:id()==killer:id()
+function mob_move:hit_callback(victim, amount, local_direction, killer, bone_index)
+    local is_scheme_victim, is_scheme_killer = self.object:id() == victim:id(), self.object:id() == killer:id()
 end
-function mob_move:death_callback(victim,killer)
-   local is_scheme_victim,is_scheme_killer=self.object:id()==victim:id(),self.object:id()==killer:id()
+function mob_move:death_callback(victim, killer)
+    local is_scheme_victim, is_scheme_killer = self.object:id() == victim:id(), self.object:id() == killer:id()
 end
 function mob_move:deactivate()
-   xr_logic.mob_capture(self.object,true)
+    xr_logic.mob_capture(self.object, true)
 end
 ------------------------------------
---           Ïëàíèðîâêà           --
+--           ÐŸÐ»Ð°Ð½Ð¸Ñ€Ð¾Ð²ÐºÐ°           --
 ------------------------------------
 function add_to_binder(npc, ini, scheme, section, storage)
-   printf("DEBUG: add_to_binder: npc:name()='%s', scheme='%s', section='%s'", npc:name(), scheme, section)
-   local new_action = mob_move(npc, storage)
-   xr_logic.subscribe_action_for_events(npc, storage, new_action)
+    printf("DEBUG: add_to_binder: npc:name()='%s', scheme='%s', section='%s'", npc:name(), scheme, section)
+    local new_action = mob_move(npc, storage)
+    xr_logic.subscribe_action_for_events(npc, storage, new_action)
 end
 function set_scheme(npc, ini, scheme, section, gulag_name)
-   local st = xr_logic.assign_storage_and_bind(npc, ini, scheme, section)
-   st.logic   = xr_logic.cfg_get_switch_conditions(ini, section, npc)
-   st.state     = mob_state_mgr.get_state(ini, section, npc)
-   st.no_reset     = utils.cfg_get_bool(ini,section,"no_reset",npc,false)
-   st.saved_ini   = ini
-   st.saved_section = section
+    local st = xr_logic.assign_storage_and_bind(npc, ini, scheme, section)
+    st.logic = xr_logic.cfg_get_switch_conditions(ini, section, npc)
+    st.state = mob_state_mgr.get_state(ini, section, npc)
+    st.no_reset = utils.cfg_get_bool(ini, section, "no_reset", npc, false)
+    st.saved_ini = ini
+    st.saved_section = section
 end
 
 -------------------------------------//Copyright GeJorge//-------------------------------------------------

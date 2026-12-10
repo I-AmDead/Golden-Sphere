@@ -1,0 +1,9 @@
+[logic]
+active                                   = sr_idle
+
+[sr_idle]
+on_actor_outside                         = sr_sound_act %+actor_in_aes_undeground%
+
+[sr_sound_act]
+snd                                      = characters_voice\scenario\jekan\mon_location_sound
+on_info                                  = {+777} nil

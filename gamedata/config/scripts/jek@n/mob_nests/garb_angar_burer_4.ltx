@@ -1,0 +1,34 @@
+[smart_terrains]
+none                                     = true
+
+[logic]
+active                                   = mob_remark@sleep
+on_death                                 = mob_death
+on_hit                                   = mob_hit
+
+[mob_remark@sleep]
+anim                                     = sleep_idle_0
+braindead                                = true
+
+;target = nil
+on_info                                  = {+garb_hangar_burer_hits_by_actor} mob_home@killer
+on_actor_dist_le                         = 15 | mob_home %=garb_angar_burers_see_me_think%
+
+[mob_home]
+path_home                                = garb_angar_center
+home_min_radius                          = 2
+home_max_radius                          = 6
+on_actor_dist_le                         = 20 | %=telepatic_hit_obj(37:bip01_spine:0.1:250)%
+on_timer                                 = 30000 | mob_remark@sleep
+
+[mob_home@killer]
+path_home                                = garb_angar_center
+home_min_radius                          = 2
+home_max_radius                          = 6
+on_actor_dist_le                         = 20 | %=telepatic_hit_obj(37:bip01_spine:0.1:250)%
+
+[mob_death]
+on_info                                  = %+garb_angar_burer4_dead%
+
+[mob_hit]
+on_info                                  = {=hit_by_actor} mob_home %=telepatic_hit_obj(37:bip01_spine:1.2:250)%

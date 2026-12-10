@@ -1,0 +1,13 @@
+[logic]
+active                                   = nil
+
+[sr_idle]
+on_info                                  = {+ochkaric_shron_info} sr_particle@1
+
+[sr_particle@1]
+name                                     = anomaly2\bold_idle_sarkofag
+path                                     = garb_ochkaric_habar_zone_point0
+mode                                     = 2
+looped                                   = false
+on_actor_inside                          = {+garb_zone1_green_portion +garb_zone2_blue_portion +garb_zone3_red_portion} nil %+garb_colorzones_off%, %=garb_ochkarik_habar_zone_away%
+

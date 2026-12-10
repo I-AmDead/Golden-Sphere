@@ -1,42 +1,42 @@
 ------------------------------------------------------------------------------------------------------------------------
--- Сообщения о появлении заметок в энциклопедии
+-- РЎРѕРѕР±С‰РµРЅРёСЏ Рѕ РїРѕСЏРІР»РµРЅРёРё Р·Р°РјРµС‚РѕРє РІ СЌРЅС†РёРєР»РѕРїРµРґРёРё
 -- Author - OGSE Team
 function encyclopedy_news(group, name)
-	if group == "Diary" then
-		news_manager.send_encyclopedy("diary", group)
-		ogse.send_tip(game.translate_string(name), "Заметка в журнале:", nil, 7)
-	elseif group == "Mutants" then
-		news_manager.send_encyclopedy("encyclopedy", group)
-		ogse.send_tip(game.translate_string(name), "Заметка о мутантах:", nil, 7)
-	elseif group == "Social" then
-		news_manager.send_encyclopedy("encyclopedy", group)
-		ogse.send_tip(game.translate_string(name), "Информация о группировке:", nil, 7)
-	elseif group == "Artifacts" then
-		news_manager.send_encyclopedy("encyclopedy", group)
-		ogse.send_tip(game.translate_string(name), "Заметка об артефактах:", nil, 7)
-	elseif group == "Anomalies" then
-		news_manager.send_encyclopedy("encyclopedy", group)
-		ogse.send_tip(game.translate_string(name), "Заметка об аномалиях:", nil, 7)
-	elseif group == "Locations" then
-		news_manager.send_encyclopedy("encyclopedy", group)
-		ogse.send_tip(game.translate_string(name), "Информация о локации:", nil, 7)
-	elseif group == "Zone-story" then
-		news_manager.send_encyclopedy("encyclopedy", group)
-		ogse.send_tip(game.translate_string(name), "История Зоны:", nil, 7)
-	elseif group == "Stories" then
-		news_manager.send_encyclopedy("encyclopedy", group)
-		ogse.send_tip(game.translate_string(name), "Местный фольклор:", nil, 7)
-	elseif group == "memuars" then
-		news_manager.send_encyclopedy("encyclopedy", group)
-		ogse.send_tip(game.translate_string(name), "Личная заметка:", nil, 7)
-	elseif group == "Vehicles" then
-		news_manager.send_encyclopedy("encyclopedy", group)
-		ogse.send_tip(game.translate_string(name), "Информация о транспорте:", nil, 7)
-	elseif group == "Found_PDA" then
-		news_manager.send_encyclopedy("encyclopedy", group)
-		ogse.send_tip(game.translate_string(name), "Скачаны данные:", nil, 7)
-	elseif group == "st_operation_agroprom" or group == "LabX18_information" or group == "aes_military_task" then
-		news_manager.send_encyclopedy("encyclopedy", group)
-		ogse.send_tip(game.translate_string(name), "Заметка в журнале:", nil, 7)
-	end
+    if group == "Diary" then
+        news_manager.send_encyclopedy("diary", group)
+        ogse.send_tip(game.translate_string(name), "Р—Р°РјРµС‚РєР° РІ Р¶СѓСЂРЅР°Р»Рµ:", nil, 7)
+    elseif group == "Mutants" then
+        news_manager.send_encyclopedy("encyclopedy", group)
+        ogse.send_tip(game.translate_string(name), "Р—Р°РјРµС‚РєР° Рѕ РјСѓС‚Р°РЅС‚Р°С…:", nil, 7)
+    elseif group == "Social" then
+        news_manager.send_encyclopedy("encyclopedy", group)
+        ogse.send_tip(game.translate_string(name), "РРЅС„РѕСЂРјР°С†РёСЏ Рѕ РіСЂСѓРїРїРёСЂРѕРІРєРµ:", nil, 7)
+    elseif group == "Artifacts" then
+        news_manager.send_encyclopedy("encyclopedy", group)
+        ogse.send_tip(game.translate_string(name), "Р—Р°РјРµС‚РєР° РѕР± Р°СЂС‚РµС„Р°РєС‚Р°С…:", nil, 7)
+    elseif group == "Anomalies" then
+        news_manager.send_encyclopedy("encyclopedy", group)
+        ogse.send_tip(game.translate_string(name), "Р—Р°РјРµС‚РєР° РѕР± Р°РЅРѕРјР°Р»РёСЏС…:", nil, 7)
+    elseif group == "Locations" then
+        news_manager.send_encyclopedy("encyclopedy", group)
+        ogse.send_tip(game.translate_string(name), "РРЅС„РѕСЂРјР°С†РёСЏ Рѕ Р»РѕРєР°С†РёРё:", nil, 7)
+    elseif group == "Zone-story" then
+        news_manager.send_encyclopedy("encyclopedy", group)
+        ogse.send_tip(game.translate_string(name), "РСЃС‚РѕСЂРёСЏ Р—РѕРЅС‹:", nil, 7)
+    elseif group == "Stories" then
+        news_manager.send_encyclopedy("encyclopedy", group)
+        ogse.send_tip(game.translate_string(name), "РњРµСЃС‚РЅС‹Р№ С„РѕР»СЊРєР»РѕСЂ:", nil, 7)
+    elseif group == "memuars" then
+        news_manager.send_encyclopedy("encyclopedy", group)
+        ogse.send_tip(game.translate_string(name), "Р›РёС‡РЅР°СЏ Р·Р°РјРµС‚РєР°:", nil, 7)
+    elseif group == "Vehicles" then
+        news_manager.send_encyclopedy("encyclopedy", group)
+        ogse.send_tip(game.translate_string(name), "РРЅС„РѕСЂРјР°С†РёСЏ Рѕ С‚СЂР°РЅСЃРїРѕСЂС‚Рµ:", nil, 7)
+    elseif group == "Found_PDA" then
+        news_manager.send_encyclopedy("encyclopedy", group)
+        ogse.send_tip(game.translate_string(name), "РЎРєР°С‡Р°РЅС‹ РґР°РЅРЅС‹Рµ:", nil, 7)
+    elseif group == "st_operation_agroprom" or group == "LabX18_information" or group == "aes_military_task" then
+        news_manager.send_encyclopedy("encyclopedy", group)
+        ogse.send_tip(game.translate_string(name), "Р—Р°РјРµС‚РєР° РІ Р¶СѓСЂРЅР°Р»Рµ:", nil, 7)
+    end
 end

@@ -1,0 +1,54 @@
+[smart_terrains]
+none                                     = true
+
+[logic]
+active                                   = {+yan_saharov_escape} %=delme2%, {+yan_zavod_kill_burers} walker@window2, walker@start
+combat_ignore                            = combat_ignore
+threshold                                = threshold@yan_sold6
+on_death                                 = death
+
+[walker@start]
+path_walk                                = yan_sold6_walk1
+path_look                                = yan_sold6_look1
+on_timer                                 = 1 | walker@1 %=make_invulnerable%
+
+[walker@1]
+path_walk                                = yan_sold6_walk1
+path_look                                = yan_sold6_look1
+danger                                   = danger_condition
+combat_ignore_cond                       = always
+on_info                                  = {+yan_saharov_escape} %=delme2%
+on_info2                                 = {+yan_sold6_on_position} walker@window1
+
+[walker@window1]
+path_walk                                = yan_sold6_walk2
+path_look                                = yan_sold6_look2
+danger                                   = danger_condition
+combat_ignore_cond                       = always
+meet                                     = no_meet
+def_state_moving1                        = sneak
+def_state_moving2                        = sneak
+def_state_moving3                        = sneak
+on_info                                  = {+yan_saharov_escape} %=delme2%
+on_signal                                = arrived | walker@window2
+
+[walker@window2]
+path_walk                                = yan_sold6_walk2
+path_look                                = yan_sold6_look2
+danger                                   = danger_condition
+combat_ignore_cond                       = always
+on_info                                  = {+yan_saharov_escape} %=delme2%
+
+[threshold@yan_sold6]
+max_ignore_distance                      = 5
+ignore_monster                           = 0
+
+[danger_condition]
+ignore_distance                          = 0
+ignore_distance_corpse                   = 0
+
+[combat_ignore]
+combat_ignore                            = always
+
+[death]
+on_info                                  = %+yan_sold6_dead%

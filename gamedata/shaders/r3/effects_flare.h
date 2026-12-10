@@ -1,11 +1,9 @@
 #include "ogse_functions.h"
 
 Texture2D s_noise;
-Texture2D s_mask_flare_1;
-Texture2D s_mask_flare_2;
 
-#define uGhostCount 6
-#define uGhostSpacing 0.4
+#define uGhostCount 7
+#define uGhostSpacing 0.35
 #define uGhostThreshold 0.7
 #define uHaloRadius 0.3
 #define uHaloThickness 0.165
@@ -13,7 +11,7 @@ Texture2D s_mask_flare_2;
 float4 blendSoftLight(float4 a, float4 b)
 {
     float4 c = 2 * a * b + a * a * (1 - 2 * b);
-    float4 d = sqrt(a) * (2 * b - 1) + 2 * a * (1 - b);
+    float4 d = rsqrt(a) * (2 * b - 1) + 2 * a * (1 - b);
 
     return (b < 0.5) ? c : d;
 }
@@ -27,7 +25,7 @@ float Window_Cubic(float x, float center, float radius)
 float4 get_sun_uv()
 {
     // Dist to the sun
-    float sun_dist = 100 / (sqrt(1.0f - L_sun_dir_w.y * L_sun_dir_w.y));
+    float sun_dist = 100 / (rsqrt(1.0f - L_sun_dir_w.y * L_sun_dir_w.y));
 
     // Sun pos
     float3 sun_pos_world = sun_dist * L_sun_dir_w + eye_position;
@@ -46,14 +44,14 @@ float4 mainImageA(float2 uv)
     circle_pos -= 0.5;
     circle_pos *= float2(screen_res.x * screen_res.w, 1.0);
 
-    float circle = smoothstep(0.025, 0.0, length(uv + circle_pos));
+    float circle = smoothstep(0.02, 0.0, length(uv + circle_pos));
     return float4(1.0, 0.656, 0.3, 1.0) * circle;
 }
 
 float generate_starburst(float2 uv)
 {
     uv *= float2(screen_res.x / screen_res.y, 1.0).xy;
-    float angle = atan(uv.y / uv.x);
+    float angle = atan2(uv.y, uv.x);
     float2 sb_uv = float2(cos(angle), sin(angle)) / 3.14;
     float sb_tex = s_noise.Sample(smp_linear, sb_uv * 64.).x;
     return smoothstep(0.0, sb_tex, length(uv / 4.)) * length(uv / 2.); // soften it a little bit
@@ -74,7 +72,7 @@ float3 generate_ghosts(float2 uv)
             float ghost_intensity = float(i) / float(uGhostCount);
             ghost_intensity = pow(ghost_intensity, 2.0); // so each subsequent ghost has different intensity
             float d = distance(suv, 0.5);
-            float weight = 1.0 - smoothstep(0.0, 0.75, d);
+            float weight = 1.0 - smoothstep(0.0, 0.15, d);
             accumulated_ghosts += mainImageA(suv).xyz * weight;
         }
     }
@@ -119,32 +117,15 @@ float4 mainImageC(float2 uv)
 
 float4 sun_shafts_intensity;
 
-inline float get_depth(float2 uv) { return s_position.Load(int3(uv * screen_res.xy, 0), 0).z; }
-
-float4 generate_flare(float2 uv)
+float4 generate_flare(float2 uv, float blend)
 {
-    float3 col = mainImageA(uv).xyz * 25.0;
-
-    float3 lf_col = mainImageC(uv).xyz;
-    col += lf_col;
+    float3 col = mainImageC(uv).xyz;
 
     col /= 1.0 + col;
     col = pow(col, float3(0.5, 0.5, 0.5));
 
-    float4 dep = s_mask_flare_1.Load(int3(get_sun_uv() * screen_res.xy, 0), 0);
-    dep += s_mask_flare_2.Load(int3(get_sun_uv() * screen_res.xy, 0), 0);
-
-    if (!any(dep) && !is_sky(get_depth(get_sun_uv())))
-    {
-        return float4(0.f, 0.f, 0.f, 0.f);
-    }
-
-    float4 _final = float4(col * L_sun_color, 1.0);
-
-    float fadeFactor = saturate(max(max(dep.x, dep.y), max(dep.z, dep.w)));
-
-    float4 final = max(lerp(float4(0.f, 0.f, 0.f, 0.f), _final, fadeFactor), _final);
-    final *= sun_shafts_intensity * 5.0;
+    float4 final = float4(col * (L_sun_color * 0.2), 1.0);
+    final = lerp(float4(0.f, 0.f, 0.f, 0.f), final, blend);
 
     return final;
 }

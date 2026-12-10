@@ -1,0 +1,311 @@
+; Пулемет Калашников модернизированый (6П6)
+;-(TrickSR, Ga2z)-----------------------------------------
+; калибр 				7.62x54 мм
+; длина ствола 				645 мм
+; магазин				100, 200, 250 на ленте
+; вес без магазина			7.5 кг
+; вес с пустым коробом на 100 патронов	8.1 кг
+; вес с пустым коробом на 200 патронов	9.94 кг
+; максимальная дальность стрельбы	3800 м
+; эффективная дальность стрельбы	800 м
+; прицельная дальность			1500 м
+; дульная скорость пули			825 м/с
+; темп стрельбы				650 в/м
+;---------------------------------------------------
+
+[wpn_pkm]:wpn_defines,hud_wpn_fx.pkm
+cform                                    = skeleton
+class                                    = WP_LR300
+description                              = enc_weapons1_wpn-pkm
+
+ef_main_weapon_type                      = 2
+ef_weapon_type                           = 10
+
+sprint_allowed                           = true
+
+bullet_bones                             = bullet1_12, bullet1_11, bullet1_10, bullet1_9, bullet1_8, bullet1_7, bullet1_6, bullet1_5, bullet1_4, bullet1_3, bullet1_2
+
+inv_name                                 = wpn-pkm_name ;name in inventory
+inv_name_short                           = wpn-pkm_name
+
+inv_grid_width                           = 6
+inv_grid_height                          = 2
+inv_grid_x                               = 0
+inv_grid_y                               = 4
+
+kill_msg_x                               = 80
+kill_msg_y                               = 59
+kill_msg_width                           = 87
+kill_msg_height                          = 24
+
+cost                                     = 80000
+weapon_class                             = heavy_weapon
+inv_weight                               = 7.5
+hud                                      = wpn_pkm_hud
+visual                                   = dynamics\weapons\wpn_pkm\wpn_pkm
+
+ph_mass                                  = 8
+ammo_class                               = ammo_7.62x54_7h1, ammo_7.62x54_ap, ammo_7.62x54_7h14
+
+startup_ammo                             = 100
+ammo_current                             = 600
+ammo_elapsed                             = 100
+ammo_limit                               = 700
+ammo_mag_size                            = 100
+
+fire_modes                               = -1
+
+grenade_class                            = ammo_m209
+
+launch_speed                             = 0
+hand_dependence                          = 1
+single_handed                            = 0
+
+hit_power                                = 0.95
+hit_impulse                              = 82
+hit_type                                 = fire_wound
+fire_distance                            = 800
+bullet_speed                             = 845
+rpm                                      = 650
+rpm_empty_click                          = 200
+
+use_aim_bullet                           = false
+time_to_aim                              = 5.0
+
+misfire_probability                      = 0.0005
+misfire_start_condition                  = 0.6
+misfire_end_condition                    = 0.1
+misfire_start_prob                       = 0.002
+misfire_end_prob                         = 0.03
+condition_shot_dec                       = 0.0001
+condition_queue_shot_dec                 = 0.0001
+
+zoom_dof                                 = 0.5, 1, 180
+reload_dof                               = 0, 0.5, 5, 1.7
+
+fire_dispersion_base                     = 0.35
+fire_dispersion_condition_factor         = 2
+control_inertion_factor                  = 2.0f
+crosshair_inertion                       = 7.7
+
+cam_return                               = 0
+cam_relax_speed                          = 15
+cam_relax_speed_ai                       = 360
+cam_dispersion                           = 0.33
+cam_dispersion_inc                       = 0.23
+cam_dispersion_frac                      = 1
+cam_max_angle                            = 10
+cam_max_angle_horz                       = 50
+cam_step_angle_horz                      = 0.25
+
+zoom_cam_relax_speed                     = 15
+zoom_cam_relax_speed_ai                  = 360
+zoom_cam_dispersion                      = 0.23
+zoom_cam_dispersion_inc                  = 0.18
+zoom_cam_dispersion_frac                 = 0.7
+zoom_cam_max_angle                       = 10
+zoom_cam_max_angle_horz                  = 50
+zoom_cam_step_angle_horz                 = 0.3
+
+PDM_disp_base                            = 1
+PDM_disp_vel_factor                      = 3
+PDM_disp_accel_factor                    = 3
+PDM_disp_crouch                          = 1
+PDM_disp_crouch_no_acc                   = 1
+
+min_radius                               = 30
+max_radius                               = 90
+
+holder_range_modifier                    = 1
+holder_fov_modifier                      = 1
+
+hit_probability_gd_novice                = 0.45
+hit_probability_gd_stalker               = 0.55
+hit_probability_gd_veteran               = 0.65
+hit_probability_gd_master                = 0.75
+
+slot                                     = 2
+animation_slot                           = 2
+
+position                                 = -0.027, -0.097, 0.015
+orientation                              = 0, -2, 0
+
+fire_point                               = 0, 0.158, 0.845
+fire_point2                              = 0, 0.097, 0.722
+
+flame_particles                          = weapons\new_effects\ak74
+smoke_particles                          = weapons\new_effects\smoke_muzzle_pkm
+silencer_smoke_particles                 = weapons\new_effects\smoke_sincer_pkm
+
+shell_point                              = -0.02, 0.167, 0.082
+shell_dir                                = 0, 0, 0.4
+
+strap_position                           = -0.26, -0.11, 0.25
+strap_orientation                        = -15, -9, 110
+strap_bone0                              = bip01_spine2
+strap_bone1                              = bip01_spine1
+
+light_disabled                           = false
+light_color                              = 0.6, 0.5, 0.3
+light_range                              = 5
+light_var_color                          = 0.05
+light_var_range                          = 0.5
+light_time                               = 0.2
+
+scope_status                             = 0
+silencer_status                          = 0
+grenade_launcher_status                  = 0
+
+zoom_enabled                             = true
+zoom_rotate_time                         = 0.3
+scope_zoom_factor                        = 1
+
+silencer_hit_power                       = 0.97
+silencer_hit_impulse                     = 82
+silencer_fire_distance                   = 810
+silencer_bullet_speed                    = 855
+
+silencer_light_color                     = 0.6, 0.5, 0.3
+silencer_light_range                     = 0.01
+silencer_light_var_color                 = 0.05
+silencer_light_var_range                 = 0.5
+silencer_light_time                      = 0.2
+
+snd_draw                                 = weapons\pkm\pkm_draw
+snd_holster                              = weapons\pkm\pkm_holster
+
+snd_empty                                = weapons\pkm\pkm_empty, 0.5
+snd_mag_shot                             = weapons\mag_shot_pkm
+
+snd_reload                               = weapons\pkm\pkm_reload
+snd_reload_empty                         = weapons\pkm\pkm_reload_empty
+snd_reload_jammed                        = weapons\pkm\pkm_misfire
+
+snd_shoot                                = weapons\pkm\pkm_shoot
+snd_silncer_shot                         = weapons\ak74\ak74_shot_sil
+
+snd_sprint_start                         = weapons\sprint_start_pkm
+snd_sprint_idle                          = weapons\sprint_pkm
+snd_sprint_end                           = weapons\sprint_end_pkm
+
+snd_gasmask                              = weapons\pkm_mask_use
+snd_device_switch                        = weapons\pkm_torch_use
+
+[wpn_pkm_hud]:hud_base
+item_visual                              = dynamics\weapons\wpn_pkm\wpn_pkm_hud
+
+item_position                            = 0, 0, 0
+item_orientation                         = 0, 0, 0
+
+aim_hud_offset_pos                       = -0.070001, 0.039680, -0.018596
+aim_hud_offset_rot                       = -0.008240, 0.000325, -0.162679
+aim_hud_offset_pos_16x9                  = -0.070001, 0.039680, -0.018596
+aim_hud_offset_rot_16x9                  = -0.008240, 0.000325, -0.162679
+
+hands_position                           = -0.216400, 0.084000, -0.187500
+hands_orientation                        = 0.000000, -0.450000, 0.000000
+hands_position_16x9                      = -0.216400, 0.084000, -0.187500
+hands_orientation_16x9                   = 0.000000, -0.450000, 0.000000
+
+lowered_hud_offset_pos                   = 0.1, 0, 0
+lowered_hud_offset_rot                   = 0.1, -0.8, 0.1
+
+lean_hud_offset_pos                      = 0, 0, 0
+lean_hud_offset_rot                      = 0, 0, 0
+
+;Доставание///////////////////////////////////////////////////
+anm_show                                 = pkm_draw, draw
+anm_show_empty                           = pkm_draw, draw
+anm_show_jammed                          = pkm_draw, draw
+
+;Убирание/////////////////////////////////////////////////////
+anm_hide                                 = pkm_hide, hide
+anm_hide_empty                           = pkm_hide, hide
+anm_hide_jammed                          = pkm_hide, hide
+
+;Бездействие//////////////////////////////////////////////////
+anm_idle                                 = pkm_idle
+anm_idle_empty                           = pkm_idle
+anm_idle_jammed                          = pkm_idle
+
+;Бездействие в прицеливании///////////////////////////////////
+anm_idle_aim                             = pkm_idle_aim
+anm_idle_aim_empty                       = pkm_idle_aim
+anm_idle_aim_jammed                      = pkm_idle_aim
+anm_idle_aim_scope                       = pkm_idle_aim
+anm_idle_aim_scope_empty                 = pkm_idle_aim
+anm_idle_aim_scope_jammed                = pkm_idle_aim
+
+;Ходьба ВПЕРЕД//////////////////////////////////////////////////////////////////////////
+anm_idle_moving                          = pkm_walk, walk
+anm_idle_moving_jammed                   = pkm_walk, walk
+anm_idle_moving_empty                    = pkm_walk, walk
+
+;Ходьба медленная (SHIFT) ВПЕРЕД//////////////////////////////////////////////////////////////////////////
+anm_idle_moving_slow                     = pkm_walk, walk
+anm_idle_moving_slow_jammed              = pkm_walk, walk
+anm_idle_moving_slow_empty               = pkm_walk, walk
+
+;Ходьба в полуприсяди (CTRL) ВПЕРЕД//////////////////////////////////////////////////////////////////////////
+anm_idle_moving_crouch                   = pkm_walk, walk
+anm_idle_moving_crouch_jammed            = pkm_walk, walk
+anm_idle_moving_crouch_empty             = pkm_walk, walk
+
+;Ходьба в присяде (CTRL+SHIFT) ВПЕРЕД/////////////////////////////////////////////////////////////////////////
+anm_idle_moving_crouch_slow              = pkm_walk, walk
+anm_idle_moving_crouch_slow_jammed       = pkm_walk, walk
+anm_idle_moving_crouch_slow_empty        = pkm_walk, walk
+
+;Бег//////////////////////////////////////////////////////////////////
+anm_idle_sprint_start                    = pkm_sprint_start, sprint_start
+anm_idle_sprint_start_empty              = pkm_sprint_start, sprint_start
+anm_idle_sprint_start_jammed             = pkm_sprint_start, sprint_start
+
+anm_idle_sprint                          = pkm_sprint, sprint
+anm_idle_sprint_empty                    = pkm_sprint, sprint
+anm_idle_sprint_jammed                   = pkm_sprint, sprint
+
+anm_idle_sprint_end                      = pkm_sprint_end, sprint_end
+anm_idle_sprint_end_empty                = pkm_sprint_end, sprint_end
+anm_idle_sprint_end_jammed               = pkm_sprint_end, sprint_end
+
+;Выстрелы обычными патронами/////////////////////////////////////////////////////////////////////
+anm_shots                                = pkm_shoot
+anm_shots_l                              = pkm_shoot
+anm_shots_aim                            = pkm_shoot_aim
+anm_shots_aim_last                       = pkm_shoot_aim
+
+;Перезарядка/////////////////////////////////////////////////////////////////////
+anm_reload                               = pkm_reload, reload
+anm_reload_empty                         = pkm_reload_empty, reload_empty
+anm_reload_jammed                        = pkm_misfire, misfire
+anm_reload_jammed_last                   = pkm_misfire, misfire
+
+anm_switch_device                        = pkm_flash, flash
+
+anm_gasmask                              = pkm_clear, clear
+
+anm_idle_moving_slow_speed_k             = 0.8
+anm_idle_moving_slow_empty_speed_k       = 0.8
+anm_idle_moving_slow_jammed_speed_k      = 0.8
+anm_idle_moving_crouch_speed_k           = 0.6
+anm_idle_moving_crouch_empty_speed_k     = 0.6
+anm_idle_moving_crouch_jammed_speed_k    = 0.6
+anm_idle_moving_crouch_slow_speed_k      = 0.4
+anm_idle_moving_crouch_slow_empty_speed_k = 0.4
+anm_idle_moving_crouch_slow_jammed_speed_k = 0.4
+
+shell_bone                               = wpn_body
+shell_dir                                = 0.0, 1.0, 0.0
+shell_point                              = -0.020500, 0.014102, -0.112799
+
+shells_3d_dir                            = 0, 0, 0
+shells_3d_dir_disp                       = 0, 0, 0
+shells_3d_vel                            = -4, -1, 1
+shells_3d_vel_disp                       = -2, -1, 1
+
+fire_bone                                = wpn_body
+fire_bone2                               = wpn_body
+fire_point                               = -0.005900, 0.042900, 0.542378
+fire_point2                              = 0, 0, 0
+shoot_point                              = -0.005900, 0.042900, 0.042378

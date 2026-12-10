@@ -1,0 +1,310 @@
+; Автомат Калашникова АК-12
+;-(TrickSR, Ga2z)-----------------------------------------
+; калибр				5.45х39
+; длина ствола 				415 мм
+; магазин				30
+; вес с пустым магазином		3.43 кг
+; максимальная дальность стрельбы	3150 м
+; эффективная дальность стрельбы	650 м
+; прицельная дальность			1000 м
+; дульная скорость пули			900 м/с
+; темп стрельбы				650 в/м
+;---------------------------------------------------
+
+[wpn_ak12]:wpn_defines,hud_wpn_fx.ak74
+cform                                    = skeleton
+class                                    = WP_LR300
+description                              = ak12_descr
+
+ef_main_weapon_type                      = 2
+ef_weapon_type                           = 8
+
+inv_name                                 = ak12_name
+inv_name_short                           = a12_name
+
+inv_grid_width                           = 5
+inv_grid_height                          = 2
+inv_grid_x                               = 0
+inv_grid_y                               = 10
+
+kill_msg_x                               = 91
+kill_msg_y                               = 104
+kill_msg_width                           = 80
+kill_msg_height                          = 20
+
+cost                                     = 60000
+weapon_class                             = assault_rifle
+inv_weight                               = 3.2
+hud                                      = wpn_ak12_hud
+visual                                   = dynamics\weapons\wpn_ak12\wpn_ak12_micro-t1
+
+ph_mass                                  = 3
+
+ammo_class                               = ammo_5.45x39_fmj, ammo_5.45x39_ap
+
+startup_ammo                             = 90
+ammo_current                             = 180
+ammo_elapsed                             = 30
+ammo_limit                               = 210
+ammo_mag_size                            = 30
+
+fire_modes                               = 1, 3, -1
+
+grenade_class                            = ammo_vog-25, ammo_vog-25p
+
+launch_speed                             = 76
+hand_dependence                          = 1
+single_handed                            = 0
+
+hit_power                                = 0.64
+hit_impulse                              = 70
+hit_type                                 = fire_wound
+fire_distance                            = 600
+bullet_speed                             = 900
+rpm                                      = 800
+rpm_empty_click                          = 200
+
+use_aim_bullet                           = true
+time_to_aim                              = 1.0
+
+misfire_probability                      = 0.0005
+misfire_start_condition                  = 0.6
+misfire_end_condition                    = 0.1
+misfire_start_prob                       = 0.003
+misfire_end_prob                         = 0.043
+condition_shot_dec                       = 0.0001
+condition_queue_shot_dec                 = 0.0001
+
+zoom_dof                                 = 0.5, 1, 180
+reload_dof                               = 0, 0.5, 5, 2
+
+fire_dispersion_base                     = 0.33
+fire_dispersion_condition_factor         = 2
+control_inertion_factor                  = 1.25f
+crosshair_inertion                       = 5.75
+
+cam_return                               = 0
+cam_relax_speed                          = 5
+cam_relax_speed_ai                       = 360
+cam_dispersion                           = 0.8
+cam_dispersion_inc                       = 0.4
+cam_dispersion_frac                      = 1
+cam_max_angle                            = 50
+cam_max_angle_horz                       = 50
+cam_step_angle_horz                      = 1.5
+
+zoom_cam_relax_speed                     = 5
+zoom_cam_relax_speed_ai                  = 360
+zoom_cam_dispersion                      = 0.6
+zoom_cam_dispersion_inc                  = 0.3
+zoom_cam_max_angle_horz                  = 50
+zoom_cam_dispersion_frac                 = 0.7
+zoom_cam_max_angle                       = 50
+zoom_cam_step_angle_horz                 = 0.2
+
+PDM_disp_base                            = 0.5
+PDM_disp_vel_factor                      = 2
+PDM_disp_accel_factor                    = 2
+PDM_disp_crouch                          = 1
+PDM_disp_crouch_no_acc                   = 1
+
+min_radius                               = 30
+max_radius                               = 50
+holder_range_modifier                    = 1
+holder_fov_modifier                      = 1
+
+slot                                     = 2
+animation_slot                           = 2
+
+position                                 = -0.026, -0.175, 0
+orientation                              = 0, 0, 0
+
+fire_point                               = 0, 0.218, 0.656
+fire_point2                              = 0, 0.161, 0.583
+
+flame_particles                          = weapons\new_effects\ak74
+smoke_particles                          = weapons\new_effects\smoke_muzzle_ak
+grenade_flame_particles                  = weapons\new_effects\glauncher
+silencer_smoke_particles                 = weapons\new_effects\smoke_silencer_rifle
+
+shell_point                              = 0.07, 0.2, 0.466
+shell_dir                                = 0, 1, 0
+shell_bone                               = wpn_body
+shell_particles                          = weapons\arsenal_shells1
+
+strap_position                           = -0.26, -0.11, 0.25
+strap_orientation                        = -15, -9, 110
+strap_bone0                              = bip01_spine2
+strap_bone1                              = bip01_spine1
+
+light_disabled                           = false
+light_color                              = 0.6, 0.5, 0.3
+light_range                              = 5
+light_var_color                          = 0.05
+light_var_range                          = 0.5
+light_time                               = 0.2
+
+scope_status                             = 0
+silencer_status                          = 0
+grenade_launcher_status                  = 0
+
+zoom_enabled                             = true
+zoom_rotate_time                         = 0.2
+scope_zoom_factor                        = 1
+
+silencer_hit_power                       = 0.66
+silencer_hit_impulse                     = 72
+silencer_fire_distance                   = 610
+silencer_bullet_speed                    = 910
+
+scope_name                               = wpn_addon_scope_aksu
+scope_x                                  = 60
+scope_y                                  = 1
+
+silencer_name                            = wpn_addon_silencer
+silencer_x                               = 205
+silencer_y                               = 12
+
+silencer_light_color                     = 0.6, 0.5, 0.3
+silencer_light_range                     = 0.01
+silencer_light_var_color                 = 0.05
+silencer_light_var_range                 = 0.5
+silencer_light_time                      = 0.2
+
+snd_draw                                 = weapons\assault_draw
+snd_holster                              = weapons\assault_holster
+
+snd_reload                               = weapons\abakan\abakan_reload
+snd_reload_empty                         = weapons\abakan\abakan_reload_empty
+snd_reload_jammed                        = weapons\abakan\abakan_misfire
+
+snd_empty                                = weapons\ak_empty, 0.5
+
+snd_shoot                                = weapons\ak12\ak12_shoot
+snd_silncer_shot                         = weapons\ak74\ak74_shot_sil
+
+[wpn_ak12_hud]:hud_base
+item_visual                              = dynamics\weapons\wpn_ak12\wpn_ak12_micro-t1_hud
+
+item_position                            = 0, 0, 0
+item_orientation                         = 0, 0, 0
+
+hands_position                           = 0.009675, -0.017200, -0.017600
+hands_orientation                        = 0, 0, 0
+hands_position_16x9                      = 0.009675, -0.017200, -0.017600
+hands_orientation_16x9                   = 0, 0, 0
+
+aim_hud_offset_pos                       = -0.065720, -0.000100, -0.025025
+aim_hud_offset_rot                       = 0.002937, -0.005275, 0.001000
+aim_hud_offset_pos_16x9                  = -0.065720, -0.000100, -0.025025
+aim_hud_offset_rot_16x9                  = 0.002937, -0.005275, 0.001000
+
+lowered_hud_offset_pos                   = 0.117000, 0.003400, -0.024400
+lowered_hud_offset_rot                   = 0.167999, -0.800000, 0.100000
+lowered_hud_offset_pos_16x9              = 0.117000, 0.003400, -0.024400
+lowered_hud_offset_rot_16x9              = 0.167999, -0.800000, 0.100000
+
+lean_hud_offset_pos                      = 0, 0, 0
+lean_hud_offset_rot                      = 0, 0, 0
+
+;Доставание///////////////////////////////////////////////////
+anm_show                                 = ak12_draw
+anm_show_empty                           = ak12_draw, idle_empty
+anm_show_jammed                          = ak12_draw
+
+;Убирание/////////////////////////////////////////////////////
+anm_hide                                 = ak12_holster
+anm_hide_empty                           = ak12_holster, idle_empty
+anm_hide_jammed                          = ak12_holster
+
+;Бездействие//////////////////////////////////////////////////
+anm_idle                                 = ak12_idle
+anm_idle_empty                           = ak12_idle, idle_empty
+anm_idle_jammed                          = ak12_idle
+
+;Бездействие в прицеливании///////////////////////////////////
+anm_idle_aim                             = ak12_idle_aim
+anm_idle_aim_empty                       = ak12_idle_aim, idle_empty
+anm_idle_aim_jammed                      = ak12_idle_aim
+anm_idle_aim_scope                       = ak12_idle_aim
+anm_idle_aim_scope_empty                 = ak12_idle_aim, idle_empty
+anm_idle_aim_scope_jammed                = ak12_idle_aim
+
+;Ходьба ВПЕРЕД//////////////////////////////////////////////////////////////////////////
+anm_idle_moving                          = ak12_moving
+anm_idle_moving_jammed                   = ak12_moving
+anm_idle_moving_empty                    = ak12_moving, idle_empty
+
+;Ходьба медленная (SHIFT) ВПЕРЕД//////////////////////////////////////////////////////////////////////////
+anm_idle_moving_slow                     = ak12_moving
+anm_idle_moving_slow_jammed              = ak12_moving
+anm_idle_moving_slow_empty               = ak12_moving, idle_empty
+
+;Ходьба в полуприсяди (CTRL) ВПЕРЕД//////////////////////////////////////////////////////////////////////////
+anm_idle_moving_crouch                   = ak12_moving
+anm_idle_moving_crouch_jammed            = ak12_moving
+anm_idle_moving_crouch_empty             = ak12_moving, idle_empty
+
+;Ходьба в присяде (CTRL+SHIFT) ВПЕРЕД/////////////////////////////////////////////////////////////////////////
+anm_idle_moving_crouch_slow              = ak12_moving
+anm_idle_moving_crouch_slow_jammed       = ak12_moving
+anm_idle_moving_crouch_slow_empty        = ak12_moving, idle_empty
+
+;Бег//////////////////////////////////////////////////////////////////
+anm_idle_sprint                          = ak12_sprint
+anm_idle_sprint_empty                    = ak12_sprint, idle_empty
+anm_idle_sprint_jammed                   = ak12_sprint
+
+;Вход в спринт//////////////////////////////////////////////////////////////////
+anm_idle_sprint_start                    = ak12_sprint_start
+anm_idle_sprint_start_empty              = ak12_sprint_start, idle_empty
+anm_idle_sprint_start_jammed             = ak12_sprint_start
+
+;Выход из спринта//////////////////////////////////////////////////////////////////
+anm_idle_sprint_end                      = ak12_sprint_end
+anm_idle_sprint_end_empty                = ak12_sprint_end, idle_empty
+anm_idle_sprint_end_jammed               = ak12_sprint_end
+
+;Выстрелы обычными патронами/////////////////////////////////////////////////////////////////////
+anm_shots                                = ak12_shoot, shoot
+anm_shots_l                              = ak12_shoot, idle_empty
+anm_shots_aim                            = ak12_shoot_aim, shoot
+anm_shots_aim_last                       = ak12_shoot_aim, idle_empty
+
+;Перезарядка/////////////////////////////////////////////////////////////////////
+anm_reload                               = ak12_reload, reload
+anm_reload_empty                         = ak12_reload_empty, reload_empty
+anm_reload_jammed                        = ak12_misfire, misfire
+anm_reload_jammed_last                   = ak12_misfire, misfire
+
+;Переключение режимов огня///////////////////////////////////////////////////////////////
+anm_firemode                             = ak12_firemode
+anm_firemode_empty                       = ak12_firemode, idle_empty
+
+anm_gasmask                              = ak12_clear
+anm_switch_device                        = ak12_flash
+
+anm_idle_moving_slow_speed_k             = 0.8
+anm_idle_moving_slow_empty_speed_k       = 0.8
+anm_idle_moving_slow_jammed_speed_k      = 0.8
+anm_idle_moving_crouch_speed_k           = 0.6
+anm_idle_moving_crouch_empty_speed_k     = 0.6
+anm_idle_moving_crouch_jammed_speed_k    = 0.6
+anm_idle_moving_crouch_slow_speed_k      = 0.4
+anm_idle_moving_crouch_slow_empty_speed_k = 0.4
+anm_idle_moving_crouch_slow_jammed_speed_k = 0.4
+
+shell_bone                               = wpn_body
+shell_dir                                = 0, 1, 0
+shell_point                              = 0.000000, 0.000000, -0.118500
+
+fire_bone                                = wpn_body
+fire_bone2                               = wpn_body
+
+fire_point                               = 0.003025, -0.002950, 0.345626
+fire_point2                              = 0.000000, -0.048600, 0.264600
+shoot_point                              = 0.003025, -0.002950, 0.145626
+
+freelook_z_offset_mul                    = 0.7
+
+[wpn_sayga2]:wpn_ak12

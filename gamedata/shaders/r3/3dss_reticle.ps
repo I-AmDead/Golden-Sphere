@@ -8,8 +8,6 @@
     =====================================================================
 */
 
-#define OGSR_GA_SCOPES_LEGACY // Simp: настраивал положение прицелов под старый шейдер, а в новом оно сбилось. Добавил совместимость, чтобы не перенастраивать снова.
-
 #define SCOPE_PRECISION_MODE 0 // 1
 
 #include "common.h"
@@ -360,19 +358,13 @@ float4 main(vf I) : SV_Target
     float RETICLE_PROJECT = 10;
     float SHADOW_WIDTH = 0.15;
 
-#ifdef OGSR_GA_SCOPES_LEGACY
-    float3 V = -I.v_P;
-    float3x3 TBN = cotangent_frame(I.v_N, I.v_P, I.tc0.xy);
-    float3 V_tangent = normalize(float3(dot(V, TBN[0]), dot(V, TBN[1]), dot(V, TBN[2])));
-#else
-#ifdef SCOPE_PRECISION_MODE
+#if SCOPE_PRECISION_MODE
     float3x3 TBN = float3x3(I.v_T + 0.0039, I.v_B + 0.0039, I.v_N);
 #else
     float3x3 TBN = cotangent_frame(I.v_N, I.v_P, I.tc0.xy);
 #endif
 
     float3 V_tangent = normalize(float3(dot(-I.v_P, TBN[0]), dot(-I.v_P, TBN[1]), dot(-I.v_P, TBN[2])));
-#endif
 
     float current_zoom = max(MIN_ZOOM_FOV / ogse_c_screen.x, 1);
     float zoom_part = max(0, (ogse_c_screen.x - MIN_ZOOM_FOV) / (MAX_ZOOM_FOV - MIN_ZOOM_FOV));
@@ -521,8 +513,7 @@ float4 main(vf I) : SV_Target
     {
         float pixelate = SETTING(SETTINGS, ST_THERMAL_PIXELATION) ? int(current_zoom) : 1;
         scope_tc = (floor(scope_tc * screen_res.xy / pixelate) * pixelate + 0.5) / screen_res.xy;
-        gbuffer_data gbd = gbuffer_load_data(scope_tc, scope_tc * screen_res.xy, 0);
-        back = infrared(gbd, scope_tc * screen_res.xy, scope_tc);
+        back = infrared(gbuffer_load_normal(scope_tc), gbuffer_load_depth(scope_tc), scope_tc * render_res.xy, scope_tc);
         if (mark_number.x == 1)
         {
             back = 1 - back;

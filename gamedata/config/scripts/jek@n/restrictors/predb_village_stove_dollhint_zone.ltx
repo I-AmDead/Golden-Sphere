@@ -1,0 +1,6 @@
+[logic]
+active                                   = sr_idle@1
+
+[sr_idle@1]
+on_actor_inside                          = {=actor_has_item(wonder_doll) +wonderdoll_first_talk -predb_stove_fired} nil %=send_tip(predb_village_doll_hint_tip4:doll)%
+

@@ -1,0 +1,14 @@
+[smart_terrains]
+none                                     = true
+
+[logic]
+active                                   = mob_home
+on_death                                 = mob_death
+
+[mob_home]
+path_home                                = scient_kamp_koster_point2
+home_min_radius                          = 1
+home_max_radius                          = 6
+
+[mob_death]
+on_info                                  = %+kamp_controler_dead%

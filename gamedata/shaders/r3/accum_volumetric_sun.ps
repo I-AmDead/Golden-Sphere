@@ -1,8 +1,5 @@
 #include "common.h"
 
-#undef ULTRA_SHADOWS_ON
-#undef USE_ULTRA_SHADOWS
-
 #define RAY_PATH 2.0h
 #define JITTER_TEXTURE_SIZE 64.0f
 
@@ -30,8 +27,7 @@ float4 main(v2p_volume I) : SV_Target
     float2 tc = I.tc.xy / I.tc.w;
     float4 pos2d = I.hpos;
 
-    gbuffer_data gbd = gbuffer_load_data(GLD_P(tc, pos2d, ISAMPLE));
-    float3 P = gbd.P;
+    float3 P = gbuffer_load_position(tc, pos2d);
 
     // Variable ray length, variable step dencity, use jittering
     float4 J0 = jitter0.Sample(smp_jitter, tc * screen_res.x * 1.0 / JITTER_TEXTURE_SIZE);

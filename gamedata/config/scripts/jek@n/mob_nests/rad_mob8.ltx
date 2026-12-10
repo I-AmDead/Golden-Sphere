@@ -1,0 +1,15 @@
+[smart_terrains]
+none                                     = true
+
+[logic]
+active                                   = mob_home
+on_death                                 = mob_death
+
+[mob_home]
+path_home                                = rad_mob_home3
+home_min_radius                          = 5
+home_max_radius                          = 20
+
+[mob_death]
+on_info                                  = %=rad_mob11respawn%
+

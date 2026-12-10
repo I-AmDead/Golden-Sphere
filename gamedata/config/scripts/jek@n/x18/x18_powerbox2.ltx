@@ -1,0 +1,10 @@
+[collide]
+ignore_static
+
+[logic]
+active                                   = ph_idle
+
+[ph_idle]
+tips                                     = x18powerbox_use
+on_use                                   = {=actor_has_item(pliers) +x18_electro_scheme} nil %=play_snd(ambient\switch_1) +x18powerbox2_on%
+

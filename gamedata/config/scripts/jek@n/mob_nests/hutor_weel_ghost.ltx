@@ -1,0 +1,19 @@
+[smart_terrains]
+none                                     = true
+
+[logic]
+active                                   = mob_remark
+
+[mob_remark]
+anim                                     = sleep_0
+braindead                                = true
+on_timer                                 = 5000|mob_camp
+
+[mob_camp]
+path_home                                = hutor_weel_ghost_point
+path_look                                = hutor_weel_ghost_point
+home_min_radius                          = 0
+home_max_radius                          = 0
+braindead                                = true
+on_actor_in_zone                         = predb_wheel_ghost_zone|%=delme%
+

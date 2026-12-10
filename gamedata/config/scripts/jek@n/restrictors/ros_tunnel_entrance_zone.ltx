@@ -1,0 +1,6 @@
+[logic]
+active                                   = sr_idle@1
+
+[sr_idle@1]
+on_actor_inside                          = {=actor_has_item(wonder_doll) -ros_tunnel_vetryak_off} nil %=send_tip(doll_help_tip19:doll) =play_snd(characters_voice\woman\talk\use\no_weapon_2)%
+

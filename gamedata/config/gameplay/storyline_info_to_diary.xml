@@ -1,6 +1,4 @@
-<?xml version="1.0" encoding="windows-1251" ?>
 <encyclopedia>
-#include "gameplay\storyline_info_escape.xml"
-#include "gameplay\stories.xml"
-
+#include "gameplay\storyline_info_escape.xml" \n
+#include "gameplay\stories.xml" \n
 </encyclopedia>

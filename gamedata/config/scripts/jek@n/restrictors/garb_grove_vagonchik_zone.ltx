@@ -1,0 +1,6 @@
+[logic]
+active                                   = sr_idle@1
+
+[sr_idle@1]
+on_actor_dist_le_nvis                    = 30 | {+tirsa_pda_info -garb_tirsa_killed_by_actor} nil %=spawn_reketirs_assistant2%
+

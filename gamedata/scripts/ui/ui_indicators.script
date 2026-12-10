@@ -1,138 +1,138 @@
 --[[-----------------------------------------------------------------------------------------------
  File         : ui_indicators.script
- Description  : ¬˚‚Ó‰ ‰ËÌ‡ÏË˜ÂÒÍËı ËÌ‰ËÍ‡ÚÓÓ‚ Ì‡ HUD
- Date         : ’«
+ Description  : –í—ã–≤–æ–¥ –¥–∏–Ω–∞–º–∏—á–µ—Å–∫–∏—Ö –∏–Ω–¥–∏–∫–∞—Ç–æ—Ä–æ–≤ –Ω–∞ HUD
+ Date         : –•–ó
  Last edit    : 25.09.2017
---]]-----------------------------------------------------------------------------------------------
+--]]
+-----------------------------------------------------------------------------------------------
 
 function attach(sm)
-	sm:subscribe({signal = "on_update", fun = this.ShowIndicators})
+    sm:subscribe({ signal = "on_update", fun = this.ShowIndicators })
 end
 
--- –‡‰Ë‡ˆËˇ
+-- –†–∞–¥–∏–∞—Ü–∏—è
 function radiation_level()
-	if db.actor.radiation > 0 and db.actor.radiation < 0.25 then
+    if db.actor.radiation > 0 and db.actor.radiation < 0.25 then
         return 1
- 	end
-	if db.actor.radiation > 0.25 and db.actor.radiation < 0.50 then
+    end
+    if db.actor.radiation > 0.25 and db.actor.radiation < 0.50 then
         return 2
-	end
-	if db.actor.radiation > 0.50 and db.actor.radiation < 0.75 then
+    end
+    if db.actor.radiation > 0.50 and db.actor.radiation < 0.75 then
         return 3
-	end
-	if db.actor.radiation > 0.75 then
+    end
+    if db.actor.radiation > 0.75 then
         return 4
-	end
+    end
     return 0
 end
 
---  Ó‚ÓÚÂ˜ÂÌËˇ
+-- –ö—Ä–æ–≤–æ—Ç–µ—á–µ–Ω–∏—è
 function bleeding_level()
-	if db.actor:get_bleeding() > 0.01 and db.actor:get_bleeding() < 0.25 then
+    if db.actor:get_bleeding() > 0.01 and db.actor:get_bleeding() < 0.25 then
         return 1
-	end
-	if db.actor:get_bleeding() > 0.25 and db.actor:get_bleeding() < 0.5 then
+    end
+    if db.actor:get_bleeding() > 0.25 and db.actor:get_bleeding() < 0.5 then
         return 2
-	end
-	if db.actor:get_bleeding() > 0.5 and db.actor:get_bleeding() < 0.75 then
+    end
+    if db.actor:get_bleeding() > 0.5 and db.actor:get_bleeding() < 0.75 then
         return 3
-	end
-	if db.actor:get_bleeding() > 0.75 then
+    end
+    if db.actor:get_bleeding() > 0.75 then
         return 4
-	end
+    end
     return 0
 end
 
--- √ÓÎÓ‰
+-- –ì–æ–ª–æ–¥
 function hunger_level()
-	if db.actor.satiety < 0.9 and db.actor.satiety >= 0.7 then
+    if db.actor.satiety < 0.9 and db.actor.satiety >= 0.7 then
         return 1
-	end
-	if db.actor.satiety < 0.7 and db.actor.satiety >= 0.5 then
+    end
+    if db.actor.satiety < 0.7 and db.actor.satiety >= 0.5 then
         return 2
-	end
-	if db.actor.satiety < 0.5 and db.actor.satiety >= 0.3 then
+    end
+    if db.actor.satiety < 0.5 and db.actor.satiety >= 0.3 then
         return 3
-	end
-	if db.actor.satiety < 0.3 then
+    end
+    if db.actor.satiety < 0.3 then
         return 4
-	end
+    end
     return 0
 end
 
--- ∆‡Ê‰‡
+-- –ñ–∞–∂–¥–∞
 function thirst_level()
-	if db.actor.thirst < 0.9 and db.actor.thirst >= 0.7 then
+    if db.actor.thirst < 0.9 and db.actor.thirst >= 0.7 then
         return 1
-	end
-	if db.actor.thirst < 0.7 and db.actor.thirst >= 0.5 then
+    end
+    if db.actor.thirst < 0.7 and db.actor.thirst >= 0.5 then
         return 2
-	end
-	if db.actor.thirst < 0.5 and db.actor.thirst >= 0.3 then
+    end
+    if db.actor.thirst < 0.5 and db.actor.thirst >= 0.3 then
         return 3
-	end
-	if db.actor.thirst < 0.3 then
+    end
+    if db.actor.thirst < 0.3 then
         return 4
-	end
+    end
     return 0
 end
 
-
--- ŒÛÊËÂ
+-- –û—Ä—É–∂–∏–µ
 function wpn_level()
     local wpn = db.actor:active_item()
-	if isWeapon(wpn) then
-		if wpn:condition() < 0.9 and wpn:condition() >= 0.7 then
+    if isWeapon(wpn) then
+        if wpn:condition() < 0.9 and wpn:condition() >= 0.7 then
             return 1
-		end
-		if wpn:condition() < 0.7 and wpn:condition() >= 0.5 then
+        end
+        if wpn:condition() < 0.7 and wpn:condition() >= 0.5 then
             return 2
-     	end
-		if wpn:condition() < 0.5 and wpn:condition() >= 0.3 then
+        end
+        if wpn:condition() < 0.5 and wpn:condition() >= 0.3 then
             return 3
-		end
-		if wpn:condition() < 0.3 then
+        end
+        if wpn:condition() < 0.3 then
             return 4
-		end
-	end
+        end
+    end
     return 0
 end
 
--- ¡ÓÌˇ
+-- –ë—Ä–æ–Ω—è
 function outfit_level()
     local outfit = db.actor:item_in_slot(6)
-	if outfit then
-		if outfit:condition() < 0.8 and outfit:condition() >= 0.6 then
+    if outfit then
+        if outfit:condition() < 0.8 and outfit:condition() >= 0.6 then
             return 1
-		end
-		if outfit:condition() < 0.6 and outfit:condition() >= 0.4 then
+        end
+        if outfit:condition() < 0.6 and outfit:condition() >= 0.4 then
             return 2
-     	end
-		if outfit:condition() < 0.4 and outfit:condition() >= 0.2 then
+        end
+        if outfit:condition() < 0.4 and outfit:condition() >= 0.2 then
             return 3
-		end
-		if outfit:condition() < 0.2 then
+        end
+        if outfit:condition() < 0.2 then
             return 4
-		end
-	end
+        end
+    end
     return 0
 end
 
--- œÂÂ‚ÂÒ
+-- –ü–µ—Ä–µ–≤–µ—Å
 function overweight_level()
-	local inv_weight = db.actor:get_inventory_weight()
-	local max_weight = db.actor:get_max_weight()
-	local max_walk_weight = db.actor:get_max_walk_weight()
-	local yellow_over = max_weight + (max_walk_weight - max_weight) * 0.6
-	local orange_over = max_weight + (max_walk_weight - max_weight) * 0.8
+    local inv_weight = db.actor:get_inventory_weight()
+    local max_weight = db.actor:get_max_weight()
+    local max_walk_weight = db.actor:get_max_walk_weight()
+    local yellow_over = max_weight + (max_walk_weight - max_weight) * 0.6
+    local orange_over = max_weight + (max_walk_weight - max_weight) * 0.8
 
-    if (inv_weight >= max_walk_weight) then
+    if inv_weight >= max_walk_weight then
         return 4
-    elseif (inv_weight >= orange_over and inv_weight <= max_walk_weight) then
+    elseif inv_weight >= orange_over and inv_weight <= max_walk_weight then
         return 3
-    elseif (inv_weight >= yellow_over and inv_weight <= orange_over) then
+    elseif inv_weight >= yellow_over and inv_weight <= orange_over then
         return 2
-    elseif (inv_weight >= max_weight and inv_weight <= yellow_over) then
+    elseif inv_weight >= max_weight and inv_weight <= yellow_over then
         return 1
     end
 
@@ -147,11 +147,11 @@ local curr_wpn_level = 0
 local curr_outfit_level = 0
 local curr_overweight_level = 0
 
-
-
--- ¬˚‚Ó‰ ËÌ‰ËÍ‡ÚÓÓ‚ ÓÔ‡ÒÌÓÒÚË
+-- –í—ã–≤–æ–¥ –∏–Ω–¥–∏–∫–∞—Ç–æ—Ä–æ–≤ –æ–ø–∞—Å–Ω–æ—Å—Ç–∏
 function ShowIndicators()
-	if db.actor:alive() == nil then return end
+    if db.actor:alive() == nil then
+        return
+    end
 
     local hud = get_hud()
 
@@ -160,7 +160,7 @@ function ShowIndicators()
         hud:RemoveCustomStatic("indik_blood" .. curr_bleeding_level)
         curr_bleeding_level = new_bleeding_level
         if curr_bleeding_level > 0 then
-		    hud:AddCustomStatic("indik_blood" .. curr_bleeding_level, true)
+            hud:AddCustomStatic("indik_blood" .. curr_bleeding_level, true)
         end
     end
 
@@ -169,7 +169,7 @@ function ShowIndicators()
         hud:RemoveCustomStatic("hud_hunger" .. curr_hunger_level)
         curr_hunger_level = new_hunger_level
         if curr_hunger_level > 0 then
-		    hud:AddCustomStatic("hud_hunger" .. curr_hunger_level, true)
+            hud:AddCustomStatic("hud_hunger" .. curr_hunger_level, true)
         end
     end
 
@@ -178,7 +178,7 @@ function ShowIndicators()
         hud:RemoveCustomStatic("hud_thirst" .. curr_thirst_level)
         curr_thirst_level = new_thirst_level
         if curr_thirst_level > 0 then
-		    hud:AddCustomStatic("hud_thirst" .. curr_thirst_level, true)
+            hud:AddCustomStatic("hud_thirst" .. curr_thirst_level, true)
         end
     end
 
@@ -187,7 +187,7 @@ function ShowIndicators()
         hud:RemoveCustomStatic("hud_rad" .. curr_radiation_level)
         curr_radiation_level = new_radiation_level
         if curr_radiation_level > 0 then
-		    hud:AddCustomStatic("hud_rad" .. curr_radiation_level, true)
+            hud:AddCustomStatic("hud_rad" .. curr_radiation_level, true)
         end
     end
 
@@ -196,7 +196,7 @@ function ShowIndicators()
         hud:RemoveCustomStatic("indik_wpn" .. curr_wpn_level)
         curr_wpn_level = new_wpn_level
         if curr_wpn_level > 0 then
-		    hud:AddCustomStatic("indik_wpn" .. curr_wpn_level, true)
+            hud:AddCustomStatic("indik_wpn" .. curr_wpn_level, true)
         end
     end
 
@@ -205,7 +205,7 @@ function ShowIndicators()
         hud:RemoveCustomStatic("outfit_broken" .. curr_outfit_level)
         curr_outfit_level = new_outfit_level
         if curr_outfit_level > 0 then
-		    hud:AddCustomStatic("outfit_broken" .. curr_outfit_level, true)
+            hud:AddCustomStatic("outfit_broken" .. curr_outfit_level, true)
         end
     end
 
@@ -214,8 +214,7 @@ function ShowIndicators()
         hud:RemoveCustomStatic("indik_over" .. curr_overweight_level)
         curr_overweight_level = new_overweight_level
         if curr_overweight_level > 0 then
-		    hud:AddCustomStatic("indik_over" .. curr_overweight_level, true)
+            hud:AddCustomStatic("indik_over" .. curr_overweight_level, true)
         end
     end
-
 end

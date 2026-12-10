@@ -1,0 +1,8 @@
+[item_count]
+;Медикаменты
+antirad                                  = 1
+
+;Еда
+irp-b                                    = 1
+
+repair_kit                               = 1

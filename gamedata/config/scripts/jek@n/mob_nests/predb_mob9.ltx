@@ -1,0 +1,15 @@
+[smart_terrains]
+none                                     = true
+
+[logic]
+active                                   = mob_home
+on_death                                 = mob_death
+
+[mob_home]
+path_home                                = predb_dog_camp_01
+home_min_radius                          = 10
+home_max_radius                          = 30
+
+[mob_death]
+on_info                                  = %=predb_mob12respawn%
+

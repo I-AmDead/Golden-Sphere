@@ -1,13 +1,11 @@
-#undef USE_SOFT_PARTICLES
-
 #include "common.h"
 
 struct v2p
 {
     float2 tc0 : TEXCOORD0;
     float4 c : COLOR0;
-    float fog : FOG;
     float4 hpos : SV_Position;
+    float fog : FOG;
 };
 
 struct p_particle_out

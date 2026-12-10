@@ -1,0 +1,26 @@
+<notebook_ameba>
+    <corpus x="250" y="250" width="550" height="550" stretch="1">
+        <texture>ui\notebook\notebook_corpus</texture>
+    </corpus>
+
+    <system_logo x="480" y="295" width="370" height="35">
+        <text x="0" y="0" r="225" g="218" b="118" font="letterica18">јмЄба</text>
+    </system_logo>
+
+    <anomaly_icon x="370" y="320" width="300" height="180" stretch="1">
+        <texture x="0" y="0" width="1010" height="500">ui\notebook\icon_anomaly_6</texture>
+    </anomaly_icon>
+
+    <description x="330" y="510" width="380" height="500" stretch="1" complex_mode="1">
+        <text x="0" y="0" r="225" g="218" b="118" font="arial_14">«доровенный комок слизи и водорослей, которые срослись в единое целое и приобрели подобие организма. ќбладает большой подвижностью, но малым запасом энергии, вследствии чего может делать сильные рывки навстречу жертве, но вынужден долго "перезар€жатьс€". ќбитает в больших лужах и водоемах.</text>
+    </description>
+
+    <btn_1 x="580" y="610" width="70" height="20">
+        <texture_e>ui\notebook\notebook_file</texture_e>
+        <text x="0" y="0" r="125" g="218" b="218" font="letterica16">Ќазад</text>
+    </btn_1>
+
+    <btn_quit x="690" y="610" width="18" height="18">
+        <text x="0" y="0" r="225" g="58" b="58" font="letterica16">OFF</text>
+    </btn_quit>
+</notebook_ameba>
