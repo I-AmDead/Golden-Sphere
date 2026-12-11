@@ -1,0 +1,3 @@
+<game_information_portions>
+#include "gameplay\info\*.xml" \n
+</game_information_portions>

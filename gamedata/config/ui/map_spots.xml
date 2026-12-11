@@ -1,14 +1,5 @@
 <map_spots>
-#include "ui\map_spots_mp.xml" \n
-#include "ui\map_spots_escape.xml" \n
-#include "ui\map_spots_garbage.xml" \n
-#include "ui\map_spots_agroprom.xml" \n
-#include "ui\map_spots_darkvalley.xml" \n
-#include "ui\map_spots_bar.xml" \n
-#include "ui\map_spots_military.xml" \n
-#include "ui\map_spots_radar.xml" \n
-#include "ui\map_spots_relations.xml" \n
-#include "ui\map_spots_lchangers.xml" \n
+#include "ui\map_spots\*.xml" \n
     <yellow_flag_location>
         <level_map spot="yellow_flag_spot" pointer="quest_pointer" />
     </yellow_flag_location>

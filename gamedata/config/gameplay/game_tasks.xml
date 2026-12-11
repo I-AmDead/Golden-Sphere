@@ -1,4 +1,3 @@
 <game_tasks_data>
-#include "gameplay\tasks_escape.xml" \n
-#include "gameplay\game_tasks_by_vendor.xml" \n
+#include "gameplay\tasks\*.xml" \n
 </game_tasks_data>
