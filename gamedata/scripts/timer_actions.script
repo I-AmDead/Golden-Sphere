@@ -166,7 +166,7 @@ end
 
 function repair_weapon_timer_action()
     xr_effects.enable_ui()
-    local text = "Ремонт оружия завершен"
+    local text = game.translate_string("message_weapon_repaired")
     db.actor:give_game_news(text, "ui\\ui_iconsTotal", Frect():set(83, 470, 83, 47), 1000, 5000)
     soundtrack.armor_remkit_use()
     ogse.remove_item(db.actor:object("weapon_remkit"))
@@ -177,7 +177,7 @@ end
 
 function repair_armor_timer_action()
     xr_effects.enable_ui()
-    local text = "Ремонт брони завершен"
+    local text = game.translate_string("message_armor_repaired")
     db.actor:give_game_news(text, "ui\\ui_iconsTotal", Frect():set(83, 470, 83, 47), 1000, 5000)
     soundtrack.armor_remkit_use()
     ogse.remove_item(db.actor:object("armor_remkit"))
@@ -235,7 +235,7 @@ function esc_stonedbody_timer_action()
 end
 
 function escgraves_timer_action()
-    text = "Могила"
+    text = game.translate_string("mapspot_grave")
     local sim = alife()
     for i = 1, 65534 do
         local sobj = sim:object(i)
@@ -285,7 +285,7 @@ function predb_heli_dollhelp_timer_action()
 end
 
 function client2marker_action()
-    text = "Агент Ричарда Нунана"
+    text = game.translate_string("mapspot_richard_agent")
     local sim = alife()
     for i = 1, 65534 do
         local sobj = sim:object(i)
@@ -307,15 +307,15 @@ function add_spot_for_artefact_location(artefact, description)
 end
 
 function client1task3marker_action()
-    add_spot_for_artefact_location("af_cancer_eye", "Район поиска артефакта Рачий глаз")
+    add_spot_for_artefact_location("af_cancer_eye", game.translate_string("mapspot_crab_eye_search"))
 end
 
 function client1task2marker_action()
-    add_spot_for_artefact_location("af_fulminating_napkin", "Район поиска артефакта Гремучая салфетка")
+    add_spot_for_artefact_location("af_fulminating_napkin", game.translate_string("mapspot_rattling_napkin_search"))
 end
 
 function client1task1marker_action()
-    add_spot_for_artefact_location("af_black_splash", "Район поиска артефакта Чёрные брызги")
+    add_spot_for_artefact_location("af_black_splash", game.translate_string("mapspot_black_splashes_search"))
 end
 
 function kpp_bandits_timer_action()
@@ -716,7 +716,7 @@ function mil_freak_water_action3()
     if obj and obj ~= nil and db.actor:dont_has_info("mil_dedok_goodbye") then
         local obj_id = obj.id
         if obj_id then
-            text = "Дед Макар"
+            text = game.translate_string("mapspot_grandpa_makar")
             level.map_add_object_spot_ser(obj_id, "blue_location", text)
         end
     end
@@ -744,7 +744,7 @@ function mil_actor_undream_action()
     db.actor:set_actor_position(patrol("mil_base_chimera1_home"):point(0))
     db.actor:restore_weapon()
     soundtrack.mil_actor_undream_snd()
-    local acv_text = "Неужели это был сон?"
+    local acv_text = game.translate_string("message_was_it_a_dream")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10

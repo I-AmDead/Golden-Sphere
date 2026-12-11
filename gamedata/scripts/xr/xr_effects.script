@@ -2229,7 +2229,7 @@ function sleep_place_use()
         dsh_sleep.test_for_need_sleep_matras()
     elseif murder > 0.4 then
         soundtrack.arts_activation_interface_acess()
-        local acv_text = "Не могу спать. Столько крови на моих руках..."
+        local acv_text = game.translate_string("tip_blood_on_hands_cant_sleep")
         local hud = get_hud():AddCustomStatic("main_task", true)
         hud:wnd():SetTextST(acv_text)
         hud.m_endTime = time_global() / 1000 + 10
@@ -2301,7 +2301,7 @@ function esc_kamp_seif_spawn()
 end
 
 function post_kazarma_door_shans_think()
-    local acv_text = "Дверь открыта. Это шанс для побега!"
+    local acv_text = game.translate_string("message_escape_door_open")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -2521,8 +2521,8 @@ end
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 function vater_place_use()
-    local news_text1 = "Набрана фляжка воды"
-    local news_text2 = "Нужна фляга"
+    local news_text1 = game.translate_string("message_flask_filled")
+    local news_text2 = game.translate_string("message_flask_needed")
     if db.actor:object("flyaga_empty") then
         ogse.remove_item(db.actor:object("flyaga_empty"))
         ogse.spawn_item_in_inv("flyaga_full")
@@ -2540,8 +2540,8 @@ end
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 function fuel_place_use()
-    local news_text1 = "Набрана канистра бензина"
-    local news_text2 = "Нужна канистра"
+    local news_text1 = game.translate_string("message_gas_can_filled")
+    local news_text2 = game.translate_string("message_canister_needed")
     if db.actor:object("mobile_tank_empty") then
         ogse.remove_item(db.actor:object("mobile_tank_empty"))
         ogse.spawn_item_in_inv("mobile_tank_full")
@@ -2553,8 +2553,8 @@ function fuel_place_use()
 end
 
 function fuel_place2_use()
-    local news_text1 = "Набрана канистра солярки"
-    local news_text2 = "Нужна канистра"
+    local news_text1 = game.translate_string("message_diesel_can_filled")
+    local news_text2 = game.translate_string("message_canister_needed")
     if db.actor:object("mobile_tank_empty") then
         ogse.remove_item(db.actor:object("mobile_tank_empty"))
         ogse.spawn_item_in_inv("diesel_tank")
@@ -3512,7 +3512,7 @@ function mark_heli_cargo()
     local obj = alife():story_object(8229)
     local obj_id = obj.id
     if obj_id then
-        text = "Груз"
+        text = game.translate_string("mapspot_cargo")
         level.map_add_object_spot_ser(obj_id, "find_item_location", text)
     end
 end
@@ -3537,7 +3537,7 @@ function mark_esc_heli_cargo()
     local obj = alife():story_object(8441)
     local obj_id = obj.id
     if obj_id then
-        text = "Груз"
+        text = game.translate_string("mapspot_cargo")
         level.map_add_object_spot_ser(obj_id, "find_item_location", text)
     end
 end
@@ -3652,7 +3652,7 @@ end
 ----------------------------------------------------------------------------------------------------------------------------------------
 
 function stolen_aftefact_tip()
-    local acv_text = "Потерян артефакт"
+    local acv_text = game.translate_string("message_artifact_lost")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -4097,7 +4097,7 @@ function esc_suslik_box_spawn()
 end
 
 function village_house2_task_think()
-    local acv_text = "Вряд ли хозяин таскал ключ с собой. Скорее всего, он прятал его где-то рядом"
+    local acv_text = game.translate_string("message_key_hidden_nearby")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -4282,7 +4282,7 @@ function garb_to_bar_minefield_blow_nohit()
 end
 
 function btr_minefield_think()
-    local acv_text = "Броня выдержала взрыв"
+    local acv_text = game.translate_string("message_armor_survived_blast")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -4360,7 +4360,7 @@ end
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 function dar_podval_door_think()
-    local acv_text = "Похоже, дверь заварена"
+    local acv_text = game.translate_string("message_door_welded_shut")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -4585,8 +4585,8 @@ function dezintegrator_deadzones_uncharge()
     local zone1 = level_object_by_sid(8189) -- захоронение на ферме в Долине (№224)
     local zone2 = level_object_by_sid(8379) -- захоронение в ложбинке на Свалке (№335)
     local zone3 = level_object_by_sid(8513) -- захоронение у дороги на Агро (№74)
-    local news_text1 = "Захоронение обезврежено"
-    local news_text2 = "Отмена. Расположите прибор у Захоронения."
+    local news_text1 = game.translate_string("message_burial_device_disarmed")
+    local news_text2 = game.translate_string("message_place_device_at_burial")
 
     if zone1 ~= nil and zone1:position():distance_to_sqr(obj:position()) <= 12 * 12 and db.actor:dont_has_info("dar_farm_deadzone_off") then
         db.actor:give_game_news(news_text1, "ui\\ui_iconsTotal", Frect():set(83, 470, 83, 47), 1000, 5000)
@@ -4697,13 +4697,13 @@ function mark_our_lostbag()
     local obj = alife():story_object(8358)
     local obj_id = obj.id
     if obj_id then
-        text = "Где-то здесь я потерял свой рюкзак..."
+        text = game.translate_string("mapspot_lost_backpack")
         level.map_add_object_spot_ser(obj_id, "crlc_mdl", text)
     end
 end
 
 function dar_trap_lostbag_think()
-    local acv_text = "Чёрт! Я потерял свой рюкзак..."
+    local acv_text = game.translate_string("message_lost_backpack")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -4765,7 +4765,7 @@ function dar_teleport_trap_atack()
 end
 
 function dar_trap_teleport_af_lost_think()
-    local acv_text = "Я уронил артефакт"
+    local acv_text = game.translate_string("message_dropped_artifact")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -4895,7 +4895,7 @@ end
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
 function garb_angar_burers_see_me_think()
-    local acv_text = "Монстры заметили меня!"
+    local acv_text = game.translate_string("message_monsters_spotted_me")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -4963,7 +4963,7 @@ function actor_hard_electroshock()
 end
 
 function af_guider_uncharged_think()
-    local acv_text = "Проводник разряжен"
+    local acv_text = game.translate_string("message_guide_depleted")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -5030,7 +5030,7 @@ function agr_fabrik_power_box_trap3()
 end
 
 function agr_fabrik_power_box_think()
-    local acv_text = "Это не тот щит"
+    local acv_text = game.translate_string("message_wrong_shield")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -5098,7 +5098,7 @@ function agr_fabrik_seif_spawn()
 end
 
 function hunter3_sniper_death_think()
-    local acv_text = "Юрий погиб"
+    local acv_text = game.translate_string("message_yuri_died")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -5162,7 +5162,7 @@ function mark_client3agent_place()
     local obj = alife():story_object(8406)
     local obj_id = obj.id
     if obj_id then
-        text = "Посыльный от доктора Пильмана"
+        text = game.translate_string("mapspot_dr_pilman_courier")
         level.map_add_object_spot_ser(obj_id, "crlc_mdl", text)
     end
 end
@@ -5242,7 +5242,7 @@ function play_gaz_hit_on_actor()
 end
 
 function agrund_suit_damaged_think()
-    local acv_text = "Костюм сильно поврежден, газ проникает сквозь него"
+    local acv_text = game.translate_string("message_gas_leaking_suit")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -5274,7 +5274,7 @@ end
 
 -----------------------------------------------------------------------------------------------------------------------------------------
 function garb_ochkaric_pda_think()
-    local acv_text = "Надо бы показать этот ПДА Василию..."
+    local acv_text = game.translate_string("message_show_pda_to_vasily")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -5444,7 +5444,7 @@ function spawn_agrund_snorks_ambush3()
 end
 
 function agrund_hunter_jump_think()
-    local acv_text = "Подпрыгните, чтобы передать контейнер Юрию"
+    local acv_text = game.translate_string("message_jump_to_pass_container")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -5469,7 +5469,7 @@ function agrund_motor_table_use()
 end
 
 function agrund_virus_killing_think()
-    local acv_text = "Вас погубил вирус H1N14"
+    local acv_text = game.translate_string("message_virus_death")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -5570,14 +5570,14 @@ function spawn_x18food_rats()
 end
 
 function x18food_rats_think()
-    local acv_text = "Я чую крыс, они рядом! Держи крысоловку наготове"
+    local acv_text = game.translate_string("message_rats_are_nearby")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
 end
 
 function x18_freezer_door_think()
-    local acv_text = "Надо поддеть защелку чем-то острым и тонким..."
+    local acv_text = game.translate_string("message_pry_latch_open")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -5927,14 +5927,14 @@ function x18kitchen_seif_spawn()
 end
 
 function subj4remoralization_tip1()
-    local acv_text = "Стой там, червяк! Попробуешь удрать - убью"
+    local acv_text = game.translate_string("message_stay_or_die_worm")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
 end
 
 function subj4remoralization_tip2()
-    local acv_text = "Мерзкий червяк! Сдохни!!!"
+    local acv_text = game.translate_string("message_die_worm")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -5946,7 +5946,7 @@ function actor_pervert_to_zombied()
 end
 
 function x18_remoral_blow_think()
-    local acv_text = "Тринадцатый оглушен..."
+    local acv_text = game.translate_string("message_thirteenth_stunned")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -6078,7 +6078,7 @@ function dar_build_guard_alarm()
 end
 
 function dar_build_guard_alarm_think()
-    local acv_text = "Вас заметили!"
+    local acv_text = game.translate_string("message_you_were_spotted")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 5
@@ -6209,7 +6209,7 @@ function spawn_bar_tower_nopass_zone()
 end
 
 function bar_karlik_talk1think()
-    local acv_text = "Папа! Это ты?"
+    local acv_text = game.translate_string("message_dad_is_that_you")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 1
@@ -6219,7 +6219,7 @@ function bar_karlik_talk1think()
 end
 
 function bar_karlik_talk2think()
-    local acv_text = "Папа... Они убили папу"
+    local acv_text = game.translate_string("message_they_killed_dad")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 1
@@ -6229,7 +6229,7 @@ function bar_karlik_talk2think()
 end
 
 function bar_karlik_talk3think()
-    local acv_text = "Чебурашка! Где мой Чебурашка?!"
+    local acv_text = game.translate_string("message_wheres_cheburashka")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 1
@@ -6239,7 +6239,7 @@ function bar_karlik_talk3think()
 end
 
 function bar_karlik_talk4think()
-    local acv_text = "Спасибо, папа"
+    local acv_text = game.translate_string("message_thanks_dad")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 1
@@ -6274,7 +6274,7 @@ function spawn_actor_clone_arena() end
 function bar_arena_pseudogig_bulletproof_think() end
 
 function bar_arena_pseudogig_bulletproof_think2()
-    local acv_text = "Монстру нанесен значительный урон. Аномалия сместилась"
+    local acv_text = game.translate_string("message_anomaly_shifted_after_hit")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 5
@@ -6377,7 +6377,7 @@ function play_arena_particle_on_me(actor, npc, p)
 end
 
 function habar_pickup_think()
-    local acv_text = "Чтобы забрать рюкзак, нажмите Взять всё"
+    local acv_text = game.translate_string("message_take_all_to_retrieve_pack")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 5
@@ -6492,7 +6492,7 @@ end
 ------------------------------------------------------------------------------------------------------------------------
 
 function agr_nii_buttons_power_on_think()
-    local acv_text = "Теперь можно воспользоваться лифтом"
+    local acv_text = game.translate_string("message_elevator_available")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 5
@@ -6841,7 +6841,7 @@ function x18doctors_barocamera()
 end
 
 function dar_fabrik_burers_see_me_think()
-    local acv_text = "Бюреры всполошились"
+    local acv_text = game.translate_string("tip_burers_alert")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 5
@@ -6870,7 +6870,7 @@ function mark_vorpal_tent()
     local obj = alife():story_object(8536)
     local obj_id = obj.id
     if obj_id then
-        level.map_add_object_spot_ser(obj_id, "crlc_mdl", "Лагерь Ворпала")
+        level.map_add_object_spot_ser(obj_id, "crlc_mdl", game.translate_string("mapspot_vorpal_camp"))
     end
 end
 ------------------------------------------------------------------------------------------------------------------------------
@@ -6904,7 +6904,7 @@ function spawn_bar_to_mil_lchanger()
 end
 
 function ros_master_talk1_think()
-    local acv_text = "Уходи, чужак! Я - хозяин этого места"
+    local acv_text = game.translate_string("message_leave_stranger")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 5
@@ -6935,7 +6935,7 @@ end
 function ros_master_talk21_think()
     local st = get_hud():GetCustomStatic("ros_master_talk21_think") or get_hud():AddCustomStatic("ros_master_talk21_think", true)
     st.m_endTime = time_global() / 1000 + 1
-    local acv_text = "Убирайся прочь!"
+    local acv_text = game.translate_string("message_get_out")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 5
@@ -6944,7 +6944,7 @@ end
 function ros_master_talk22_think()
     local st = get_hud():GetCustomStatic("ros_master_talk22_think") or get_hud():AddCustomStatic("ros_master_talk22_think", true)
     st.m_endTime = time_global() / 1000 + 0.5
-    local acv_text = "Убирайся прочь!"
+    local acv_text = game.translate_string("message_get_out")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 5
@@ -6953,7 +6953,7 @@ end
 function ros_master_talk23_think()
     local st = get_hud():GetCustomStatic("ros_master_talk23_think") or get_hud():AddCustomStatic("ros_master_talk23_think", true)
     st.m_endTime = time_global() / 1000 + 0.5
-    local acv_text = "Убирайся прочь!"
+    local acv_text = game.translate_string("message_get_out")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 5
@@ -6962,7 +6962,7 @@ end
 function ros_master_talk24_think()
     local st = get_hud():GetCustomStatic("ros_master_talk24_think") or get_hud():AddCustomStatic("ros_master_talk24_think", true)
     st.m_endTime = time_global() / 1000 + 0.5
-    local acv_text = "Убирайся прочь!"
+    local acv_text = game.translate_string("message_get_out")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 5
@@ -6971,14 +6971,14 @@ end
 function ros_master_talk25_think()
     local st = get_hud():GetCustomStatic("ros_master_talk25_think") or get_hud():AddCustomStatic("ros_master_talk25_think", true)
     st.m_endTime = time_global() / 1000 + 0.5
-    local acv_text = "Убирайся прочь!"
+    local acv_text = game.translate_string("message_get_out")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 5
 end
 
 function ros_master_talk3_think()
-    local acv_text = "Жду тебя во дворе"
+    local acv_text = game.translate_string("message_im_waiting_in_yard")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 5
@@ -7054,21 +7054,21 @@ end
 function ros_tunnel_anomalies_off() end
 
 function ros_house_case_think()
-    local acv_text = "Наверное, кейс с ключом где-то в доме..."
+    local acv_text = game.translate_string("message_keycase_nearby")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 5
 end
 
 function ros_garage_door_think()
-    local acv_text = "Ключ, должно быть, у Григория..."
+    local acv_text = game.translate_string("message_key_may_be_with_grigory")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 5
 end
 
 function ros_after_lenin_think()
-    local acv_text = "Я жду тебя во дворе"
+    local acv_text = game.translate_string("message_waiting_in_yard")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 5
@@ -7623,7 +7623,7 @@ end
 function yan_zavod_guard_burer1see_actor()
     if db.actor:dont_has_info("yan_zavod_burers_see_actor") and db.actor:dont_has_info("yan_burer_sold9_dead") and xr_conditions.actor_in_zone(nil, nil, { "yan_zavod_zone" }) then
         db.actor:give_info_portion("yan_zavod_burers_see_actor")
-        local acv_text = "Карлики заметили меня!"
+        local acv_text = game.translate_string("tip_dwarves_spotted")
         local hud = get_hud():AddCustomStatic("main_task", true)
         hud:wnd():SetTextST(acv_text)
         hud.m_endTime = time_global() / 1000 + 10
@@ -7638,7 +7638,7 @@ end
 function yan_zavod_guard_burer2see_actor()
     if db.actor:dont_has_info("yan_zavod_burers_see_actor") and db.actor:dont_has_info("yan_burer_sold10_dead") and xr_conditions.actor_in_zone(nil, nil, { "yan_zavod_zone" }) then
         db.actor:give_info_portion("yan_zavod_burers_see_actor")
-        local acv_text = "Карлики заметили меня!"
+        local acv_text = game.translate_string("tip_dwarves_spotted")
         local hud = get_hud():AddCustomStatic("main_task", true)
         hud:wnd():SetTextST(acv_text)
         hud.m_endTime = time_global() / 1000 + 10
@@ -7653,7 +7653,7 @@ end
 function yan_zavod_guard_burer3see_actor()
     if db.actor:dont_has_info("yan_zavod_burers_see_actor") and db.actor:dont_has_info("yan_burer_sold11_dead") and xr_conditions.actor_in_zone(nil, nil, { "yan_zavod_zone" }) then
         db.actor:give_info_portion("yan_zavod_burers_see_actor")
-        local acv_text = "Карлики заметили меня!"
+        local acv_text = game.translate_string("tip_dwarves_spotted")
         local hud = get_hud():AddCustomStatic("main_task", true)
         hud:wnd():SetTextST(acv_text)
         hud.m_endTime = time_global() / 1000 + 10
@@ -7672,7 +7672,7 @@ end
 function yan_burer_sold9dead()
     if db.actor:dont_has_info("yan_burer_sold10_dead") and db.actor:dont_has_info("yan_burer_sold11_dead") and db.actor:dont_has_info("yan_sold6_on_position") then
         db.actor:give_info_portion("yan_zavod_burers_search")
-        local acv_text = "Карлики взбешены"
+        local acv_text = game.translate_string("message_dwarves_enraged")
         local hud = get_hud():AddCustomStatic("main_task", true)
         hud:wnd():SetTextST(acv_text)
         hud.m_endTime = time_global() / 1000 + 10
@@ -7682,7 +7682,7 @@ end
 function yan_burer_sold10dead()
     if db.actor:dont_has_info("yan_burer_sold9_dead") and db.actor:dont_has_info("yan_burer_sold11_dead") and db.actor:dont_has_info("yan_sold6_on_position") then
         db.actor:give_info_portion("yan_zavod_burers_search")
-        local acv_text = "Карлики взбешены"
+        local acv_text = game.translate_string("message_dwarves_enraged")
         local hud = get_hud():AddCustomStatic("main_task", true)
         hud:wnd():SetTextST(acv_text)
         hud.m_endTime = time_global() / 1000 + 10
@@ -7692,7 +7692,7 @@ end
 function yan_burer_sold11dead()
     if db.actor:dont_has_info("yan_burer_sold9_dead") and db.actor:dont_has_info("yan_burer_sold10_dead") and db.actor:dont_has_info("yan_sold6_on_position") then
         db.actor:give_info_portion("yan_zavod_burers_search")
-        local acv_text = "Карлики взбешены"
+        local acv_text = game.translate_string("message_dwarves_enraged")
         local hud = get_hud():AddCustomStatic("main_task", true)
         hud:wnd():SetTextST(acv_text)
         hud.m_endTime = time_global() / 1000 + 10
@@ -7732,7 +7732,7 @@ end
 function yan_zavod_zone_hands_effect()
     if has_alife_info("actor_in_yan_zavod_trap") then
         db.actor:hide_weapon()
-        local acv_text = "Руки связаны"
+        local acv_text = game.translate_string("message_hands_tied")
         local hud = get_hud():AddCustomStatic("main_task", true)
         hud:wnd():SetTextST(acv_text)
         hud.m_endTime = time_global() / 1000 + 10
@@ -7842,7 +7842,7 @@ function spawn_x16fireball3()
 end
 
 function x16burers_door_break_think()
-    local acv_text = "Карлики сломали дверь"
+    local acv_text = game.translate_string("message_dwarves_broke_door")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -7881,7 +7881,7 @@ function yan_saharov_companion_off()
 end
 
 function x16brain_goodbye_think()
-    local acv_text = "Папа, не уходи..."
+    local acv_text = game.translate_string("message_dad_dont_leave")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -7949,7 +7949,7 @@ function yan_lost_camp_pribor_use1()
 end
 
 function yan_lost_camp_pribor_think()
-    local acv_text = "Надо поискать эти датчики"
+    local acv_text = game.translate_string("message_find_sensors")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -7998,7 +7998,7 @@ function ros_hunter_behind_rescuer()
 end
 
 function ros_rescuers_robbery_think()
-    local acv_text = "Вот тебе и Военные сталкеры..."
+    local acv_text = game.translate_string("message_military_stalkers")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -8025,14 +8025,14 @@ function spawn_ros_old_spirit()
 end
 
 function ros_old_spirit_think1()
-    local acv_text = "Иди за мной..."
+    local acv_text = game.translate_string("message_follow_me")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
 end
 
 function ros_old_spirit_think2()
-    local acv_text = "Спасибо за вещи"
+    local acv_text = game.translate_string("message_thanks_for_items")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -8241,7 +8241,7 @@ function rad_fenix_spawn_in()
 end
 
 function rad_abdul_lost_think()
-    local acv_text = "Абдуль исчез..."
+    local acv_text = game.translate_string("message_abdul_disappeared")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -8420,7 +8420,7 @@ function predb_mob20respawn()
 end
 
 function rad_fenix_teleport_think1()
-    local acv_text = "Противник ускользнул"
+    local acv_text = game.translate_string("message_enemy_escaped")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -8551,7 +8551,7 @@ function esc_secret_art_dollhelp()
 end
 
 function rad_tunnel_door_think()
-    local acv_text = "Дверь заржавела намертво"
+    local acv_text = game.translate_string("message_door_rusted_shut")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -8713,21 +8713,21 @@ function pri_abdul_init_dialod()
 end
 
 function pri_detsad_help_think1()
-    local acv_text = "Ключ от медпункта... Надо проверить, что там"
+    local acv_text = game.translate_string("message_medbay_key")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
 end
 
 function pri_detsad_help_think2()
-    local acv_text = "Ключ от холодильника? Это на кухне"
+    local acv_text = game.translate_string("message_fridge_key_in_kitchen")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
 end
 
 function pri_detsad_help_think3()
-    local acv_text = "Всё из-за этого препарата..."
+    local acv_text = game.translate_string("message_all_because_of_the_drug")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -8802,14 +8802,14 @@ function spawn_pri_ball6()
 end
 
 function pri_sold_tomb_think()
-    local acv_text = "Надо осмотреть памятник..."
+    local acv_text = game.translate_string("message_inspect_monument")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 8
 end
 
 function pri_agents_meet_task_think()
-    local acv_text = "Похоже, меня опередили"
+    local acv_text = game.translate_string("message_someone_got_here_first")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -8832,7 +8832,7 @@ function pri_anomal_ball_use()
 end
 
 function pri_timecapsula_not_finded_think()
-    local acv_text = "Здесь ничего..."
+    local acv_text = game.translate_string("message_nothing_here")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -8865,7 +8865,7 @@ end
 
 function spawn_pri_timecapsula()
     alife():create("pri_timecapsula", db.actor:position(), db.actor:level_vertex_id(), db.actor:game_vertex_id())
-    local acv_text = "Кажется, нашел!"
+    local acv_text = game.translate_string("message_found_it")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -8895,7 +8895,7 @@ function pri_heli_hunt_dollhelp_tip()
 end
 
 function pri_no_abdul_think()
-    local acv_text = "Что делать дальше? Надо найти схрон Абдуля"
+    local acv_text = game.translate_string("message_find_abdul_stash")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -9026,7 +9026,7 @@ function actor_aes_radiation_hit()
 end
 
 function aes_suit_damaged_think()
-    local acv_text = "Костюм повреждён, через него проникает радиация"
+    local acv_text = game.translate_string("message_radiation_leaking_suit")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 1
@@ -9084,7 +9084,7 @@ function mark_aes_altar()
     local obj = alife():story_object(8933)
     local obj_id = obj.id
     if obj_id then
-        text = "Алтарь"
+        text = game.translate_string("mapspot_altar")
         level.map_add_object_spot_ser(obj_id, "green_location", text)
     end
 end
@@ -9123,7 +9123,7 @@ function mon_general_komp_use()
 end
 
 function goldsphere_destroyed_think()
-    local acv_text = "Надо бежать"
+    local acv_text = game.translate_string("message_run_now")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 1
@@ -9336,14 +9336,14 @@ function sawn_predb_village_magazine_art()
 end
 
 function predb_village_polter_alarm_think()
-    local acv_text = "Куда собрался?"
+    local acv_text = game.translate_string("message_where_are_you_going")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 5
 end
 
 function predb_village_polter_kill_think()
-    local acv_text = "Не уйдешь!"
+    local acv_text = game.translate_string("message_you_wont_escape")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 5
@@ -9405,7 +9405,7 @@ function predb_firest_stairs_port_snd()
 end
 
 function predb_firest_undegr_door_think()
-    local acv_text = "Это явно вход в подвал..."
+    local acv_text = game.translate_string("message_basement_entrance")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -9442,7 +9442,7 @@ function spawn_predb_firest_teleport2()
 end
 
 function predb_firest_vishka_radio_use_think()
-    local acv_text = "Кто-то здесь уже поковырялся..."
+    local acv_text = game.translate_string("message_someone_was_here")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -9488,7 +9488,7 @@ function predb_firest_rust_anomaly_hit()
 end
 
 function predb_heli_crash_use_think()
-    local acv_text = "Внутри никого нет"
+    local acv_text = game.translate_string("message_room_is_empty")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -9515,7 +9515,7 @@ function predb_base_chimera_spawn()
 end
 
 function predb_base_generator_use_think()
-    local acv_text = "В докладе было что-то о масле..."
+    local acv_text = game.translate_string("message_report_mentions_oil")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -9526,7 +9526,7 @@ function predb_base_comp_use()
 end
 
 function predb_firest_arsenal_door_think()
-    local acv_text = "И снова заперто"
+    local acv_text = game.translate_string("message_still_locked")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -9627,7 +9627,7 @@ function predb_marod1spawn_in()
 end
 
 function predb_megaboar_health_think()
-    local acv_text = "Мутант удирает"
+    local acv_text = game.translate_string("message_mutant_fleeing")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 7
@@ -9767,14 +9767,14 @@ function predb_kontrabander1spawn_in()
 end
 
 function predb_good_izlom_think()
-    local acv_text = "Этот мутант выглядит неопасным"
+    local acv_text = game.translate_string("message_harmless_mutant")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 5
 end
 
 function fallen_star_lost_think()
-    local acv_text = "С виду хороший артефакт, а на самом деле - параша..."
+    local acv_text = game.translate_string("message_artifact_was_a_fake")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10

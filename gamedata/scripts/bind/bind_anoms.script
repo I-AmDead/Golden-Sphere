@@ -137,7 +137,7 @@ function gaz_action()
                     end
                     if def_system and new_power_system.Get_Charge() > 0 then
                         local msg =
-                            "Система защиты дыхания: В воздухе за пределами костюма обнаружена смертельная концентрация ядовитых веществ. Активирована замкнутая система регенерации воздуха."
+                            game.translate_string("tip_toxic_air_warning")
                         news_manager.send_tip(db.actor, msg, nil, nil, 10000)
                         return
                     end

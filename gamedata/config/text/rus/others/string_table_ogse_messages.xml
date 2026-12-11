@@ -1961,3 +1961,454 @@
     <string id="no_archives_3_text">
         <text>"ИГРОВЫЕ АРХИВЫ OGSE MOD ОТСУТСТВУЮТ! ПЕРЕУСТАНОВИТЕ АПДЕЙТ!"</text>
     </string>
+
+<string id="message_abdul_disappeared">
+        <text>Абдуль исчез...</text>
+    </string>
+<string id="message_agroprom">
+        <text>Агропром</text>
+    </string>
+<string id="message_agroprom_underground">
+        <text>Подземелье Агропрома</text>
+    </string>
+<string id="message_all_because_of_the_drug">
+        <text>Всё из-за этого препарата...</text>
+    </string>
+<string id="message_ammo_crafted">
+        <text>Заряды для самопала собраны</text>
+    </string>
+<string id="message_angel_taken_by_anomaly">
+        <text>Анжелу унесла аномалия!</text>
+    </string>
+<string id="message_anomaly_burned_suit">
+        <text>Чёрт, похоже, аномалия сожгла мой скафандр!</text>
+    </string>
+<string id="message_anomaly_shifted_after_hit">
+        <text>Монстру нанесен значительный урон. Аномалия сместилась</text>
+    </string>
+<string id="message_armor_repaired">
+        <text>Ремонт брони завершен</text>
+    </string>
+<string id="message_armor_survived_blast">
+        <text>Броня выдержала взрыв</text>
+    </string>
+<string id="message_army_warehouses">
+        <text>Армейские Склады</text>
+    </string>
+<string id="message_artifact_crumbled">
+        <text>Артефакт рассыпался в наших руках</text>
+    </string>
+<string id="message_artifact_lost">
+        <text>Потерян артефакт</text>
+    </string>
+<string id="message_artifact_was_a_fake">
+        <text>С виду хороший артефакт, а на самом деле - параша...</text>
+    </string>
+<string id="message_bar">
+        <text>Бар</text>
+    </string>
+<string id="message_basement_entrance">
+        <text>Это явно вход в подвал...</text>
+    </string>
+<string id="message_bearings_needed">
+        <text>Для изготовления зарядов нужны подшипники</text>
+    </string>
+<string id="message_became_your_enemy">
+        <text> стал вашим врагом!</text>
+    </string>
+<string id="message_burial_device_disarmed">
+        <text>Захоронение обезврежено</text>
+    </string>
+<string id="message_burial_safe">
+        <text>Теперь захоронение безопасно</text>
+    </string>
+<string id="message_canister_needed">
+        <text>Нужна канистра</text>
+    </string>
+<string id="message_cannot_use_here">
+        <text>Невозможно использовать здесь</text>
+    </string>
+<string id="message_companion_bad_reputation">
+        <text> погиб в очередной раз! Вы приобрели дурную славу среди сталкеров!</text>
+    </string>
+<string id="message_companion_pda_signal">
+        <text>Обнаружен сигнал КПК вашего напарника. </text>
+    </string>
+<string id="message_completed">
+        <text>Завершено: </text>
+    </string>
+<string id="message_completion_suffix">
+        <text> - завершено</text>
+    </string>
+<string id="message_connection_lost">
+        <text>Связь прервана</text>
+    </string>
+<string id="message_cooking_pot_needed">
+        <text>Нужен котелок</text>
+    </string>
+<string id="message_cordon">
+        <text>Кордон</text>
+    </string>
+<string id="message_dad_dont_leave">
+        <text>Папа, не уходи...</text>
+    </string>
+<string id="message_dad_is_that_you">
+        <text>Папа! Это ты?</text>
+    </string>
+<string id="message_dan15_received">
+        <text>Получен предмет: прибор ДАН-15</text>
+    </string>
+<string id="message_dark_valley">
+        <text>Тёмная Долина</text>
+    </string>
+<string id="message_die_worm">
+        <text>Мерзкий червяк! Сдохни!!!</text>
+    </string>
+<string id="message_died">
+        <text> погиб!</text>
+    </string>
+<string id="message_diesel_can_filled">
+        <text>Набрана канистра солярки</text>
+    </string>
+<string id="message_directors_key_received">
+        <text>Получен предмет: ключ директора</text>
+    </string>
+<string id="message_door_rusted_shut">
+        <text>Дверь заржавела намертво</text>
+    </string>
+<string id="message_door_welded_shut">
+        <text>Похоже, дверь заварена</text>
+    </string>
+<string id="message_dropped_artifact">
+        <text>Я уронил артефакт</text>
+    </string>
+<string id="message_dwarves_broke_door">
+        <text>Карлики сломали дверь</text>
+    </string>
+<string id="message_dwarves_enraged">
+        <text>Карлики взбешены</text>
+    </string>
+<string id="message_dynamite_placed">
+        <text>Динамит заложен</text>
+    </string>
+<string id="message_elevator_available">
+        <text>Теперь можно воспользоваться лифтом</text>
+    </string>
+<string id="message_emission">
+        <text>Выброс. </text>
+    </string>
+<string id="message_enemy_escaped">
+        <text>Противник ускользнул</text>
+    </string>
+<string id="message_energy">
+        <text>Бодрость</text>
+    </string>
+<string id="message_escape_door_open">
+        <text>Дверь открыта. Это шанс для побега!</text>
+    </string>
+<string id="message_find_abdul_stash">
+        <text>Что делать дальше? Надо найти схрон Абдуля</text>
+    </string>
+<string id="message_find_sensors">
+        <text>Надо поискать эти датчики</text>
+    </string>
+<string id="message_find_water">
+        <text>Найдите водоем</text>
+    </string>
+<string id="message_flask_filled">
+        <text>Набрана фляжка воды</text>
+    </string>
+<string id="message_flask_needed">
+        <text>Нужна фляга</text>
+    </string>
+<string id="message_follow_me">
+        <text>Иди за мной...</text>
+    </string>
+<string id="message_found_it">
+        <text>Кажется, нашел!</text>
+    </string>
+<string id="message_fridge_key_in_kitchen">
+        <text>Ключ от холодильника? Это на кухне</text>
+    </string>
+<string id="message_fuel_mix_crafted">
+        <text>Горючая смесь изготовлена</text>
+    </string>
+<string id="message_garbage">
+        <text>Свалка</text>
+    </string>
+<string id="message_gas_can_filled">
+        <text>Набрана канистра бензина</text>
+    </string>
+<string id="message_gas_leaking_suit">
+        <text>Костюм сильно поврежден, газ проникает сквозь него</text>
+    </string>
+<string id="message_gasoline_needed">
+        <text>Нужен бензин</text>
+    </string>
+<string id="message_get_out">
+        <text>Убирайся прочь!</text>
+    </string>
+<string id="message_glass_shards_and_liquid">
+        <text>В контейнере много мелких осколков и остатки какой-то жидкости</text>
+    </string>
+<string id="message_guide_depleted">
+        <text>Проводник разряжен</text>
+    </string>
+<string id="message_hands_tied">
+        <text>Руки связаны</text>
+    </string>
+<string id="message_harmless_mutant">
+        <text>Этот мутант выглядит неопасным</text>
+    </string>
+<string id="message_head_item_making_noise">
+        <text>Похоже, Башка в инвентаре издает какой-то звук!</text>
+    </string>
+<string id="message_help_soldiers_or_leave">
+        <text>Мутанты! Помочь военным или уйти?</text>
+    </string>
+<string id="message_hide_from_watchers">
+        <text>Кажется, меня заметили! Надо спрятаться и отсидеться...</text>
+    </string>
+<string id="message_hit_by_this_stuff">
+        <text>Он попал в меня этой дрянью!</text>
+    </string>
+<string id="message_hit_head">
+        <text> попадание в голову </text>
+    </string>
+<string id="message_hit_left_arm">
+        <text> попадание в левую руку </text>
+    </string>
+<string id="message_hit_left_leg">
+        <text> попадание в левую ногу </text>
+    </string>
+<string id="message_hit_right_arm">
+        <text> попадание в правую руку </text>
+    </string>
+<string id="message_hit_right_leg">
+        <text> попадание в правую ногу </text>
+    </string>
+<string id="message_hit_torso">
+        <text> попадание в туловище </text>
+    </string>
+<string id="message_im_waiting_in_yard">
+        <text>Жду тебя во дворе</text>
+    </string>
+<string id="message_infiltrate_agents">
+        <text>Надо замаскироваться под агента и проникнуть в их ряды</text>
+    </string>
+<string id="message_inspect_monument">
+        <text>Надо осмотреть памятник...</text>
+    </string>
+<string id="message_jump_to_pass_container">
+        <text>Подпрыгните, чтобы передать контейнер Юрию</text>
+    </string>
+<string id="message_key_hidden_nearby">
+        <text>Вряд ли хозяин таскал ключ с собой. Скорее всего, он прятал его где-то рядом</text>
+    </string>
+<string id="message_key_may_be_with_grigory">
+        <text>Ключ, должно быть, у Григория...</text>
+    </string>
+<string id="message_keycase_nearby">
+        <text>Наверное, кейс с ключом где-то в доме...</text>
+    </string>
+<string id="message_lab_x16">
+        <text>Лаборатория Х-16</text>
+    </string>
+<string id="message_lab_x18">
+        <text>Лаборатория Х-18</text>
+    </string>
+<string id="message_leave_stranger">
+        <text>Уходи, чужак! Я - хозяин этого места</text>
+    </string>
+<string id="message_liquidator_core_depleted">
+        <text>Сердце ликвидатора разряжено</text>
+    </string>
+<string id="message_locked_house">
+        <text>Этот дом заперт... Возможно, внутри есть что-то интересное</text>
+    </string>
+<string id="message_lost_backpack">
+        <text>Чёрт! Я потерял свой рюкзак...</text>
+    </string>
+<string id="message_medbay_key">
+        <text>Ключ от медпункта... Надо проверить, что там</text>
+    </string>
+<string id="message_medicine_failed">
+        <text>Лекарство не подействовало</text>
+    </string>
+<string id="message_military_stalkers">
+        <text>Вот тебе и Военные сталкеры...</text>
+    </string>
+<string id="message_monsters_spotted_me">
+        <text>Монстры заметили меня!</text>
+    </string>
+<string id="message_morphine_overdose_death">
+        <text>Вы погибли от передозировки морфием.</text>
+    </string>
+<string id="message_mutant_fleeing">
+        <text>Мутант удирает</text>
+    </string>
+<string id="message_nearby">
+        <text> находится поблизости!</text>
+    </string>
+<string id="message_next">
+        <text>Следующее: </text>
+    </string>
+<string id="message_no_dirty_water">
+        <text>Нету грязной воды</text>
+    </string>
+<string id="message_not_at_campfire">
+        <text>Вы не у костра</text>
+    </string>
+<string id="message_nothing_here">
+        <text>Здесь ничего...</text>
+    </string>
+<string id="message_nothing_to_light">
+        <text>Нечем прикурить</text>
+    </string>
+<string id="message_nothing_to_open">
+        <text>Нечего открывать</text>
+    </string>
+<string id="message_nothing_to_smoke">
+        <text>Нечем прикуривать</text>
+    </string>
+<string id="message_nothing_try_again">
+        <text>Ничего. Стоит попробовать еще раз</text>
+    </string>
+<string id="message_overdose_warning">
+        <text>Ваш организм не вынес повторного применения препарата через небольшой промежуток времени...</text>
+    </string>
+<string id="message_place_device_at_burial">
+        <text>Отмена. Расположите прибор у Захоронения.</text>
+    </string>
+<string id="message_praise_great_doctor">
+        <text>Восславим Великого Доктора! Да здравствует Эксперимент!</text>
+    </string>
+<string id="message_pripyat">
+        <text>Припять</text>
+    </string>
+<string id="message_pry_latch_open">
+        <text>Надо поддеть защелку чем-то острым и тонким...</text>
+    </string>
+<string id="message_radar">
+        <text>Радар</text>
+    </string>
+<string id="message_radiation_immunity">
+        <text>Иммунитет к радиации</text>
+    </string>
+<string id="message_radiation_leaking_suit">
+        <text>Костюм повреждён, через него проникает радиация</text>
+    </string>
+<string id="message_rage">
+        <text>Ярость</text>
+    </string>
+<string id="message_rats_are_nearby">
+        <text>Я чую крыс, они рядом! Держи крысоловку наготове</text>
+    </string>
+<string id="message_report_mentions_oil">
+        <text>В докладе было что-то о масле...</text>
+    </string>
+<string id="message_room_is_empty">
+        <text>Внутри никого нет</text>
+    </string>
+<string id="message_run_now">
+        <text>Надо бежать</text>
+    </string>
+<string id="message_show_notes_to_serega">
+        <text>Интересные записи... Надо показать их Сереге</text>
+    </string>
+<string id="message_show_pda_to_vasily">
+        <text>Надо бы показать этот ПДА Василию...</text>
+    </string>
+<string id="message_someone_got_here_first">
+        <text>Похоже, меня опередили</text>
+    </string>
+<string id="message_someone_was_here">
+        <text>Кто-то здесь уже поковырялся...</text>
+    </string>
+<string id="message_stay_or_die_worm">
+        <text>Стой там, червяк! Попробуешь удрать - убью</text>
+    </string>
+<string id="message_still_locked">
+        <text>И снова заперто</text>
+    </string>
+<string id="message_still_recovering">
+        <text>Я ещё не отошел от прошлого артефакта</text>
+    </string>
+<string id="message_syoma_escaped">
+        <text>В записке сказано, что Сёма удрал... Надо поискать во дворе</text>
+    </string>
+<string id="message_take_all_to_retrieve_pack">
+        <text>Чтобы забрать рюкзак, нажмите Взять всё</text>
+    </string>
+<string id="message_talk_to_skidan">
+        <text>Надо поговорить со Скиданом на счёт этих враждебных незнакомцев</text>
+    </string>
+<string id="message_thanks_dad">
+        <text>Спасибо, папа</text>
+    </string>
+<string id="message_thanks_for_items">
+        <text>Спасибо за вещи</text>
+    </string>
+<string id="message_they_killed_dad">
+        <text>Папа... Они убили папу</text>
+    </string>
+<string id="message_thirteenth_stunned">
+        <text>Тринадцатый оглушен...</text>
+    </string>
+<string id="message_too_far">
+        <text>Слишком далеко</text>
+    </string>
+<string id="message_use_zuda">
+        <text>Время использовать Зуду</text>
+    </string>
+<string id="message_virus_death">
+        <text>Вас погубил вирус H1N14</text>
+    </string>
+<string id="message_waiting_in_yard">
+        <text>Я жду тебя во дворе</text>
+    </string>
+<string id="message_wake_up">
+        <text>Пробуждение</text>
+    </string>
+<string id="message_was_it_a_dream">
+        <text>Неужели это был сон?</text>
+    </string>
+<string id="message_water_needed">
+        <text>Нужна вода</text>
+    </string>
+<string id="message_water_purified">
+        <text>Вода обеззаражена</text>
+    </string>
+<string id="message_weapon_repaired">
+        <text>Ремонт оружия завершен</text>
+    </string>
+<string id="message_what_are_you_fixing">
+        <text>Что чинить то собрался?</text>
+    </string>
+<string id="message_where_are_you_going">
+        <text>Куда собрался?</text>
+    </string>
+<string id="message_wheres_cheburashka">
+        <text>Чебурашка! Где мой Чебурашка?!</text>
+    </string>
+<string id="message_wild_territory">
+        <text>Дикая Территория</text>
+    </string>
+<string id="message_wrong_shield">
+        <text>Это не тот щит</text>
+    </string>
+<string id="message_yantar">
+        <text>Янтарь</text>
+    </string>
+<string id="message_you_were_spotted">
+        <text>Вас заметили!</text>
+    </string>
+<string id="message_you_wont_escape">
+        <text>Не уйдешь!</text>
+    </string>
+<string id="message_your_companion">
+        <text>Ваш напарник </text>
+    </string>
+<string id="message_yuri_died">
+        <text>Юрий погиб</text>
+    </string>

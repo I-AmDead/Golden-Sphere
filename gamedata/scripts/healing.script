@@ -155,7 +155,7 @@ function use_timer_dix()
         ogse.save_var("dix_end", rad_time + 60 * 1000)
         db.actor:give_info_portion("using_dix")
     else
-        local text = "Ваш организм не вынес повторного применения препарата через небольшой промежуток времени..."
+        local text = game.translate_string("message_overdose_warning")
         db.actor:give_game_news(text, "ui\\ui_iconsTotal", Frect():set(0, 188, 83, 47), 0, 3000)
         db.actor:kill(db.actor)
     end
@@ -174,7 +174,7 @@ function use_timer_bipsizon()
         ogse.save_var("bipsizon_end", rad_time + 60 * 1000)
         db.actor:give_info_portion("using_bipsizon")
     else
-        local text = "Ваш организм не вынес повторного применения препарата через небольшой промежуток времени..."
+        local text = game.translate_string("message_overdose_warning")
         db.actor:give_game_news(text, "ui\\ui_iconsTotal", Frect():set(0, 188, 83, 47), 0, 3000)
         db.actor:kill(db.actor)
     end
@@ -193,7 +193,7 @@ function use_timer_vint()
         ogse.save_var("vint_end", rad_time + 60 * 1000)
         db.actor:give_info_portion("using_vint")
     else
-        local text = "Вы погибли от передозировки морфием."
+        local text = game.translate_string("message_morphine_overdose_death")
         db.actor:give_game_news(text, "ui\\ui_iconsTotal", Frect():set(0, 188, 83, 47), 0, 3000)
         db.actor:kill(db.actor)
     end

@@ -3721,3 +3721,324 @@
 		<text>%c[100,50,250,50]Ты всё сделал правильно...%c[default]</text>
 	</string>
 
+<string id="mapspot_admin_entrance">
+        <text>Вход в администрацию</text>
+    </string>
+<string id="mapspot_agent">
+        <text>Агент</text>
+    </string>
+<string id="mapspot_altar">
+        <text>Алтарь</text>
+    </string>
+<string id="mapspot_anomaly_zone">
+        <text>Аномальная зона</text>
+    </string>
+<string id="mapspot_hermit_stash">
+        <text>Хабар Аскета</text>
+    </string>
+<string id="mapspot_black_splashes_search">
+        <text>Район поиска артефакта Чёрные брызги</text>
+    </string>
+<string id="mapspot_bobik">
+        <text>Бобик</text>
+    </string>
+<string id="mapspot_borscht_stash">
+        <text>Хабар Борща</text>
+    </string>
+<string id="mapspot_coward_stash">
+        <text>Хабар Бздуна</text>
+    </string>
+<string id="mapspot_captured_scout">
+        <text>Пленный разведчик</text>
+    </string>
+<string id="mapspot_cargo">
+        <text>Груз</text>
+    </string>
+<string id="mapspot_clue_stash_1">
+        <text>Хабар по наводке №1</text>
+    </string>
+<string id="mapspot_clue_stash_2">
+        <text>Хабар по наводке №2</text>
+    </string>
+<string id="mapspot_clue_stash_3">
+        <text>Хабар по наводке №3</text>
+    </string>
+<string id="mapspot_colonel_krasnov_evac_point">
+        <text>Точка эвакуации полковника Краснова</text>
+    </string>
+<string id="mapspot_crab_eye_search">
+        <text>Район поиска артефакта Рачий глаз</text>
+    </string>
+<string id="mapspot_dead_agent_stash">
+        <text>Хабар мёртвого агента</text>
+    </string>
+<string id="mapspot_death_lamp">
+        <text>Смерть-лампа</text>
+    </string>
+<string id="mapspot_diesel_stash">
+        <text>Хабар Дизеля</text>
+    </string>
+<string id="mapspot_dr_pilman_courier">
+        <text>Посыльный от доктора Пильмана</text>
+    </string>
+<string id="mapspot_drowned_soldier">
+        <text>утонувший боец</text>
+    </string>
+<string id="mapspot_egorov_missing_site">
+        <text>здесь пропал сержант Егоров</text>
+    </string>
+<string id="mapspot_evacuation_convoy">
+        <text>Автоколонна эвакуации</text>
+    </string>
+<string id="mapspot_evacuation_site">
+        <text>Место эвакуации</text>
+    </string>
+<string id="mapspot_fishka_stash">
+        <text>Хабар Фишки</text>
+    </string>
+<string id="mapspot_garik_stash">
+        <text>Хабар Гарика</text>
+    </string>
+<string id="mapspot_gorshok_stash">
+        <text>Хабар Горшка</text>
+    </string>
+<string id="mapspot_grandpa_makar">
+        <text>Дед Макар</text>
+    </string>
+<string id="mapspot_grave">
+        <text>Могила</text>
+    </string>
+<string id="mapspot_grigory_stash">
+        <text>Тайник Григория</text>
+    </string>
+<string id="mapspot_hobo_stash">
+        <text>Тайник Бомжа</text>
+    </string>
+<string id="mapspot_house_spirit">
+        <text>Домовой</text>
+    </string>
+<string id="mapspot_ilya_stash">
+        <text>Хабар Ильи</text>
+    </string>
+<string id="mapspot_easy_stash">
+        <text>Хабар Изи</text>
+    </string>
+<string id="mapspot_jack_stash">
+        <text>Хабар Джека</text>
+    </string>
+<string id="mapspot_angry_nerd_stash">
+        <text>Хабар Злобного Задрота</text>
+    </string>
+<string id="mapspot_khovan_stash">
+        <text>Хабар Хована</text>
+    </string>
+<string id="mapspot_klim_stash">
+        <text>Хабар Клима</text>
+    </string>
+<string id="mapspot_korbut_stash">
+        <text>Хабар Корбута</text>
+    </string>
+<string id="mapspot_ace_stash">
+        <text>Хабар Козыря</text>
+    </string>
+<string id="mapspot_lost_backpack">
+        <text>Где-то здесь я потерял свой рюкзак...</text>
+    </string>
+<string id="mapspot_madison_stash">
+        <text>Хабар Мэдисона</text>
+    </string>
+<string id="mapspot_madmans_stash">
+        <text>Тайник сумасшедшего</text>
+    </string>
+<string id="mapspot_martyn_stash">
+        <text>Хабар Мартына</text>
+    </string>
+<string id="mapspot_medicinal_plant">
+        <text>Лекарственное растение</text>
+    </string>
+<string id="mapspot_military_heli_call_site">
+        <text>Место вызова военного вертолета</text>
+    </string>
+<string id="mapspot_military_pilot">
+        <text>Военный пилот</text>
+    </string>
+<string id="mapspot_big_mug_stash">
+        <text>Хабар Мордатого</text>
+    </string>
+<string id="mapspot_mutant">
+        <text>Моб</text>
+    </string>
+<string id="mapspot_night_blindness">
+        <text>Куриная слепота</text>
+    </string>
+<string id="mapspot_big_nose_stash">
+        <text>Хабар Носатого</text>
+    </string>
+<string id="mapspot_our_mutant">
+        <text>Наш моб</text>
+    </string>
+<string id="mapspot_poltorashkin_stash">
+        <text>Хабар Полторашкина</text>
+    </string>
+<string id="mapspot_popandopalo_stash">
+        <text>Хабар Попандопало</text>
+    </string>
+<string id="mapspot_radio_station">
+        <text>Радиостанция</text>
+    </string>
+<string id="mapspot_rattling_napkin_search">
+        <text>Район поиска артефакта Гремучая салфетка</text>
+    </string>
+<string id="mapspot_rest">
+        <text>Отдых</text>
+    </string>
+<string id="mapspot_richard_agent">
+        <text>Агент Ричарда Нунана</text>
+    </string>
+<string id="mapspot_rostok_scouts_crate">
+        <text>Ящик разведчиков с Ростка</text>
+    </string>
+<string id="mapspot_ruslan_stash">
+        <text>Хабар Руслана</text>
+    </string>
+<string id="mapspot_scout">
+        <text>Разведчик</text>
+    </string>
+<string id="mapspot_scout_diary_part">
+        <text>Часть дневника разведчика</text>
+    </string>
+<string id="mapspot_scouts_common_stash">
+        <text>Общак разведчиков</text>
+    </string>
+<string id="mapspot_second_madmans_stash">
+        <text>Второй тайник сумасшедшего</text>
+    </string>
+<string id="mapspot_sergeant_egorov_cache">
+        <text>Схрон сержанта Егорова</text>
+    </string>
+<string id="mapspot_shukhart_vaccine_cache">
+        <text>Схрон Шухарта с вакциной</text>
+    </string>
+<string id="mapspot_smuggler_lair">
+        <text>Логово контрабандистов</text>
+    </string>
+<string id="mapspot_snowden_stash">
+        <text>Хабар Сноудена</text>
+    </string>
+<string id="mapspot_stash">
+        <text>Хабар</text>
+    </string>
+<string id="mapspot_stepka_cache">
+        <text>Тайник Степки</text>
+    </string>
+<string id="mapspot_stepka_stash">
+        <text>Хабар Степки</text>
+    </string>
+<string id="mapspot_syoma_dyatlov_group">
+        <text>Сёма и Дятлов с товарищами</text>
+    </string>
+<string id="mapspot_teleport">
+        <text>Телепорт</text>
+    </string>
+<string id="mapspot_big_guy_stash">
+        <text>Хабар Толпыги</text>
+    </string>
+<string id="mapspot_trickster_stash">
+        <text>Хабар Хитреца</text>
+    </string>
+<string id="mapspot_underground_store_route">
+        <text>Путь к подземному складу</text>
+    </string>
+<string id="mapspot_vitalik_stash">
+        <text>Хабар Виталика</text>
+    </string>
+<string id="mapspot_vorpal_camp">
+        <text>Лагерь Ворпала</text>
+    </string>
+<string id="mapspot_water">
+        <text>Вода</text>
+    </string>
+<string id="mapspot_your_companion">
+        <text>Ваш компаньон</text>
+    </string>
+<string id="mapspot_yuzi_stash">
+        <text>Хабар Юзи</text>
+    </string>
+<string id="mapspot_zhekan_stash">
+        <text>Хабар Жекана</text>
+    </string>
+<string id="tip_abdul_route_note">
+        <text>Инфа Абдуля: Переход с Бара на Свалку</text>
+    </string>
+<string id="tip_abdul_safe_route">
+        <text>Жекан, это Абдуль. Совсем забыл тебе сказать, что обратная дорога на Свалку открыта. Скидываю тебе информацию по безопасной тропке в тех окрестностях. Не болей.</text>
+    </string>
+<string id="tip_ammo_received">
+        <text>Получены заряды</text>
+    </string>
+<string id="tip_anomaly_note">
+        <text>Заметка об аномалиях:</text>
+    </string>
+<string id="tip_armor_repairing">
+        <text>Броня восстанавливается...</text>
+    </string>
+<string id="tip_artifact_note">
+        <text>Заметка об артефактах:</text>
+    </string>
+<string id="tip_artifact_received">
+        <text>Получен артефакт</text>
+    </string>
+<string id="tip_blood_on_hands_cant_sleep">
+        <text>Не могу спать. Столько крови на моих руках...</text>
+    </string>
+<string id="tip_burers_alert">
+        <text>Бюреры всполошились</text>
+    </string>
+<string id="tip_cannot_use_here">
+        <text>Невозможно использовать здесь</text>
+    </string>
+<string id="tip_data_downloaded">
+        <text>Скачаны данные:</text>
+    </string>
+<string id="tip_dwarves_spotted">
+        <text>Карлики заметили меня!</text>
+    </string>
+<string id="tip_faction_info">
+        <text>Информация о группировке:</text>
+    </string>
+<string id="tip_feel_nothing">
+        <text>Ничего не чувствую...</text>
+    </string>
+<string id="tip_food_received">
+        <text>Получена еда</text>
+    </string>
+<string id="tip_grenades_received">
+        <text>Получены гранаты</text>
+    </string>
+<string id="tip_journal_note">
+        <text>Заметка в журнале:</text>
+    </string>
+<string id="tip_local_folklore">
+        <text>Местный фольклор:</text>
+    </string>
+<string id="tip_location_info">
+        <text>Информация о локации:</text>
+    </string>
+<string id="tip_medicine_received">
+        <text>Получены медикаменты</text>
+    </string>
+<string id="tip_mutant_note">
+        <text>Заметка о мутантах:</text>
+    </string>
+<string id="tip_personal_note">
+        <text>Личная заметка:</text>
+    </string>
+<string id="tip_toxic_air_warning">
+        <text>Система защиты дыхания: В воздухе за пределами костюма обнаружена смертельная концентрация ядовитых веществ. Активирована замкнутая система регенерации воздуха.</text>
+    </string>
+<string id="tip_vehicle_info">
+        <text>Информация о транспорте:</text>
+    </string>
+<string id="tip_zone_history">
+        <text>История Зоны:</text>
+    </string>

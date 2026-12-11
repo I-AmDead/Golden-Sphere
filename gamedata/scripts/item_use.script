@@ -71,7 +71,7 @@ t["signs_albom"] = function()
 end
 
 t["anomal_conserva"] = function()
-    local text = "Ярость"
+    local text = game.translate_string("message_rage")
     if db.actor:dont_has_info("rage2") then
         db.actor:give_info_portion("rage2")
         ogse_st_mgr.start_timer("anomal_conserva_timer_action", 120, "timer_actions.anomal_conserva_timer_action")
@@ -82,7 +82,7 @@ t["anomal_conserva"] = function()
 end
 
 t["radiation_liquor"] = function()
-    local text = "Иммунитет к радиации"
+    local text = game.translate_string("message_radiation_immunity")
     ogse.spawn_item_in_inv("flyaga_empty")
     db.actor:disable_info_portion("rad_seek")
     if db.actor:dont_has_info("rad_immunity") then
@@ -94,7 +94,7 @@ t["radiation_liquor"] = function()
 end
 
 t["power_liquor"] = function()
-    local text = "Бодрость"
+    local text = game.translate_string("message_energy")
     ogse.spawn_item_in_inv("flyaga_empty")
     db.actor:give_info_portion("tea_effect")
     ogse_st_mgr.start_timer("teapot_timer_action", 900, "timer_actions.teapot_timer_action")
@@ -126,7 +126,7 @@ t["af_pult"] = function()
     addon.actor_disable_inventory()
     soundtrack.glass_break()
     ogse_st_mgr.start_timer("af_pult_broken_action", 2, "timer_actions.af_pult_broken_action")
-    local acv_text = "Артефакт рассыпался в наших руках"
+    local acv_text = game.translate_string("message_artifact_crumbled")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -282,7 +282,7 @@ t["otrezvin"] = function()
 end
 
 t["ros_house_keis"] = function()
-    local text = "Получен предмет: ключ директора"
+    local text = game.translate_string("message_directors_key_received")
     addon.actor_disable_inventory()
     db.actor:give_info_portion("ros_house_keis_info")
     alife():create("ros_director_key", db.actor:position(), db.actor:level_vertex_id(), db.actor:game_vertex_id(), db.actor:id())
@@ -297,7 +297,7 @@ t["guitar_f"] = function()
 end
 
 t["sigarets"] = function()
-    local text = "Нечем прикурить"
+    local text = game.translate_string("message_nothing_to_light")
     local pos = db.actor:position()
     local fx_particle = "industrial_particles\\exhaust_isparenie_00"
     if db.actor:object("matches") or db.actor:object("lighter") or has_alife_info("arts_powerup_fire") then
@@ -450,7 +450,7 @@ t["rad_mashroom"] = function()
 end
 
 t["teapot_full"] = function()
-    local text = "Бодрость"
+    local text = game.translate_string("message_energy")
     ogse.spawn_item_in_inv("teapot")
     db.actor:give_info_portion("tea_effect")
     ogse_st_mgr.start_timer("teapot_timer_action", 900, "timer_actions.teapot_timer_action")
@@ -480,7 +480,7 @@ t["agrund_virus_konteyner"] = function()
 end
 
 t["army_receiver"] = function()
-    local text = "Невозможно использовать здесь"
+    local text = game.translate_string("tip_cannot_use_here")
     if db.actor:dont_has_info("army_drop_heli_go") then
         if xr_conditions.actor_in_zone(nil, nil, { "esc_army_drop_zone" }) then
             db.actor:give_info_portion("army_drop_heli_go")
@@ -545,8 +545,8 @@ t["dynamite_pack"] = function()
     local pos = db.actor:position()
     local obj = level_object_by_sid(8402)
     local level_name = level.name()
-    local news_text1 = "Динамит заложен"
-    local news_text2 = "Невозможно использовать здесь"
+    local news_text1 = game.translate_string("message_dynamite_placed")
+    local news_text2 = game.translate_string("message_cannot_use_here")
 
     if level_name == "l03_agroprom" and obj and obj:position():distance_to_sqr(db.actor:position()) <= 2 * 2 then
         addon_dialogs.spawn_script_dynamite()
@@ -571,8 +571,8 @@ t["deadzone_dezintegrator"] = function()
 end
 
 t["dar_farm_seif_key"] = function()
-    local news_text1 = "Получен предмет: прибор ДАН-15"
-    local news_text2 = "Нечего открывать"
+    local news_text1 = game.translate_string("message_dan15_received")
+    local news_text2 = game.translate_string("message_nothing_to_open")
     if db.actor:object("farm_renegades_box") and db.actor:dont_has_info("dar_farm_box_opened") then
         ogse.remove_item(db.actor:object("farm_renegades_box"))
         ogse.remove_item(db.actor:object("dar_farm_seif_key"))
@@ -586,7 +586,7 @@ t["dar_farm_seif_key"] = function()
 end
 
 t["dar_fadric_rezak"] = function()
-    local text = "Невозможно использовать здесь"
+    local text = game.translate_string("message_cannot_use_here")
     if xr_conditions.actor_in_zone(nil, nil, { "dar_podval_door_zone" }) and (db.actor:object("dar_fadric_ballon1") and db.actor:object("dar_fadric_ballon2")) then
         ogse.remove_item(db.actor:object("dar_fadric_rezak"))
         ogse.remove_item(db.actor:object("dar_fadric_ballon1"))
@@ -603,8 +603,8 @@ t["dar_fadric_rezak"] = function()
 end
 
 t["diesel_tank"] = function()
-    local news_text1 = "Горючая смесь изготовлена"
-    local news_text2 = "Нужен бензин"
+    local news_text1 = game.translate_string("message_fuel_mix_crafted")
+    local news_text2 = game.translate_string("message_gasoline_needed")
     if db.actor:object("mobile_tank_full") then
         ogse.remove_item(db.actor:object("diesel_tank"))
         ogse.remove_item(db.actor:object("mobile_tank_full"))
@@ -823,7 +823,7 @@ end
 
 t["mobile_changer_33"] = function()
     local obj = alife():create("m_ruck2", db.actor:position(), db.actor:level_vertex_id(), db.actor:game_vertex_id())
-    ogse.add_spot_on_map(obj.id, "red_location", "Хабар Жекана")
+    ogse.add_spot_on_map(obj.id, "red_location", game.translate_string("mapspot_zhekan_stash"))
     xr_effects.habar_pickup_think()
     addon.actor_disable_inventory()
     soundtrack.habar_use()

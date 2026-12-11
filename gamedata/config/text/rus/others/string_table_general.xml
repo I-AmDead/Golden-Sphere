@@ -434,3 +434,10 @@
     <string id="st_actor_netspawn">
         <text>¬ход в «ону</text>
     </string>
+
+<string id="ui_actor_zone_header">
+        <text>јктор в зоне:\\n</text>
+    </string>
+<string id="ui_hour_abbrev">
+        <text>ч</text>
+    </string>

@@ -337,10 +337,10 @@ function send_task(actor, type, task, objective)
                 local obj_desc1 = task:get_objective(objective_index - 1):get_description()
                 local obj_desc2 = task:get_objective(objective_index):get_description()
                 if obj_desc1 ~= nil then
-                    news_text = news_text .. "\\n" .. text_color .. "Завершено: " .. game.translate_string(obj_desc1)
+                    news_text = news_text .. "\\n" .. text_color .. game.translate_string("message_completed") .. game.translate_string(obj_desc1)
                 end
                 if obj_desc2 ~= nil then
-                    news_text = news_text .. "\\n" .. text_color .. "Следующее: " .. game.translate_string(obj_desc2)
+                    news_text = news_text .. "\\n" .. text_color .. game.translate_string("message_next") .. game.translate_string(obj_desc2)
                 end
             end
         end
@@ -367,7 +367,7 @@ function send_task(actor, type, task, objective)
     if not skip_autosave then
         local news_text_save = game.translate_string(task_title)
         if type == "complete" then
-            news_text_save = news_text_save .. " - завершено"
+            news_text_save = news_text_save .. game.translate_string("message_completion_suffix")
         end
         -- удаляем предыдущий таймер на сохранение при сдаче/получении
         -- нескольких квестов в одном диалоге
@@ -416,19 +416,19 @@ end
 
 function send_treasure(name)
     local level_name = {
-        ["esc"] = "Кордон",
-        ["gar"] = "Свалка",
-        ["agr"] = "Агропром",
-        ["agr_u"] = "Подземелье Агропрома",
-        ["val"] = "Тёмная Долина",
-        ["mil"] = "Армейские Склады",
-        ["yan"] = "Янтарь",
-        ["x16"] = "Лаборатория Х-16",
-        ["rad"] = "Радар",
-        ["pri"] = "Припять",
-        ["x18"] = "Лаборатория Х-18",
-        ["bar"] = "Бар",
-        ["ros"] = "Дикая Территория",
+        ["esc"] = game.translate_string("message_cordon"),
+        ["gar"] = game.translate_string("message_garbage"),
+        ["agr"] = game.translate_string("message_agroprom"),
+        ["agr_u"] = game.translate_string("message_agroprom_underground"),
+        ["val"] = game.translate_string("message_dark_valley"),
+        ["mil"] = game.translate_string("message_army_warehouses"),
+        ["yan"] = game.translate_string("message_yantar"),
+        ["x16"] = game.translate_string("message_lab_x16"),
+        ["rad"] = game.translate_string("message_radar"),
+        ["pri"] = game.translate_string("message_pripyat"),
+        ["x18"] = game.translate_string("message_lab_x18"),
+        ["bar"] = game.translate_string("message_bar"),
+        ["ros"] = game.translate_string("message_wild_territory"),
     }
     pda_news:play(db.actor, 0, sound_object.s2d)
     local task_texture, task_rect = get_texture_info("ui_iconsTotal_found_thing")

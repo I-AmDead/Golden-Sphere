@@ -483,7 +483,7 @@ end
 function mark_agr_brownie2() --??
     local obj = alife():story_object(8262)
     if obj then
-        level.map_add_object_spot_ser(obj.id, "green_location", "Домовой")
+        level.map_add_object_spot_ser(obj.id, "green_location", game.translate_string("mapspot_house_spirit"))
     end
 end
 
@@ -559,7 +559,7 @@ function spawn_body_habar1()
         if karma >= 0.5 then
             local sobj = alife():create("body_habar1", vector():set(40.50, 1.27, 35.82), 322585, 90) -- в кустах у автобусной остановки
             local sobj_id = sobj.id
-            text = "Хабар Сноудена"
+            text = game.translate_string("mapspot_snowden_stash")
             level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
             news_manager.send_tip(db.actor, "treasure1", nil)
             addon.actor_disable_inventory()
@@ -579,7 +579,7 @@ function spawn_body_habar2()
         if karma >= 0.5 then
             local sobj = alife():create("body_habar2", vector():set(-202.28, -19.93, -125.58), 50431, 58) -- в деревне, за погребом
             local sobj_id = sobj.id
-            text = "Хабар Мордатого"
+            text = game.translate_string("mapspot_big_mug_stash")
             level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
             news_manager.send_tip(db.actor, "treasure1", nil)
             addon.actor_disable_inventory()
@@ -599,7 +599,7 @@ function spawn_body_habar3()
         if karma >= 0.5 then
             local sobj = alife():create("body_habar3", vector():set(-9.29, 6.65, 129.08), 267902, 95) -- у ж\д моста
             local sobj_id = sobj.id
-            text = "Хабар Фишки"
+            text = game.translate_string("mapspot_fishka_stash")
             level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
             news_manager.send_tip(db.actor, "treasure1", nil)
             addon.actor_disable_inventory()
@@ -619,7 +619,7 @@ function spawn_body_habar4()
         if karma >= 0.5 then
             local sobj = alife():create("body_habar4", vector():set(-58.90, -19.17, -207.97), 218468, 106) -- напротив хутора, через дорогу, у камней
             local sobj_id = sobj.id
-            text = "Хабар Корбута"
+            text = game.translate_string("mapspot_korbut_stash")
             level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
             news_manager.send_tip(db.actor, "treasure1", nil)
             addon.actor_disable_inventory()
@@ -639,7 +639,7 @@ function spawn_body_habar5()
         if karma >= 0.5 then
             local sobj = alife():create("body_habar5", vector():set(-35.70, 2.41, 57.44), 242395, 82) -- у мельницы, под кустами
             local sobj_id = sobj.id
-            text = "Хабар Носатого"
+            text = game.translate_string("mapspot_big_nose_stash")
             level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
             news_manager.send_tip(db.actor, "treasure1", nil)
             addon.actor_disable_inventory()
@@ -659,7 +659,7 @@ function spawn_body_habar6()
         if karma >= 0.5 then
             local sobj = alife():create("body_habar6", vector():set(-79.57, -7.30, -61.21), 186585, 76) -- рядом с вагончиком, в кустах
             local sobj_id = sobj.id
-            text = "Хабар Горшка"
+            text = game.translate_string("mapspot_gorshok_stash")
             level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
             news_manager.send_tip(db.actor, "treasure1", nil)
             addon.actor_disable_inventory()
@@ -679,7 +679,7 @@ function spawn_body_habar7()
         if karma >= 0.5 then
             local sobj = alife():create("body_habar7", vector():set(15.99, -4.76, -85.86), 293629, 112) -- недалеко от АТП, под деревом у холма
             local sobj_id = sobj.id
-            text = "Хабар Дизеля"
+            text = game.translate_string("mapspot_diesel_stash")
             level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
             news_manager.send_tip(db.actor, "treasure1", nil)
             addon.actor_disable_inventory()
@@ -699,7 +699,7 @@ function spawn_body_habar8()
         if karma >= 0.5 then
             local sobj = alife():create("body_habar8", vector():set(341.21, 14.64, 202.34), 585865, 146) -- в куче камней рядом с локомотивом
             local sobj_id = sobj.id
-            text = "Хабар Мартына"
+            text = game.translate_string("mapspot_martyn_stash")
             level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
             news_manager.send_tip(db.actor, "treasure1", nil)
             addon.actor_disable_inventory()
@@ -719,7 +719,7 @@ function spawn_body_habar9()
         if karma >= 0.5 then
             local sobj = alife():create("body_habar9", vector():set(287.74, 14.81, 8.81), 558802, 139) -- под деревом, у дороги к туннелю в ТД
             local sobj_id = sobj.id
-            text = "Хабар Козыря"
+            text = game.translate_string("mapspot_ace_stash")
             level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
             news_manager.send_tip(db.actor, "treasure1", nil)
             addon.actor_disable_inventory()
@@ -739,7 +739,7 @@ function spawn_body_habar10()
         if karma >= 0.5 then
             local sobj = alife():create("body_habar10", vector():set(-94.43, 2.18, 110.96), 168332, 84) -- У туннеля с электрой, слева за камнями
             local sobj_id = sobj.id
-            text = "Хабар Джека"
+            text = game.translate_string("mapspot_jack_stash")
             level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
             news_manager.send_tip(db.actor, "treasure1", nil)
             addon.actor_disable_inventory()
@@ -759,7 +759,7 @@ function spawn_body_habar11()
         if karma >= 0.5 then
             local sobj = alife():create("body_habar11", vector():set(-201.61, -13.23, -163.23), 50382, 53) -- Деревня, на трубе разруш. дома
             local sobj_id = sobj.id
-            text = "Хабар Виталика"
+            text = game.translate_string("mapspot_vitalik_stash")
             level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
             news_manager.send_tip(db.actor, "treasure1", nil)
             addon.actor_disable_inventory()
@@ -781,7 +781,7 @@ function spawn_body_habar12()
         if karma >= 0.5 then
             local sobj = alife():create("body_habar12", vector():set(-152.30, -2.98, 146.98), 64846, 344) -- Ложбинка у экскаватора, в одной из труб
             local sobj_id = sobj.id
-            text = "Хабар Гарика"
+            text = game.translate_string("mapspot_garik_stash")
             level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
             news_manager.send_tip(db.actor, "treasure1", nil)
             addon.actor_disable_inventory()
@@ -801,7 +801,7 @@ function spawn_body_habar14()
         if karma >= 0.5 then
             local sobj = alife():create("body_habar14", vector():set(-102.41, -1.23, -224.53), 111112, 271) -- Кладбище техники, в кузове ЗИЛ-а
             local sobj_id = sobj.id
-            text = "Хабар Толпыги"
+            text = game.translate_string("mapspot_big_guy_stash")
             level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
             news_manager.send_tip(db.actor, "treasure1", nil)
             addon.actor_disable_inventory()
@@ -821,7 +821,7 @@ function spawn_body_habar15()
         if karma >= 0.5 then
             local sobj = alife():create("body_habar15", vector():set(-56.20, 19.41, 103.51), 173668, 332) -- На куче с аномальной зоной, в хреновине с трубой
             local sobj_id = sobj.id
-            text = "Хабар Бздуна"
+            text = game.translate_string("mapspot_coward_stash")
             level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
             news_manager.send_tip(db.actor, "treasure1", nil)
             addon.actor_disable_inventory()
@@ -849,7 +849,7 @@ function spawn_body_habar17()
         if karma >= 0.5 then
             local sobj = alife():create("body_habar17", vector():set(-49.66, 0.39, 54.93), 142238, 334) -- Слева от входа в ангар, в строит. мусоре
             local sobj_id = sobj.id
-            text = "Хабар Юзи"
+            text = game.translate_string("mapspot_yuzi_stash")
             level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
             news_manager.send_tip(db.actor, "treasure1", nil)
             addon.actor_disable_inventory()
@@ -869,7 +869,7 @@ function spawn_body_habar18()
         if karma >= 0.5 then
             local sobj = alife():create("body_habar18", vector():set(9.55, 0.39, 245.40), 288694, 179) -- Рядом с фермой, под сухими кустами
             local sobj_id = sobj.id
-            text = "Хабар Ильи"
+            text = game.translate_string("mapspot_ilya_stash")
             level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
             news_manager.send_tip(db.actor, "treasure1", nil)
             addon.actor_disable_inventory()
@@ -889,7 +889,7 @@ function spawn_body_habar19()
         if karma >= 0.5 then
             local sobj = alife():create("body_habar19", vector():set(57.65, 1.77, 375.01), 344510, 196) -- Рядом с дорогой на КПП, за пнем
             local sobj_id = sobj.id
-            text = "Хабар Мэдисона"
+            text = game.translate_string("mapspot_madison_stash")
             level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
             news_manager.send_tip(db.actor, "treasure1", nil)
             addon.actor_disable_inventory()
@@ -909,7 +909,7 @@ function spawn_body_habar20()
         if karma >= 0.5 then
             local sobj = alife():create("body_habar20", vector():set(123.39, 6.68, 341.32), 427195, 233) -- На дереве рядом с убежищем, что на Кордоне
             local sobj_id = sobj.id
-            text = "Хабар Хована"
+            text = game.translate_string("mapspot_khovan_stash")
             level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
             news_manager.send_tip(db.actor, "treasure1", nil)
             addon.actor_disable_inventory()
@@ -929,7 +929,7 @@ function spawn_body_habar21()
         if karma >= 0.5 then
             local sobj = alife():create("body_habar21", vector():set(181.51, 6.78, 294.17), 484335, 238) -- Под кустом на холме, рядом с вертом и электрой
             local sobj_id = sobj.id
-            text = "Хабар Полторашкина"
+            text = game.translate_string("mapspot_poltorashkin_stash")
             level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
             news_manager.send_tip(db.actor, "treasure1", nil)
             addon.actor_disable_inventory()
@@ -949,7 +949,7 @@ function spawn_body_habar22()
         if karma >= 0.5 then
             local sobj = alife():create("body_habar22", vector():set(164.23, -7.76, 20.10), 468182, 137) -- под большим деревом за АТП
             local sobj_id = sobj.id
-            text = "Хабар Злобного Задрота"
+            text = game.translate_string("mapspot_angry_nerd_stash")
             level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
             news_manager.send_tip(db.actor, "treasure1", nil)
             addon.actor_disable_inventory()
@@ -969,7 +969,7 @@ function spawn_body_habar23()
         if karma >= 0.5 then
             local sobj = alife():create("body_habar23", vector():set(106.83, 9.51, 156.65), 270878, 364) -- на втором ярусе разрушенного 3-этажн. здания
             local sobj_id = sobj.id
-            text = "Хабар Борща"
+            text = game.translate_string("mapspot_borscht_stash")
             level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
             news_manager.send_tip(db.actor, "treasure1", nil)
             addon.actor_disable_inventory()
@@ -989,7 +989,7 @@ function spawn_body_habar24()
         if karma >= 0.5 then
             local sobj = alife():create("body_habar24", vector():set(167.91, -3.57, 128.69), 320535, 375) -- Под деревом у болотца, что по дороге в Долину
             local sobj_id = sobj.id
-            text = "Хабар Изи"
+            text = game.translate_string("mapspot_easy_stash")
             level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
             news_manager.send_tip(db.actor, "treasure1", nil)
             addon.actor_disable_inventory()
@@ -1009,7 +1009,7 @@ function spawn_body_habar25()
         if karma >= 0.5 then
             local sobj = alife():create("body_habar25", vector():set(-167.73, 4.38, 8.06), 33522, 308) -- на локомотиве у входа в тоннель
             local sobj_id = sobj.id
-            text = "Хабар Хитреца"
+            text = game.translate_string("mapspot_trickster_stash")
             level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
             news_manager.send_tip(db.actor, "treasure1", nil)
             addon.actor_disable_inventory()
@@ -1029,7 +1029,7 @@ function spawn_body_habar26()
         if karma >= 0.5 then
             local sobj = alife():create("body_habar26", vector():set(-208.66, 0.39, -35.39), 23177, 307) -- в трубе по дороге на АГРО
             local sobj_id = sobj.id
-            text = "Хабар Попандопало"
+            text = game.translate_string("mapspot_popandopalo_stash")
             level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
             news_manager.send_tip(db.actor, "treasure1", nil)
             addon.actor_disable_inventory()
@@ -1111,7 +1111,7 @@ function spawn_body_habar38()
         if karma >= 0.5 then
             local sobj = alife():create("body_habar38", vector():set(-208.40, 32.09, 279.03), 618126, 2873) -- на утёсе у входа в пещеру недалеко от палатки
             local sobj_id = sobj.id
-            text = "Хабар Руслана"
+            text = game.translate_string("mapspot_ruslan_stash")
             level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
             news_manager.send_tip(db.actor, "treasure1", nil)
             addon.actor_disable_inventory()
@@ -1137,7 +1137,7 @@ function spawn_body_habar40()
         if karma >= 0.5 then
             local sobj = alife():create("body_habar40", vector():set(332.51, -46.77, -150.26), 82391, 2086) -- лес на Радаре, под камнями у верта.
             local sobj_id = sobj.id
-            text = "Хабар мёртвого агента"
+            text = game.translate_string("mapspot_dead_agent_stash")
             level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
             news_manager.send_tip(db.actor, "treasure1", nil)
             addon.actor_disable_inventory()
@@ -1176,7 +1176,7 @@ function mark_hunters()
     for k, v in ipairs(sids) do
         local sobj = alife():story_object(v)
         if sobj then
-            level.map_add_object_spot_ser(sobj.id, "blue_location", "Разведчик")
+            level.map_add_object_spot_ser(sobj.id, "blue_location", game.translate_string("mapspot_scout"))
         end
     end
 end
@@ -1524,7 +1524,7 @@ function miln_strangers_on_place()
 end
 
 function vagon_ambush_think()
-    local acv_text = "Надо поговорить со Скиданом на счёт этих враждебных незнакомцев"
+    local acv_text = game.translate_string("message_talk_to_skidan")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -1775,7 +1775,7 @@ function mask_outfit_quest_out(first_speaker, second_speaker)
 end
 
 function blokpost_stels_task_alarm_think()
-    local acv_text = "Кажется, меня заметили! Надо спрятаться и отсидеться..."
+    local acv_text = game.translate_string("message_hide_from_watchers")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -2503,7 +2503,7 @@ end
 function spawn_notebook_garb_treasure1()
     local sobj = alife():create("garb_notebook_treasure1", vector():set(-42.29, 16.70, 91.83), 101920, 337)
     local sobj_id = sobj.id
-    text = "Хабар по наводке №1"
+    text = game.translate_string("mapspot_clue_stash_1")
     level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
     news_manager.send_tip(db.actor, "notebook_treasure_on", nil)
 end
@@ -2511,7 +2511,7 @@ end
 function spawn_notebook_garb_treasure2()
     local sobj = alife():create("garb_notebook_treasure2", vector():set(37.37, 1.84, -291.63), 214110, 253)
     local sobj_id = sobj.id
-    text = "Хабар по наводке №2"
+    text = game.translate_string("mapspot_clue_stash_2")
     level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
     news_manager.send_tip(db.actor, "notebook_treasure_on", nil)
 end
@@ -2519,7 +2519,7 @@ end
 function spawn_notebook_garb_treasure3()
     local sobj = alife():create("garb_notebook_treasure3", vector():set(73.80, 3.64, -139.98), 247675, 397)
     local sobj_id = sobj.id
-    text = "Хабар по наводке №3"
+    text = game.translate_string("mapspot_clue_stash_3")
     level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
     news_manager.send_tip(db.actor, "notebook_treasure_on", nil)
 end
@@ -2527,7 +2527,7 @@ end
 function spawn_notebook_agr_treasure1()
     local sobj = alife():create("agr_notebook_treasure1", vector():set(-120.83, 10.07, 165.17), 119390, 523)
     local sobj_id = sobj.id
-    text = "Хабар по наводке №1"
+    text = game.translate_string("mapspot_clue_stash_1")
     level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
     news_manager.send_tip(db.actor, "notebook_treasure_on", nil)
 end
@@ -2535,7 +2535,7 @@ end
 function spawn_notebook_agr_treasure2()
     local sobj = alife():create("agr_notebook_treasure2", vector():set(81.64, 0.19, 1.90), 317120, 585)
     local sobj_id = sobj.id
-    text = "Хабар по наводке №2"
+    text = game.translate_string("mapspot_clue_stash_2")
     level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
     news_manager.send_tip(db.actor, "notebook_treasure_on", nil)
 end
@@ -2543,7 +2543,7 @@ end
 function spawn_notebook_agr_treasure3()
     local sobj = alife():create("agr_notebook_treasure3", vector():set(154.10, 11.82, 108.86), 381659, 503)
     local sobj_id = sobj.id
-    text = "Хабар по наводке №3"
+    text = game.translate_string("mapspot_clue_stash_3")
     level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
     news_manager.send_tip(db.actor, "notebook_treasure_on", nil)
 end
@@ -2551,7 +2551,7 @@ end
 function spawn_notebook_dar_treasure1()
     local sobj = alife():create("dar_notebook_treasure1", vector():set(-110.45, 2.71, -419.89), 49586, 827)
     local sobj_id = sobj.id
-    text = "Хабар по наводке №1"
+    text = game.translate_string("mapspot_clue_stash_1")
     level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
     news_manager.send_tip(db.actor, "notebook_treasure_on", nil)
 end
@@ -2559,7 +2559,7 @@ end
 function spawn_notebook_dar_treasure2()
     local sobj = alife():create("dar_notebook_treasure2", vector():set(-91.40, -0.73, -141.11), 71934, 886)
     local sobj_id = sobj.id
-    text = "Хабар по наводке №2"
+    text = game.translate_string("mapspot_clue_stash_2")
     level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
     news_manager.send_tip(db.actor, "notebook_treasure_on", nil)
 end
@@ -2567,7 +2567,7 @@ end
 function spawn_notebook_dar_treasure3()
     local sobj = alife():create("dar_notebook_treasure3", vector():set(59.78, 5.23, 102.51), 248630, 904)
     local sobj_id = sobj.id
-    text = "Хабар по наводке №3"
+    text = game.translate_string("mapspot_clue_stash_3")
     level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
     news_manager.send_tip(db.actor, "notebook_treasure_on", nil)
 end
@@ -2575,7 +2575,7 @@ end
 function spawn_notebook_mil_treasure1()
     local sobj = alife():create("mil_notebook_treasure1", vector():set(30.03, -1.49, 90.01), 334904, 1638)
     local sobj_id = sobj.id
-    text = "Хабар по наводке №1"
+    text = game.translate_string("mapspot_clue_stash_1")
     level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
     news_manager.send_tip(db.actor, "notebook_treasure_on", nil)
 end
@@ -2583,7 +2583,7 @@ end
 function spawn_notebook_mil_treasure2()
     local sobj = alife():create("mil_notebook_treasure2", vector():set(-346.87, -3.79, 133.17), 8866, 1793)
     local sobj_id = sobj.id
-    text = "Хабар по наводке №2"
+    text = game.translate_string("mapspot_clue_stash_2")
     level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
     news_manager.send_tip(db.actor, "notebook_treasure_on", nil)
 end
@@ -2606,7 +2606,7 @@ function mark_bomzh_habar()
     local obj = alife():story_object(8290)
     local obj_id = obj.id
     if obj_id then
-        text = "Тайник Бомжа"
+        text = game.translate_string("mapspot_hobo_stash")
         level.map_add_object_spot_ser(obj_id, "crlc_mdl", text)
     end
 end
@@ -2615,7 +2615,7 @@ function unmark_bomzh_habar()
     local obj = alife():story_object(8290)
     local obj_id = obj.id
     if obj_id then
-        text = "Тайник Бомжа"
+        text = game.translate_string("mapspot_hobo_stash")
         level.map_remove_object_spot(obj_id, "crlc_mdl", text)
     end
 end
@@ -2685,7 +2685,7 @@ function have_village_house1_key(stalker, player)
 end
 
 function village_house1_task_think()
-    local acv_text = "Этот дом заперт... Возможно, внутри есть что-то интересное"
+    local acv_text = game.translate_string("message_locked_house")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -2757,14 +2757,14 @@ function deadman_head_random_find()
 end
 
 function obelisk_find_nothing_think()
-    local acv_text = "Ничего. Стоит попробовать еще раз"
+    local acv_text = game.translate_string("message_nothing_try_again")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
 end
 
 function deadman_head_think()
-    local acv_text = "Похоже, Башка в инвентаре издает какой-то звук!"
+    local acv_text = game.translate_string("message_head_item_making_noise")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -2968,7 +2968,7 @@ end
 --------------------------------------------------------------------------------------------------------------------------------------------------
 
 function esc_tunnel_skafandr_breaking_think()
-    local acv_text = "Чёрт, похоже, аномалия сожгла мой скафандр!"
+    local acv_text = game.translate_string("message_anomaly_burned_suit")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -3036,7 +3036,7 @@ end
 function spawn_esc_carcrash_pda_shron()
     local sobj = alife():create("esc_carcrash_pda_shron", vector():set(-186.86, -18.63, -209.84), 64193, 39)
     local sobj_id = sobj.id
-    text = "Точка эвакуации полковника Краснова"
+    text = game.translate_string("mapspot_colonel_krasnov_evac_point")
     level.map_add_object_spot_ser(sobj_id, "crlc_big", text)
     news_manager.send_tip(db.actor, "mapspot_added", nil)
     addon.actor_disable_inventory()
@@ -3194,7 +3194,7 @@ function rat_meet_in(first_speaker, second_speaker)
 end
 
 function x18pray_think()
-    local acv_text = "Восславим Великого Доктора! Да здравствует Эксперимент!"
+    local acv_text = game.translate_string("message_praise_great_doctor")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -3428,7 +3428,7 @@ function spawn_dar_ovrag_anomaly()
 end
 
 function dar_ovrag_woman_think()
-    local acv_text = "Анжелу унесла аномалия!"
+    local acv_text = game.translate_string("message_angel_taken_by_anomaly")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -3486,7 +3486,7 @@ end
 -- Дневники Ворпала ---------------------------------------------------------------------------------------------------------------------
 
 function vorpal_diary1_think()
-    local acv_text = "Интересные записи... Надо показать их Сереге"
+    local acv_text = game.translate_string("message_show_notes_to_serega")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -3575,7 +3575,7 @@ function spawn_dezintegrator()
 end
 
 function dar_deadzone_uncharge_think()
-    local acv_text = "Теперь захоронение безопасно"
+    local acv_text = game.translate_string("message_burial_safe")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -3626,7 +3626,7 @@ function spawn_dar_btr_mobs()
 end
 
 function dar_btr_soldiers_chimeras_think()
-    local acv_text = "Мутанты! Помочь военным или уйти?"
+    local acv_text = game.translate_string("message_help_soldiers_or_leave")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -3654,43 +3654,43 @@ function mark_army_disaster_places()
     local obj9_id = obj9.id
     local obj10_id = obj10.id
     if obj1_id then
-        text = "Военный пилот"
+        text = game.translate_string("mapspot_military_pilot")
         level.map_add_object_spot_ser(obj1_id, "blue_location", text)
     end
     if obj2_id then
-        text = "Военный пилот"
+        text = game.translate_string("mapspot_military_pilot")
         level.map_add_object_spot_ser(obj2_id, "blue_location", text)
     end
     if obj3_id then
-        text = "Военный пилот"
+        text = game.translate_string("mapspot_military_pilot")
         level.map_add_object_spot_ser(obj3_id, "blue_location", text)
     end
     if obj4_id then
-        text = "Военный пилот"
+        text = game.translate_string("mapspot_military_pilot")
         level.map_add_object_spot_ser(obj4_id, "blue_location", text)
     end
     if obj5_id then
-        text = "Военный пилот"
+        text = game.translate_string("mapspot_military_pilot")
         level.map_add_object_spot_ser(obj5_id, "blue_location", text)
     end
     if obj6_id then
-        text = "Военный пилот"
+        text = game.translate_string("mapspot_military_pilot")
         level.map_add_object_spot_ser(obj6_id, "blue_location", text)
     end
     if obj7_id then
-        text = "Военный пилот"
+        text = game.translate_string("mapspot_military_pilot")
         level.map_add_object_spot_ser(obj7_id, "blue_location", text)
     end
     if obj8_id then
-        text = "Военный пилот"
+        text = game.translate_string("mapspot_military_pilot")
         level.map_add_object_spot_ser(obj8_id, "blue_location", text)
     end
     if obj9_id then
-        text = "Военный пилот"
+        text = game.translate_string("mapspot_military_pilot")
         level.map_add_object_spot_ser(obj9_id, "blue_location", text)
     end
     if obj10_id then
-        text = "Военный пилот"
+        text = game.translate_string("mapspot_military_pilot")
         level.map_add_object_spot_ser(obj10_id, "blue_location", text)
     end
 end
@@ -3734,7 +3734,7 @@ function dyatlovs_group_zapis2_info_think()
 end
 
 function dyatlovs_group_zapis2_info_think2()
-    local acv_text = "В записке сказано, что Сёма удрал... Надо поискать во дворе"
+    local acv_text = game.translate_string("message_syoma_escaped")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -3744,7 +3744,7 @@ function mark_dyatlovs_deadplace()
     local obj = alife():story_object(8105)
     local obj_id = obj.id
     if obj_id then
-        text = "Сёма и Дятлов с товарищами"
+        text = game.translate_string("mapspot_syoma_dyatlov_group")
         level.map_add_object_spot_ser(obj_id, "crlc_mdl", text)
     end
 end
@@ -3834,7 +3834,7 @@ function spawn_garb_klim_habar()
     if karma >= 0.5 then
         local sobj = alife():create("garb_klim_habar", vector():set(206.40, -0.83, 165.96), 347155, 378) -- в кустах у перехода на ТД
         local sobj_id = sobj.id
-        text = "Хабар Клима"
+        text = game.translate_string("mapspot_klim_stash")
         level.map_add_object_spot_ser(sobj_id, "crlc_big", text)
         news_manager.send_tip(db.actor, "treasure1", nil)
     elseif karma < 0.5 then
@@ -3975,7 +3975,7 @@ function spawn_agrund_hunter3_box()
 end
 
 function agrund_virus_konteyner_opened_think()
-    local acv_text = "В контейнере много мелких осколков и остатки какой-то жидкости"
+    local acv_text = game.translate_string("message_glass_shards_and_liquid")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -3988,7 +3988,7 @@ end
 function spawn_redrik_vakcine_shron()
     local sobj = alife():create("redrik_vakcine_shron", vector():set(79.08, 1.86, -108.58), 314341, 427)
     local sobj_id = sobj.id
-    text = "Схрон Шухарта с вакциной"
+    text = game.translate_string("mapspot_shukhart_vaccine_cache")
     level.map_add_object_spot_ser(sobj_id, "find_item_location", text)
 end
 
@@ -4104,7 +4104,7 @@ function mark_darkvalley_evacuation_place()
     local obj = alife():story_object(8384)
     local obj_id = obj.id
     if obj_id then
-        text = "Место эвакуации"
+        text = game.translate_string("mapspot_evacuation_site")
         level.map_add_object_spot_ser(obj_id, "crlc_mdl", text)
     end
     news_manager.send_tip(db.actor, "mark_darkvalley_evacuation_place_tip", nil)
@@ -4126,7 +4126,7 @@ function mark_garb_colonna_zone()
     local obj = alife():story_object(8530)
     local obj_id = obj.id
     if obj_id then
-        text = "Автоколонна эвакуации"
+        text = game.translate_string("mapspot_evacuation_convoy")
         level.map_add_object_spot_ser(obj_id, "crlc_mdl", text)
     end
 end
@@ -4162,7 +4162,7 @@ function mark_deathlamp()
     if obj then
         local obj_id = obj.id
         if obj_id then
-            text = "Смерть-лампа"
+            text = game.translate_string("mapspot_death_lamp")
             level.map_add_object_spot_ser(obj_id, "crlc_mdl", text)
         end
     end
@@ -4206,7 +4206,7 @@ function mark_esc_army_drop_zone()
     local obj = alife():story_object(8439)
     local obj_id = obj.id
     if obj_id then
-        text = "Место вызова военного вертолета"
+        text = game.translate_string("mapspot_military_heli_call_site")
         level.map_add_object_spot_ser(obj_id, "crlc_mdl", text)
     end
 end
@@ -4215,7 +4215,7 @@ end
 function mark_chickenblind_zone()
     local obj = alife():story_object(8442)
     local obj_id = obj.id
-    text = "Куриная слепота"
+    text = game.translate_string("mapspot_night_blindness")
     level.map_add_object_spot_ser(obj_id, "green_location", text)
 end
 
@@ -4500,7 +4500,7 @@ function have_reketirs_zapiska(stalker, player)
 end
 
 function reketirs_zuda_ready_to_use_think()
-    local acv_text = "Время использовать Зуду"
+    local acv_text = game.translate_string("message_use_zuda")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -4517,7 +4517,7 @@ end
 function mark_garb_hostage()
     local obj = alife():story_object(8493)
     local obj_id = obj.id
-    text = "Пленный разведчик"
+    text = game.translate_string("mapspot_captured_scout")
     level.map_add_object_spot_ser(obj_id, "crlc_mdl", text)
 end
 
@@ -4545,7 +4545,7 @@ function spawn_bar_road_raciya()
 end
 
 function bar_raciya_connect_off()
-    local acv_text = "Связь прервана"
+    local acv_text = game.translate_string("message_connection_lost")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 5
@@ -4582,7 +4582,7 @@ function mark_bar_bunkerdoor()
         local obj = sim:object(a)
         if obj then
             if obj:section_name():find("^bar_bunkerdoor_trigger1") then
-                ogse.add_spot_on_map(obj.id, "alife_presentation_smart_target", "Путь к подземному складу")
+                ogse.add_spot_on_map(obj.id, "alife_presentation_smart_target", game.translate_string("mapspot_underground_store_route"))
                 news_manager.send_tip(db.actor, "bar_bunkerdoor_marked_tip", nil, "default", 7000, nil)
                 return
             end
@@ -4821,7 +4821,7 @@ function spawn_ros_hunter_diary2()
     if obj and obj:position():distance_to_sqr(db.actor:position()) <= 5 * 5 then
         local sobj = alife():create("ros_hunter_diary2", vector():set(-255.91, -5.83, 86.87), 7127, 1359)
         local sobj_id = sobj.id
-        text = "Часть дневника разведчика"
+        text = game.translate_string("mapspot_scout_diary_part")
         level.map_add_object_spot_ser(sobj_id, "green_location", text)
         news_manager.send_tip(db.actor, "ros_hunters_tunnel_tip", nil)
         addon.actor_disable_inventory()
@@ -4831,21 +4831,21 @@ end
 function spawn_ros_hunter_diary3()
     local sobj = alife():create("ros_hunter_diary3", vector():set(-134.25, -0.00, 124.83), 43371, 1315)
     local sobj_id = sobj.id
-    text = "Часть дневника разведчика"
+    text = game.translate_string("mapspot_scout_diary_part")
     level.map_add_object_spot_ser(sobj_id, "green_location", text)
 end
 
 function spawn_ros_hunter_diary4()
     local sobj = alife():create("ros_hunter_diary4", vector():set(-197.87, 1.05, 127.65), 27469, 1326)
     local sobj_id = sobj.id
-    text = "Часть дневника разведчика"
+    text = game.translate_string("mapspot_scout_diary_part")
     level.map_add_object_spot_ser(sobj_id, "green_location", text)
 end
 
 function spawn_ros_hunter_diary5()
     local sobj = alife():create("ros_hunter_diary5", vector():set(-146.84, 1.46, 146.12), 39817, 1327)
     local sobj_id = sobj.id
-    text = "Часть дневника разведчика"
+    text = game.translate_string("mapspot_scout_diary_part")
     level.map_add_object_spot_ser(sobj_id, "green_location", text)
 end
 
@@ -4860,14 +4860,14 @@ end
 function spawn_ros_hunters_shron()
     local sobj = alife():create("ros_hunters_shron", vector():set(-256.40, 0.17, 91.84), 8120, 1377)
     local sobj_id = sobj.id
-    text = "Общак разведчиков"
+    text = game.translate_string("mapspot_scouts_common_stash")
     level.map_add_object_spot_ser(sobj_id, "green_location", text)
 end
 
 function spawn_ros_hunter2diary2()
     local sobj = alife():create("ros_hunter_diary6", vector():set(-214.591, 1.45, 126.11), 23409, 1369)
     local sobj_id = sobj.id
-    text = "Часть дневника разведчика"
+    text = game.translate_string("mapspot_scout_diary_part")
     level.map_add_object_spot_ser(sobj_id, "green_location", text)
 end
 
@@ -4876,7 +4876,7 @@ function mark_ros_deadhunter()
     local obj_id = obj.id
     if obj_id then
         if not text then
-            text = "Разведчик"
+            text = game.translate_string("mapspot_scout")
         end
         level.map_add_object_spot_ser(obj_id, "blue_location", text)
     end
@@ -4889,7 +4889,7 @@ end
 function spawn_ros_house_door_trigger()
     local sobj = alife():create("ros_house_door_trigger1", vector():set(-207.00, 2.80, 98.96), 25421, 1373)
     local sobj_id = sobj.id
-    text = "Вход в администрацию"
+    text = game.translate_string("mapspot_admin_entrance")
     level.map_add_object_spot_ser(sobj_id, "green_location", text)
     news_manager.send_tip(db.actor, "ros_house_door_trigger1_tip", nil)
     alife():create("ros_house_door_trigger2", vector():set(-207.80, 3.10, 99.41), 20847, 1371)
@@ -4898,7 +4898,7 @@ end
 function spawn_ros_hunter_shron2()
     local sobj = alife():create("ros_hunter_shron2", vector():set(-235.70, 8.37, 177.65), 15942, 1337)
     local sobj_id = sobj.id
-    text = "Тайник Григория"
+    text = game.translate_string("mapspot_grigory_stash")
     level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
 end
 
@@ -4918,7 +4918,7 @@ function mark_ros_hunter_yan_box()
     local obj_id = obj.id
     if obj_id then
         if not text then
-            text = "Ящик разведчиков с Ростка"
+            text = game.translate_string("mapspot_rostok_scouts_crate")
         end
         level.map_add_object_spot_ser(obj_id, "find_item_location", text)
         news_manager.send_tip(db.actor, "ros_hunter_yan_box_tip", nil)
@@ -4982,7 +4982,7 @@ function mark_mob()
     local obj_id = obj.id
     if obj_id then
         if not text then
-            text = "Моб"
+            text = game.translate_string("mapspot_mutant")
         end
         level.map_add_object_spot_ser(obj_id, "blue_location", text)
     end
@@ -5073,35 +5073,35 @@ function headhunters_robbery()
     rnd = math.random(1, 7)
     if rnd == 1 then
         ogse.spawn_item_in_inv("ammo_psy")
-        ogse.send_tip("Получены заряды")
+        ogse.send_tip(game.translate_string("tip_ammo_received"))
         ogse_st_mgr.start_timer("strangers_robbery_action", 60, "timer_actions.strangers_robbery_action")
     elseif rnd == 2 then
         ogse.spawn_item_in_inv("mre")
         ogse.spawn_item_in_inv("mre")
-        ogse.send_tip("Получена еда")
+        ogse.send_tip(game.translate_string("tip_food_received"))
         ogse_st_mgr.start_timer("strangers_robbery_action", 60, "timer_actions.strangers_robbery_action")
     elseif rnd == 3 then
         ogse.spawn_item_in_inv("antirad")
         ogse.spawn_item_in_inv("dix")
         ogse.spawn_item_in_inv("medkit")
-        ogse.send_tip("Получены медикаменты")
+        ogse.send_tip(game.translate_string("tip_medicine_received"))
         ogse_st_mgr.start_timer("strangers_robbery_action", 60, "timer_actions.strangers_robbery_action")
     elseif rnd == 4 then
         ogse.spawn_item_in_inv("grenade_f1")
         ogse.spawn_item_in_inv("grenade_f1")
-        ogse.send_tip("Получены гранаты")
+        ogse.send_tip(game.translate_string("tip_grenades_received"))
         ogse_st_mgr.start_timer("strangers_robbery_action", 60, "timer_actions.strangers_robbery_action")
     elseif rnd == 5 then
         ogse.spawn_item_in_inv("af_ballast")
-        ogse.send_tip("Получен артефакт")
+        ogse.send_tip(game.translate_string("tip_artifact_received"))
         ogse_st_mgr.start_timer("strangers_robbery_action", 60, "timer_actions.strangers_robbery_action")
     elseif rnd == 6 then
         ogse.spawn_item_in_inv("af_coal")
-        ogse.send_tip("Получен артефакт")
+        ogse.send_tip(game.translate_string("tip_artifact_received"))
         ogse_st_mgr.start_timer("strangers_robbery_action", 60, "timer_actions.strangers_robbery_action")
     elseif rnd == 7 then
         ogse.spawn_item_in_inv("af_glass")
-        ogse.send_tip("Получен артефакт")
+        ogse.send_tip(game.translate_string("tip_artifact_received"))
         ogse_st_mgr.start_timer("strangers_robbery_action", 60, "timer_actions.strangers_robbery_action")
     end
 end
@@ -5112,10 +5112,10 @@ function mark_water_and_sleep_places()
         local sobj = sim:object(i)
         if sobj then
             if sobj:section_name():find("^sleep_place") or sobj:section_name():find("^sleep_place_matras") then
-                ogse.add_spot_on_map(sobj.id, "alife_presentation_ecolog", "Отдых")
+                ogse.add_spot_on_map(sobj.id, "alife_presentation_ecolog", game.translate_string("mapspot_rest"))
             end
             if sobj:section_name():find("^vater_place") or sobj:section_name():find("^vater_place_kanistra") then
-                ogse.add_spot_on_map(sobj.id, "alife_presentation_monolith", "Вода")
+                ogse.add_spot_on_map(sobj.id, "alife_presentation_monolith", game.translate_string("mapspot_water"))
             end
         end
     end
@@ -5137,27 +5137,27 @@ function mark_anomal_zones()
     local zone6_id = zone6.id
     -- local zone7_id = zone7.id
     if zone1_id then
-        text = "Аномальная зона"
+        text = game.translate_string("mapspot_anomaly_zone")
         level.map_add_object_spot_ser(zone1_id, "artefact_location", text)
     end
     if zone2_id then
-        text = "Аномальная зона"
+        text = game.translate_string("mapspot_anomaly_zone")
         level.map_add_object_spot_ser(zone2_id, "artefact_location", text)
     end
     if zone3_id then
-        text = "Аномальная зона"
+        text = game.translate_string("mapspot_anomaly_zone")
         level.map_add_object_spot_ser(zone3_id, "artefact_location", text)
     end
     if zone4_id then
-        text = "Аномальная зона"
+        text = game.translate_string("mapspot_anomaly_zone")
         level.map_add_object_spot_ser(zone4_id, "artefact_location", text)
     end
     if zone5_id then
-        text = "Аномальная зона"
+        text = game.translate_string("mapspot_anomaly_zone")
         level.map_add_object_spot_ser(zone5_id, "artefact_location", text)
     end
     if zone6_id then
-        text = "Аномальная зона"
+        text = game.translate_string("mapspot_anomaly_zone")
         level.map_add_object_spot_ser(zone6_id, "artefact_location", text)
     end
 end
@@ -5168,7 +5168,7 @@ function mark_habar()
         local obj = sim:object(a)
         if obj then
             if obj:section_name():find("^atp_shotgun_shron") then
-                ogse.add_spot_on_map(obj.id, "alife_presentation_ecolog", "Хабар")
+                ogse.add_spot_on_map(obj.id, "alife_presentation_ecolog", game.translate_string("mapspot_stash"))
                 return
             end
         end
@@ -5178,7 +5178,7 @@ end
 function mark_bobik()
     local obj = alife():story_object(8413)
     if obj then
-        level.map_add_object_spot_ser(obj.id, "green_location", "Бобик")
+        level.map_add_object_spot_ser(obj.id, "green_location", game.translate_string("mapspot_bobik"))
     end
 end
 
@@ -5248,7 +5248,7 @@ end
 
 function spawn_script_mob()
     local obj = alife():create("script_mob", vector():set(86.80, 2.11, 414.48), 383184, 197)
-    ogse.add_spot_on_map(obj.id, "red_location", "Наш моб")
+    ogse.add_spot_on_map(obj.id, "red_location", game.translate_string("mapspot_our_mutant"))
 end
 
 -- Предбанник(окраина) -------------------------------------------------------------------------------------------------------
@@ -5257,7 +5257,7 @@ function mark_predb_hutor_zone()
     local obj = alife():story_object(8620)
     local obj_id = obj.id
     if obj_id then
-        text = "Логово контрабандистов"
+        text = game.translate_string("mapspot_smuggler_lair")
         level.map_add_object_spot_ser(obj_id, "crlc_mdl", text)
         news_manager.send_tip(db.actor, "mark_predb_hutor_zone_tip", nil, "stalker", 6000, nil)
     end
@@ -5306,7 +5306,7 @@ end
 function spawn_hermit_habar()
     local sobj = alife():create("hermit_habar", vector():set(-240.40, 40.43, 273.05), 570999, 2946)
     local sobj_id = sobj.id
-    text = "Хабар Аскета"
+    text = game.translate_string("mapspot_hermit_stash")
     level.map_add_object_spot_ser(sobj_id, "green_location", text)
 end
 
@@ -5350,7 +5350,7 @@ function mark_village_grass()
     local obj = alife():story_object(8943)
     local obj_id = obj.id
     if obj_id then
-        text = "Лекарственное растение"
+        text = game.translate_string("mapspot_medicinal_plant")
         level.map_add_object_spot_ser(obj_id, "green_location", text)
     end
 end
@@ -5715,7 +5715,7 @@ function mark_firest_radio()
     local obj = alife():story_object(8970)
     local obj_id = obj.id
     if obj_id then
-        text = "Радиостанция"
+        text = game.translate_string("mapspot_radio_station")
         level.map_add_object_spot_ser(obj_id, "green_location", text)
     end
 end
@@ -5723,7 +5723,7 @@ end
 function mark_tower_teleport()
     local obj = alife():story_object(8960)
     if obj then
-        level.map_add_object_spot_ser(obj.id, "green_location", "Телепорт")
+        level.map_add_object_spot_ser(obj.id, "green_location", game.translate_string("mapspot_teleport"))
     end
 end
 
@@ -5900,7 +5900,7 @@ function faint_man1habar_spawn1()
         if karma >= 0.5 then
             local sobj = alife():create("faint_man1_habar", vector():set(-112.71, 8.09, 74.46), 143669, 81)
             local sobj_id = sobj.id
-            text = "Хабар Степки"
+            text = game.translate_string("mapspot_stepka_stash")
             level.map_add_object_spot_ser(sobj_id, "crlc_big", text)
             news_manager.send_tip(db.actor, "treasure1", nil)
         elseif karma < 0.5 then
@@ -5914,7 +5914,7 @@ end
 function faint_man1habar_spawn2()
     local sobj = alife():create("faint_man1_habar", vector():set(-112.71, 8.09, 74.46), 143669, 81)
     local sobj_id = sobj.id
-    text = "Тайник Степки"
+    text = game.translate_string("mapspot_stepka_cache")
     level.map_add_object_spot_ser(sobj_id, "green_location", text)
 end
 
@@ -5924,7 +5924,7 @@ function unmark_faint_man_habar()
         local obj = sim:object(a)
         if obj then
             if obj:section_name():find("^faint_man1_habar") then
-                ogse.remove_spot_from_map(obj.id, "green_location", "Тайник Степки")
+                ogse.remove_spot_from_map(obj.id, "green_location", game.translate_string("mapspot_stepka_cache"))
                 return
             end
         end
@@ -6015,7 +6015,7 @@ end
 function mark_yan_sold7body()
     local obj = alife():story_object(8697)
     if obj then
-        level.map_add_object_spot_ser(obj.id, "crlc_mdl", "утонувший боец")
+        level.map_add_object_spot_ser(obj.id, "crlc_mdl", game.translate_string("mapspot_drowned_soldier"))
         addon.script_spawn("af_nightvision_2", "l08_yantar", vector():set(-61.83, -13.00, -268.36))
     end
 end
@@ -6027,14 +6027,14 @@ function unmark_yan_sold7body()
     end
     local obj = alife():story_object(8699)
     if obj then
-        level.map_remove_object_spot(obj.id, "crlc_mdl", "здесь пропал сержант Егоров")
+        level.map_remove_object_spot(obj.id, "crlc_mdl", game.translate_string("mapspot_egorov_missing_site"))
     end
 end
 
 function mark_yan_raciya_zone()
     local obj = alife():story_object(8699)
     if obj then
-        level.map_add_object_spot_ser(obj.id, "crlc_mdl", "здесь пропал сержант Егоров")
+        level.map_add_object_spot_ser(obj.id, "crlc_mdl", game.translate_string("mapspot_egorov_missing_site"))
     end
 end
 
@@ -6068,7 +6068,7 @@ end
 function spawn_yan_sergant_shron()
     local sobj = alife():create("yan_sergant_shron", vector():set(95.63, 0.03, 31.06), 89773, 1520)
     local sobj_id = sobj.id
-    text = "Схрон сержанта Егорова"
+    text = game.translate_string("mapspot_sergeant_egorov_cache")
     level.map_add_object_spot_ser(sobj_id, "crlc_mdl", text)
     news_manager.send_tip(db.actor, "treasure1", nil)
 end
@@ -6544,14 +6544,14 @@ end
 function spawn_mil_freak_key2shron()
     local sobj = alife():create("mil_freak_key2shron", vector():set(-51.81, -5.85, -24.87), 262118, 1605)
     local sobj_id = sobj.id
-    text = "Тайник сумасшедшего"
+    text = game.translate_string("mapspot_madmans_stash")
     level.map_add_object_spot_ser(sobj_id, "green_location", text)
 end
 
 function spawn_mil_freak3shron()
     local sobj = alife():create("mil_freak3shron", vector():set(73.72, -6.92, -23.66), 262118, 1605)
     local sobj_id = sobj.id
-    text = "Второй тайник сумасшедшего"
+    text = game.translate_string("mapspot_second_madmans_stash")
     level.map_add_object_spot_ser(sobj_id, "green_location", text)
 end
 
@@ -6915,7 +6915,7 @@ function rad_headhunters_actor_alarm()
 end
 
 function rad_abdul_lost_think()
-    local acv_text = "Надо замаскироваться под агента и проникнуть в их ряды"
+    local acv_text = game.translate_string("message_infiltrate_agents")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -7011,7 +7011,7 @@ function delete_pri_detsad_teleport()
 end
 
 function pri_agents_meet_task_think()
-    local acv_text = "Похоже, меня опередили"
+    local acv_text = game.translate_string("message_someone_got_here_first")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -7069,7 +7069,7 @@ function mark_aes_deadbody2()
     local obj = alife():story_object(8935)
     local obj_id = obj.id
     if obj_id then
-        text = "Агент"
+        text = game.translate_string("mapspot_agent")
         level.map_add_object_spot_ser(obj_id, "blue_location", text)
     end
 end
@@ -7078,7 +7078,7 @@ function mark_aes_deadbody3()
     local obj = alife():story_object(8936)
     local obj_id = obj.id
     if obj_id then
-        text = "Агент"
+        text = game.translate_string("mapspot_agent")
         level.map_add_object_spot_ser(obj_id, "blue_location", text)
     end
 end
@@ -7111,7 +7111,7 @@ function spawn_aes_last_agent1()
     local sobj = alife():create("aes_last_agent", vector():set(273.30, 0.00, -218.57), 113131, 2350)
     sim:assign_story_id(sobj.id, story_ids.aes_last_agent)
     local sobj_id = sobj.id
-    text = "Агент"
+    text = game.translate_string("mapspot_agent")
     level.map_add_object_spot_ser(sobj_id, "green_location", text)
 end
 
@@ -7120,7 +7120,7 @@ function spawn_aes_last_agent2()
     local sobj = alife():create("aes_last_agent", vector():set(307.96, -2.92, -116.61), 129375, 2354)
     sim:assign_story_id(sobj.id, story_ids.aes_last_agent)
     local sobj_id = sobj.id
-    text = "Агент"
+    text = game.translate_string("mapspot_agent")
     level.map_add_object_spot_ser(sobj_id, "green_location", text)
 end
 
@@ -7129,7 +7129,7 @@ function spawn_aes_last_agent3()
     local sobj = alife():create("aes_last_agent", vector():set(467.95, -2.92, -115.87), 206573, 2320)
     sim:assign_story_id(sobj.id, story_ids.aes_last_agent)
     local sobj_id = sobj.id
-    text = "Агент"
+    text = game.translate_string("mapspot_agent")
     level.map_add_object_spot_ser(sobj_id, "green_location", text)
 end
 
@@ -7138,7 +7138,7 @@ function spawn_aes_last_agent4()
     local sobj = alife():create("aes_last_agent", vector():set(671.36, -2.92, -116.11), 290399, 2316)
     sim:assign_story_id(sobj.id, story_ids.aes_last_agent)
     local sobj_id = sobj.id
-    text = "Агент"
+    text = game.translate_string("mapspot_agent")
     level.map_add_object_spot_ser(sobj_id, "green_location", text)
 end
 
@@ -7185,7 +7185,7 @@ function rad_crossbow_seek_effect()
     level.add_cam_effector("camera_effects\\drunk.anm", 999, false, "")
     if db.actor:dont_has_info("rad_seek") then
         db.actor:give_info_portion("rad_seek")
-        local acv_text = "Он попал в меня этой дрянью!"
+        local acv_text = game.translate_string("message_hit_by_this_stuff")
         local hud = get_hud():AddCustomStatic("main_task", true)
         hud:wnd():SetTextST(acv_text)
         hud.m_endTime = time_global() / 1000 + 10

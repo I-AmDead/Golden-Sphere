@@ -162,7 +162,7 @@ function zones()
         ZoneCS = hud:GetCustomStatic("gul_debug")
     end
 
-    ZoneCS:wnd():SetText("Актор в зоне:\\n")
+    ZoneCS:wnd():SetText(game.translate_string("ui_actor_zone_header"))
 
     for name, zone in pairs(db.zone_by_name) do
         if utils.npc_in_zone(db.actor, zone) then

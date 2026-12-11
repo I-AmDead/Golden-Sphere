@@ -5,7 +5,7 @@ function sms_timer()
 end
 
 function perehod_timer()
-    news_manager.send_tip(db.actor, "Жекан, это Абдуль. Совсем забыл тебе сказать, что обратная дорога на Свалку открыта. Скидываю тебе информацию по безопасной тропке в тех окрестностях. Не болей.", nil, nil, 10000)
+    news_manager.send_tip(db.actor, game.translate_string("tip_abdul_safe_route"), nil, nil, 10000)
 
     dsh.level_timeout(3200, function()
         perehod_na_svalku()
@@ -15,7 +15,7 @@ end
 function perehod_na_svalku()
     if not has_alife_info("perehod_svalka") then
         level_changer.create_level_changer(200015, vector():set(379.0145, 8.443, -448.843), 83903, 1289, vector():set(26.077, 0.418, 235.211), 199273, 359, vector():set(0.0, 0.0, 1.5), 0)
-        news_manager.send_tip(db.actor, "Инфа Абдуля: Переход с Бара на Свалку", nil, nil, 10000)
+        news_manager.send_tip(db.actor, game.translate_string("tip_abdul_route_note"), nil, nil, 10000)
         db.actor:give_info_portion("perehod_svalka")
     end
 end

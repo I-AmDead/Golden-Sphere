@@ -98,7 +98,7 @@ function begin_sleep2(desired_sleep_time)
 
     -- привет мир
     sm:call("on_sleep_finished", real_sleep_time)
-    dsh.exec_on_update(u3_utils.savegame, "Пробуждение" .. " - " .. game.translate_string(level.name()))
+    dsh.exec_on_update(u3_utils.savegame, game.translate_string("message_wake_up") .. " - " .. game.translate_string(level.name()))
 
     level.add_cam_effector("camera_effects\\prison_1.anm", 25, false, "")
     level.add_pp_effector("yantar_underground_psi.ppe", 2007, false)

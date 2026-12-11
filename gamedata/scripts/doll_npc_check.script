@@ -140,7 +140,7 @@ local say_hint_about_stalker = function(target)
         news_manager.send_tip(db.actor, hint, nil, "doll", 10000, nil)
         soundtrack.wonderdoll_target_is_npc()
     else
-        news_manager.send_tip(db.actor, "Ничего не чувствую...", nil, "doll", 10000, nil)
+        news_manager.send_tip(db.actor, game.translate_string("tip_feel_nothing"), nil, "doll", 10000, nil)
         soundtrack.wonderdoll_sucess_tip36()
     end
 end

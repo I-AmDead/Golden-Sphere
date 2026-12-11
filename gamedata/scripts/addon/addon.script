@@ -128,7 +128,7 @@ function arts_activation_interface_start()
             or has_alife_info("arts_powerup_glass")
             or has_alife_info("arts_powerup_neutral")
         then
-            local acv_text = "Я ещё не отошел от прошлого артефакта"
+            local acv_text = game.translate_string("message_still_recovering")
             local hud = get_hud():AddCustomStatic("main_task", true)
             hud:wnd():SetTextST(acv_text)
             hud.m_endTime = time_global() / 1000 + 10
@@ -272,7 +272,7 @@ function teleport_to_vis_obj()
                 level.add_pp_effector("teleport.ppe", 2009, false)
                 soundtrack.lift_up()
             elseif target:position():distance_to(db.actor:position()) > 50 then
-                local acv_text = "Слишком далеко"
+                local acv_text = game.translate_string("message_too_far")
                 local hud = get_hud():AddCustomStatic("main_task", true)
                 hud:wnd():SetTextST(acv_text)
                 hud.m_endTime = time_global() / 1000 + 10
@@ -887,8 +887,8 @@ end
 -- Патроны для самопала ---------------------------------------------------------------------------------------------------------------------
 
 function powder_used()
-    local news_text1 = "Заряды для самопала собраны"
-    local news_text2 = "Для изготовления зарядов нужны подшипники"
+    local news_text1 = game.translate_string("message_ammo_crafted")
+    local news_text2 = game.translate_string("message_bearings_needed")
     if db.actor:object("bearing") then
         addon_devices.samopal_ammo_preparing()
         db.actor:give_game_news(news_text1, "ui\\ui_iconsTotal", Frect():set(83, 470, 83, 47), 1000, 5000)
@@ -959,7 +959,7 @@ function use_unic_flyaga_empty()
 end
 
 function try_to_fill_empty_flyaga_in_puddle()
-    local notInPuddle = "Найдите водоем"
+    local notInPuddle = game.translate_string("message_find_water")
     local puddles = {
         "agr_puddle1",
         "agr_puddle2",
@@ -997,8 +997,8 @@ function try_to_fill_empty_flyaga_in_puddle()
 end
 
 function gidroperit_used()
-    local waterCleared = "Вода обеззаражена"
-    local dirtyWaterNotFound = "Нету грязной воды"
+    local waterCleared = game.translate_string("message_water_purified")
+    local dirtyWaterNotFound = game.translate_string("message_no_dirty_water")
     local dirtyFlyaga = db.actor:object("flyaga_bad")
     if dirtyFlyaga then
         ogse.remove_item(dirtyFlyaga)
@@ -1015,7 +1015,7 @@ end
 
 -- Спички: ----------------------------------------------
 function matches_use()
-    local news_text = "Вы не у костра"
+    local news_text = game.translate_string("message_not_at_campfire")
     if
         xr_conditions.actor_in_zone(nil, nil, { "camp_fire_0000" })
         or xr_conditions.actor_in_zone(nil, nil, { "camp_fire_0001" })
@@ -1053,7 +1053,7 @@ end
 
 -- Зажигалка: ---------------------------------------------------------------
 function lighter_use()
-    local news_text = "Вы не у костра"
+    local news_text = game.translate_string("message_not_at_campfire")
     if
         xr_conditions.actor_in_zone(nil, nil, { "camp_fire_0000" })
         or xr_conditions.actor_in_zone(nil, nil, { "camp_fire_0001" })
@@ -1090,8 +1090,8 @@ function lighter_use()
 end
 
 function bowler_use()
-    local news_text1 = "Нужен котелок"
-    local news_text2 = "Нужна вода"
+    local news_text1 = game.translate_string("message_cooking_pot_needed")
+    local news_text2 = game.translate_string("message_water_needed")
     if db.actor:object("bowler") and db.actor:object("flyaga_full") then
         addon_devices.bowler_intrface_start()
     elseif not db.actor:object("bowler") then
@@ -1105,12 +1105,12 @@ function teapot_use()
     if db.actor:object("flyaga_full") then
         addon_devices.use_teapot()
     else
-        db.actor:give_game_news("Нужна вода", "ui\\ui_iconsTotal", Frect():set(83, 470, 83, 47), 1000, 5000)
+        db.actor:give_game_news(game.translate_string("message_water_needed"), "ui\\ui_iconsTotal", Frect():set(83, 470, 83, 47), 1000, 5000)
     end
 end
 
 function mixture_bad_work_think()
-    local acv_text = "Лекарство не подействовало"
+    local acv_text = game.translate_string("message_medicine_failed")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10
@@ -1130,7 +1130,7 @@ end
 -------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 function remove_sigaret_without_fire()
-    local text = "Нечем прикуривать"
+    local text = game.translate_string("message_nothing_to_smoke")
     local sig = db.actor:active_item()
     if (sig and sig:section() == "sigarets") and not (db.actor:object("matches") and db.actor:object("lighter")) then
         ogse.remove_item(db.actor:object("sigarets"))
@@ -1226,7 +1226,7 @@ function armor_remkit_use()
 
     if item_s6 == nil or (item_s6 and item_s6:condition() == 1) or (item_s6 and item_s6:condition() <= 0.1) then
         addon.actor_disable_inventory()
-        local text = "Что чинить то собрался?"
+        local text = game.translate_string("message_what_are_you_fixing")
         db.actor:give_game_news(text, "ui\\ui_iconsTotal", Frect():set(83, 470, 83, 47), 1000, 5000)
     elseif item_s6 and item_s6:condition() < 1 then
         item_s6:set_condition(1)
@@ -1250,7 +1250,7 @@ function weapon_remkit_use()
 
     if (item_s1 == nil or item_s1:condition() == 1) and (item_s2 == nil or item_s2:condition() == 1) then
         addon.actor_disable_inventory()
-        local text = "Что чинить то собрался?"
+        local text = game.translate_string("message_what_are_you_fixing")
         db.actor:give_game_news(text, "ui\\ui_iconsTotal", Frect():set(83, 470, 83, 47), 1000, 5000)
     elseif item_s1 and item_s1:condition() < 1 and (item_s2 == nil or (item_s2 and item_s2:condition() == 1)) then
         item_s1:set_condition(1)
@@ -1297,7 +1297,7 @@ function sensor_outfit_regeneration()
         if outfit_condition < 0.7 then
             db.actor.power = -0.4
             outfit:set_condition(1)
-            news_manager.send_tip(db.actor, "Броня восстанавливается...", nil, nil, 1000)
+            news_manager.send_tip(db.actor, game.translate_string("tip_armor_repairing"), nil, nil, 1000)
         end
     end
 end
@@ -2304,7 +2304,7 @@ function af_licvidator_use()
 end
 
 function af_likvidator_empty_think()
-    local acv_text = "Сердце ликвидатора разряжено"
+    local acv_text = game.translate_string("message_liquidator_core_depleted")
     local hud = get_hud():AddCustomStatic("main_task", true)
     hud:wnd():SetTextST(acv_text)
     hud.m_endTime = time_global() / 1000 + 10

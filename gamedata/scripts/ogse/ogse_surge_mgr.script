@@ -661,7 +661,7 @@ function surge_final()
     end
     dsh_cop_weather.get_weather_mgr():prepare_new_surge() -- тут вставляем перезапуск выброса в погодном менеджере
     --
-    dsh.timeout(10000, news_manager.autosave, "Выброс. " .. game.translate_string(level.name()))
+    dsh.timeout(10000, news_manager.autosave, game.translate_string("message_emission") .. game.translate_string(level.name()))
     set_pda_params(vector():set(0, 0, 0))
 end
 

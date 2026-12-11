@@ -118,7 +118,7 @@ function motivator_binder:net_spawn(sobject)
     if xr_companion.is_companion(self.object:id()) then
         if db.actor then
             db.actor:give_game_news(
-                "Обнаружен сигнал КПК вашего напарника. " .. npc:character_name() .. " находится поблизости!",
+                game.translate_string("message_companion_pda_signal") .. npc:character_name() .. game.translate_string("message_nearby"),
                 "ui\\ui_iconsTotal",
                 Frect():set(0, 235, 83, 47),
                 0,

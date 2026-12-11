@@ -417,10 +417,10 @@ function companion_death(npc)
         ogse.save_variable("dead_fr", dead_friends)
 
         if dead_friends < 4 then
-            db.actor:give_game_news("Ваш напарник " .. npc:character_name() .. " погиб!", "ui\\ui_iconsTotal", Frect():set(0, 235, 83, 47), 0, 15000)
+            db.actor:give_game_news(game.translate_string("message_your_companion") .. npc:character_name() .. game.translate_string("message_died"), "ui\\ui_iconsTotal", Frect():set(0, 235, 83, 47), 0, 15000)
         else
             db.actor:give_game_news(
-                "Ваш напарник " .. npc:character_name() .. " погиб в очередной раз! Вы приобрели дурную славу среди сталкеров!",
+                game.translate_string("message_your_companion") .. npc:character_name() .. game.translate_string("message_companion_bad_reputation"),
                 "ui\\ui_iconsTotal",
                 Frect():set(0, 235, 83, 47),
                 0,
@@ -970,7 +970,7 @@ function action_companion_activity:execute()
 
     --  Проверка на враждебность
     if self.object:relation(db.actor) == game_object.enemy then
-        db.actor:give_game_news(self.object:character_name() .. " стал вашим врагом!", "ui\\ui_iconsTotal", Frect():set(0, 235, 83, 47), 0, 15000)
+        db.actor:give_game_news(self.object:character_name() .. game.translate_string("message_became_your_enemy"), "ui\\ui_iconsTotal", Frect():set(0, 235, 83, 47), 0, 15000)
         db.storage[self.object:id()].companion.enabled = false
         number_of_companions = number_of_companions - 1
         save_var_companion(self.object:id(), "is_companion", 0)
