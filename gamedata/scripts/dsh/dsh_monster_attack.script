@@ -139,14 +139,7 @@ function on_monster_spawn(obj, binder)
                 ["queued"] = true,
                 ["__unsubscribe_on_death"] = true,
             })
-        elseif
-            string.find(obj:section(), "^esc_glowworm")
-            or string.find(obj:section(), "^garb_glowworm")
-            or string.find(obj:section(), "^agr_glowworm")
-            or string.find(obj:section(), "^dar_glowworm")
-            or string.find(obj:section(), "^bar_glowworm")
-            or string.find(obj:section(), "^mil_glowworm")
-        then
+        elseif string.find(obj:section(), "glowworm") then
             table.insert(subscribed, {
                 ["signal"] = s_name,
                 ["fun"] = this.glowworm_effect,
@@ -154,23 +147,7 @@ function on_monster_spawn(obj, binder)
                 ["__unsubscribe_on_death"] = true,
             })
         end
-        if
-            string.find(obj:section(), "^m_rat_e")
-            or string.find(obj:section(), "^rat_weak")
-            or string.find(obj:section(), "^rat_normal")
-            or string.find(obj:section(), "^rat_strong")
-            or string.find(obj:section(), "^rat_plague")
-            or string.find(obj:section(), "^dar_factory_rat1")
-            or string.find(obj:section(), "^dar_factory_rat2")
-            or string.find(obj:section(), "^dar_factory_rat3")
-            or string.find(obj:section(), "^dar_factory_rat4")
-            or string.find(obj:section(), "^esc_willage_rat")
-            or string.find(obj:section(), "^esc_atp_rat1")
-            or string.find(obj:section(), "^esc_atp_rat2")
-            or string.find(obj:section(), "^garb_hangaryard_rat")
-            or string.find(obj:section(), "^agr_nii_rat1")
-            or string.find(obj:section(), "^x18_food_rat")
-        then
+        if string.find(obj:section(), "rat") then
             table.insert(subscribed, {
                 ["signal"] = s_name,
                 ["fun"] = this.rat_search,
@@ -223,22 +200,7 @@ function on_monster_spawn(obj, binder)
                 })
             end
         elseif obj:clsid() == clsid.zombie_s then
-            if
-                (
-                    obj:section() == "bar_zombie1"
-                    or obj:section() == "bar_zombie2"
-                    or obj:section() == "bar_zombie3"
-                    or obj:section() == "bar_zombie4"
-                    or obj:section() == "bar_zombie5"
-                    or obj:section() == "bar_zombie6"
-                    or obj:section() == "bar_zombie7"
-                    or obj:section() == "bar_zombie8"
-                    or obj:section() == "bar_zombie9"
-                    or obj:section() == "bar_zombie10"
-                    or obj:section() == "bar_zombie11"
-                    or obj:section() == "bar_zombie12"
-                ) and db.actor:dont_has_info("bar_virus_off")
-            then
+            if string.find(obj:section(), "bar_zombie") and db.actor:dont_has_info("bar_virus_off") then
                 table.insert(subscribed, {
                     ["signal"] = s_name,
                     ["fun"] = this.zombie_plague_attack,

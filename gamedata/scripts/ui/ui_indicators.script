@@ -10,112 +10,64 @@ function attach(sm)
     sm:subscribe({ signal = "on_update", fun = this.ShowIndicators })
 end
 
+local function low_value_level(value)
+    if value < 0.3 then return 4 end
+    if value < 0.5 then return 3 end
+    if value < 0.7 then return 2 end
+    if value < 0.9 then return 1 end
+    return 0
+end
+
+local function high_value_level(value)
+    if value > 0.75 then return 4 end
+    if value > 0.5 then return 3 end
+    if value > 0.25 then return 2 end
+    if value < 0.0 then return 1 end
+    return 0
+end
+
+local function condition_level(item)
+    if not item then return 0 end
+
+    local condition = item:condition()
+    if condition < 0.3 then return 4 end
+    if condition < 0.5 then return 3 end
+    if condition < 0.7 then return 2 end
+    if condition < 0.9 then return 1 end
+    return 0
+end
+
 -- Радиация
 function radiation_level()
-    if db.actor.radiation > 0 and db.actor.radiation < 0.25 then
-        return 1
-    end
-    if db.actor.radiation > 0.25 and db.actor.radiation < 0.50 then
-        return 2
-    end
-    if db.actor.radiation > 0.50 and db.actor.radiation < 0.75 then
-        return 3
-    end
-    if db.actor.radiation > 0.75 then
-        return 4
-    end
-    return 0
+    return high_value_level(db.actor.radiation)
 end
 
 -- Кровотечения
 function bleeding_level()
-    if db.actor:get_bleeding() > 0.01 and db.actor:get_bleeding() < 0.25 then
-        return 1
-    end
-    if db.actor:get_bleeding() > 0.25 and db.actor:get_bleeding() < 0.5 then
-        return 2
-    end
-    if db.actor:get_bleeding() > 0.5 and db.actor:get_bleeding() < 0.75 then
-        return 3
-    end
-    if db.actor:get_bleeding() > 0.75 then
-        return 4
-    end
-    return 0
+    return high_value_level(db.actor:get_bleeding())
 end
 
 -- Голод
 function hunger_level()
-    if db.actor.satiety < 0.9 and db.actor.satiety >= 0.7 then
-        return 1
-    end
-    if db.actor.satiety < 0.7 and db.actor.satiety >= 0.5 then
-        return 2
-    end
-    if db.actor.satiety < 0.5 and db.actor.satiety >= 0.3 then
-        return 3
-    end
-    if db.actor.satiety < 0.3 then
-        return 4
-    end
-    return 0
+    return low_value_level(db.actor.satiety)
 end
 
 -- Жажда
 function thirst_level()
-    if db.actor.thirst < 0.9 and db.actor.thirst >= 0.7 then
-        return 1
-    end
-    if db.actor.thirst < 0.7 and db.actor.thirst >= 0.5 then
-        return 2
-    end
-    if db.actor.thirst < 0.5 and db.actor.thirst >= 0.3 then
-        return 3
-    end
-    if db.actor.thirst < 0.3 then
-        return 4
-    end
-    return 0
+    return low_value_level(db.actor.thirst)
 end
 
 -- Оружие
 function wpn_level()
-    local wpn = db.actor:active_item()
-    if isWeapon(wpn) then
-        if wpn:condition() < 0.9 and wpn:condition() >= 0.7 then
-            return 1
-        end
-        if wpn:condition() < 0.7 and wpn:condition() >= 0.5 then
-            return 2
-        end
-        if wpn:condition() < 0.5 and wpn:condition() >= 0.3 then
-            return 3
-        end
-        if wpn:condition() < 0.3 then
-            return 4
-        end
+    if isWeapon(db.actor:active_item()) then
+        return condition_level(db.actor:active_item())
     end
     return 0
 end
 
 -- Броня
 function outfit_level()
-    local outfit = db.actor:item_in_slot(6)
-    if outfit then
-        if outfit:condition() < 0.8 and outfit:condition() >= 0.6 then
-            return 1
-        end
-        if outfit:condition() < 0.6 and outfit:condition() >= 0.4 then
-            return 2
-        end
-        if outfit:condition() < 0.4 and outfit:condition() >= 0.2 then
-            return 3
-        end
-        if outfit:condition() < 0.2 then
-            return 4
-        end
-    end
-    return 0
+    return condition_level(db.actor:item_in_slot(6))
 end
 
 -- Перевес
@@ -139,13 +91,29 @@ function overweight_level()
     return 0
 end
 
-local curr_radiation_level = 0
-local curr_bleeding_level = 0
-local curr_hunger_level = 0
-local curr_thirst_level = 0
-local curr_wpn_level = 0
-local curr_outfit_level = 0
-local curr_overweight_level = 0
+local indicator_levels = {
+    radiation = 0,
+    bleeding = 0,
+    hunger = 0,
+    thirst = 0,
+    weapon = 0,
+    outfit = 0,
+    overweight = 0,
+}
+
+local function update_indicator(hud, key, static_name, new_level)
+    local old_level = indicator_levels[key]
+    if old_level == new_level then return end
+
+    if old_level > 0 then
+        hud:RemoveCustomStatic(static_name .. old_level)
+    end
+
+    indicator_levels[key] = new_level
+    if new_level > 0 then
+        hud:AddCustomStatic(static_name .. new_level, true)
+    end
+end
 
 -- Вывод индикаторов опасности
 function ShowIndicators()
@@ -155,66 +123,11 @@ function ShowIndicators()
 
     local hud = get_hud()
 
-    local new_bleeding_level = bleeding_level()
-    if curr_bleeding_level ~= new_bleeding_level then
-        hud:RemoveCustomStatic("indik_blood" .. curr_bleeding_level)
-        curr_bleeding_level = new_bleeding_level
-        if curr_bleeding_level > 0 then
-            hud:AddCustomStatic("indik_blood" .. curr_bleeding_level, true)
-        end
-    end
-
-    local new_hunger_level = hunger_level()
-    if curr_hunger_level ~= new_hunger_level then
-        hud:RemoveCustomStatic("hud_hunger" .. curr_hunger_level)
-        curr_hunger_level = new_hunger_level
-        if curr_hunger_level > 0 then
-            hud:AddCustomStatic("hud_hunger" .. curr_hunger_level, true)
-        end
-    end
-
-    local new_thirst_level = thirst_level()
-    if curr_thirst_level ~= new_thirst_level then
-        hud:RemoveCustomStatic("hud_thirst" .. curr_thirst_level)
-        curr_thirst_level = new_thirst_level
-        if curr_thirst_level > 0 then
-            hud:AddCustomStatic("hud_thirst" .. curr_thirst_level, true)
-        end
-    end
-
-    local new_radiation_level = radiation_level()
-    if curr_radiation_level ~= new_radiation_level then
-        hud:RemoveCustomStatic("hud_rad" .. curr_radiation_level)
-        curr_radiation_level = new_radiation_level
-        if curr_radiation_level > 0 then
-            hud:AddCustomStatic("hud_rad" .. curr_radiation_level, true)
-        end
-    end
-
-    local new_wpn_level = wpn_level()
-    if curr_wpn_level ~= new_wpn_level then
-        hud:RemoveCustomStatic("indik_wpn" .. curr_wpn_level)
-        curr_wpn_level = new_wpn_level
-        if curr_wpn_level > 0 then
-            hud:AddCustomStatic("indik_wpn" .. curr_wpn_level, true)
-        end
-    end
-
-    local new_outfit_level = outfit_level()
-    if curr_outfit_level ~= new_outfit_level then
-        hud:RemoveCustomStatic("outfit_broken" .. curr_outfit_level)
-        curr_outfit_level = new_outfit_level
-        if curr_outfit_level > 0 then
-            hud:AddCustomStatic("outfit_broken" .. curr_outfit_level, true)
-        end
-    end
-
-    local new_overweight_level = overweight_level()
-    if curr_overweight_level ~= new_overweight_level then
-        hud:RemoveCustomStatic("indik_over" .. curr_overweight_level)
-        curr_overweight_level = new_overweight_level
-        if curr_overweight_level > 0 then
-            hud:AddCustomStatic("indik_over" .. curr_overweight_level, true)
-        end
-    end
+    update_indicator(hud, "bleeding", "indik_blood", bleeding_level())
+    update_indicator(hud, "hunger", "hud_hunger", hunger_level())
+    update_indicator(hud, "thirst", "hud_thirst", thirst_level())
+    update_indicator(hud, "radiation", "hud_rad", radiation_level())
+    update_indicator(hud, "weapon", "indik_wpn", wpn_level())
+    update_indicator(hud, "outfit", "outfit_broken", outfit_level())
+    update_indicator(hud, "overweight", "indik_over", overweight_level())
 end

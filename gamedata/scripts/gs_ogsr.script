@@ -3,6 +3,19 @@ function attach(sm)
     sm:subscribe({ signal = "on_update", fun = this.on_update })
     sm:subscribe({ signal = "on_key_down", fun = this.quicksave })
     sm:subscribe({ signal = "on_key_down", fun = this.quickload })
+    sm:subscribe({ signal = "on_first_update", fun = this.fix_keypress_on_start })
+end
+
+function fix_keypress_on_start()
+    if not get_con_bool("keypress_on_start") then
+        return
+    end
+
+    if db.actor:dont_has_info("story_task2") then
+        cmd("keypress_on_start off")
+    else
+        cmd("keypress_on_start on")
+    end
 end
 
 function quicksave(key, bind)
@@ -20,7 +33,7 @@ function quicksave(key, bind)
         local next_save = string.format("%s_quicksave_%u", user_name(), cnt)
         cmd("save", next_save)
 
-        local karma = starvation.get_karma()
+        local karma = starvation.get_stat("karma")
         if karma < 0.4 then
             soundtrack.save_game_replics1()
         else
@@ -142,7 +155,7 @@ function on_hit(obj, amount, local_direction, who, bone_index)
                 h.bone = "bip01_spine" --	должна учитываться защита комбеза
                 h.direction = vector():set(0, 0, 0)
                 db.actor:hit(h)
-                starvation.add_head(-(amount * 0.4))
+                starvation.add_stat("head", -(amount * 0.4))
             elseif db.actor.psy_health < 0.45 then
                 if db.actor:dont_has_info("actor_psy_death") then
                     db.actor:give_info_portion("actor_psy_death")
@@ -161,7 +174,7 @@ function on_hit(obj, amount, local_direction, who, bone_index)
             h.direction = vector():set(0, 0, 0)
             db.actor:hit(h)
             addon.laser_hit_effect()
-            starvation.add_head(-(amount * 0.4))
+            starvation.add_stat("head", -(amount * 0.4))
         end
 
         -- Огнестрел общий(по методу исключения) ----------------------------
@@ -181,7 +194,7 @@ function on_hit(obj, amount, local_direction, who, bone_index)
             h.direction = db.actor:position():sub(who:position())
             h.bone = "bip01_spine" -- должна учитываться защита комбеза
             db.actor:hit(h)
-            starvation.add_head(-(amount * 0.4))
+            starvation.add_stat("head", -(amount * 0.4))
         end
 
         -- Экспериментальный костюм: --------------------------------------------------------------------
@@ -249,70 +262,33 @@ function on_hit(obj, amount, local_direction, who, bone_index)
         if IsAnomaly(who) then
             local zone_id = class_id or get_clsid(who)
             if zone_id == clsid.zone_mbald_s then
-                if amount < p then
-                    starvation.add_right_leg(-(amount * 0.4))
-                    starvation.add_left_leg(-(amount * 0.4))
-                elseif amount > p then
-                    starvation.add_right_leg(-(amount * 0.4))
-                    starvation.add_left_leg(-(amount * 0.4))
-                end
+                starvation.add_stat("right_leg", -(amount * 0.4))
+                starvation.add_stat("left_leg", -(amount * 0.4))
             end
             -- Жарка, Мясорубка и Карусель(ноги, грудь):
             if zone_id == clsid.zone_mincer_s then
-                if amount < p then
-                    rnd = math.random(1, 2)
-                    if rnd == 1 then
-                        starvation.add_right_leg(-(amount * 0.4))
-                        starvation.add_left_leg(-(amount * 0.4))
-                    end
-                    if rnd == 2 then
-                        starvation.add_tors(-(amount * 0.4))
-                    end
-                elseif amount > p then
-                    rnd = math.random(1, 2)
-                    if rnd == 1 then
-                        starvation.add_right_leg(-(amount * 0.4))
-                        starvation.add_left_leg(-(amount * 0.4))
-                    end
-                    if rnd == 2 then
-                        starvation.add_tors(-(amount * 0.4))
-                    end
+                rnd = math.random(1, 2)
+                if rnd == 1 then
+                    starvation.add_stat("right_leg", -(amount * 0.4))
+                    starvation.add_stat("left_leg", -(amount * 0.4))
+                else
+                    starvation.add_stat("tors", -(amount * 0.4))
                 end
             end
             -- Бродяга Дик, Полынь-звезда, Рой(грудь, живот):
             if zone_id == clsid.zone_torrid_s then
-                if amount < p then
-                    starvation.add_tors(-(amount * 0.4))
-                elseif amount > p then
-                    starvation.add_tors(-(amount * 0.4))
-                end
+                starvation.add_stat("tors", -(amount * 0.4))
             end
             -- Амёба, Лиана, Ржавые волосы(грудь, голова, руки):
             if zone_id == clsid.zone_ameba_s or zone_id == clsid.zone_bfuzz_s then
-                if amount < p then
-                    rnd = math.random(1, 3)
-                    if rnd == 1 then
-                        starvation.add_head(-(amount * 0.4))
-                    end
-                    if rnd == 2 then
-                        starvation.add_tors(-(amount * 0.4))
-                    end
-                    if rnd == 3 then
-                        starvation.add_right_hand(-(amount * 0.4))
-                        starvation.add_left_hand(-(amount * 0.4))
-                    end
-                elseif amount > p then
-                    rnd = math.random(1, 3)
-                    if rnd == 1 then
-                        starvation.add_head(-(amount * 0.4))
-                    end
-                    if rnd == 2 then
-                        starvation.add_tors(-(amount * 0.4))
-                    end
-                    if rnd == 3 then
-                        starvation.add_right_hand(-(amount * 0.4))
-                        starvation.add_left_hand(-(amount * 0.4))
-                    end
+                rnd = math.random(1, 3)
+                if rnd == 1 then
+                    starvation.add_stat("head", -(amount * 0.4))
+                elseif rnd == 2 then
+                    starvation.add_stat("tors", -(amount * 0.4))
+                else
+                    starvation.add_stat("right_hand", -(amount * 0.4))
+                    starvation.add_stat("left_hand", -(amount * 0.4))
                 end
             end
         end
@@ -320,173 +296,110 @@ function on_hit(obj, amount, local_direction, who, bone_index)
         -- Слепыши, крысы, тушканы(ноги):
         if IsMonster(who) then
             local mob_id = class_id or get_clsid(who)
-            if mob_id == clsid.dog_s or mob_id == clsid.tushkano_s then
-                starvation.add_right_leg(-(amount * 0.4))
-                starvation.add_left_leg(-(amount * 0.4))
-            end
-            if mob_id == clsid.rat_s then
-                starvation.add_right_leg(-(amount * 0.4))
-                starvation.add_left_leg(-(amount * 0.4))
-                if inventory.on_belt("af_rat") then
+            if mob_id == clsid.dog_s or mob_id == clsid.tushkano_s or mob_id == clsid.rat_s then
+                starvation.add_stat("right_leg", -(amount * 0.4))
+                starvation.add_stat("left_leg", -(amount * 0.4))
+
+                if mob_id == clsid.rat_s and inventory.on_belt("af_rat") then
                     addon_2.small_add_karma()
                 end
             end
             -- Псевдопсы, снорки, коты(ноги, живот):
             if mob_id == clsid.pseudodog_s or mob_id == clsid.psy_dog_s or mob_id == clsid.snork_s or mob_id == clsid.cat_s then
-                if amount < p then
-                    rnd = math.random(1, 2)
-                    if rnd == 1 then
-                        starvation.add_right_leg(-(amount * 0.4))
-                        starvation.add_left_leg(-(amount * 0.4))
-                    end
-                    if rnd == 2 then
-                        starvation.add_tors(-(amount * 0.4))
-                    end
-                elseif amount > p then
-                    rnd = math.random(1, 2)
-                    if rnd == 1 then
-                        starvation.add_right_leg(-(amount * 0.4))
-                        starvation.add_left_leg(-(amount * 0.4))
-                    end
-                    if rnd == 2 then
-                        starvation.add_tors(-(amount * 0.4))
-                    end
+                rnd = math.random(1, 2)
+                if rnd == 1 then
+                    starvation.add_stat("right_leg", -(amount * 0.4))
+                    starvation.add_stat("left_leg", -(amount * 0.4))
+                else
+                    starvation.add_stat("tors", -(amount * 0.4))
                 end
             end
             -- Кабаны, плоти, бюреры(грудь, живот):
-            if mob_id == clsid.boar_s or mob_id == clsid.flesh_s then
-                if amount < p then
-                    starvation.add_tors(-(amount * 0.4))
-                elseif amount > p then
-                    starvation.add_tors(-(amount * 0.4))
-                end
+            if mob_id == clsid.boar_s or mob_id == clsid.flesh_s or mob_id == clsid.burer_s then
+                starvation.add_stat("tors", -(amount * 0.4))
             end
             -- Зомби, изломы, кровососы(голова, грудь, руки):
             if mob_id == clsid.zombie_s or mob_id == clsid.fracture_s or mob_id == clsid.bloodsucker_s then
-                if amount < p then
-                    rnd = math.random(1, 3)
-                    if rnd == 1 then
-                        starvation.add_head(-(amount * 0.4))
-                    end
-                    if rnd == 2 then
-                        starvation.add_tors(-(amount * 0.4))
-                    end
-                    if rnd == 3 then
-                        starvation.add_left_hand(-(amount * 0.4))
-                        starvation.add_right_hand(-(amount * 0.4))
-                    end
-                elseif amount > p then
-                    rnd = math.random(1, 3)
-                    if rnd == 1 then
-                        starvation.add_head(-(amount * 0.4))
-                    end
-                    if rnd == 2 then
-                        starvation.add_tors(-(amount * 0.4))
-                    end
-                    if rnd == 3 then
-                        starvation.add_left_hand(-(amount * 0.4))
-                        starvation.add_right_hand(-(amount * 0.4))
-                    end
+                rnd = math.random(1, 3)
+                if rnd == 1 then
+                    starvation.add_stat("head", -(amount * 0.4))
+                elseif rnd == 2 then
+                    starvation.add_stat("tors", -(amount * 0.4))
+                else
+                    starvation.add_stat("left_hand", -(amount * 0.4))
+                    starvation.add_stat("right_hand", -(amount * 0.4))
                 end
             end
             -- Псевдогиганты(грудь, ноги):
             if mob_id == clsid.gigant_s then
-                if amount < p then
-                    rnd = math.random(1, 2)
-                    if rnd == 1 then
-                        starvation.add_right_leg(-(amount * 0.4))
-                        starvation.add_left_leg(-(amount * 0.4))
-                    end
-                    if rnd == 2 then
-                        starvation.add_tors(-(amount * 0.4))
-                    end
-                elseif amount > p then
-                    rnd = math.random(1, 2)
-                    if rnd == 1 then
-                        starvation.add_right_leg(-(amount * 0.4))
-                        starvation.add_left_leg(-(amount * 0.4))
-                    end
-                    if rnd == 2 then
-                        starvation.add_tors(-(amount * 0.4))
-                    end
+                rnd = math.random(1, 2)
+                if rnd == 1 then
+                    starvation.add_stat("right_leg", -(amount * 0.4))
+                    starvation.add_stat("left_leg", -(amount * 0.4))
+                else
+                    starvation.add_stat("tors", -(amount * 0.4))
                 end
             end
             -- Химеры(грудь, руки):
             if mob_id == clsid.chimera_s then
-                if amount < p then
-                    rnd = math.random(1, 2)
-                    if rnd == 1 then
-                        starvation.add_left_hand(-(amount * 0.4))
-                        starvation.add_right_hand(-(amount * 0.4))
-                    end
-                    if rnd == 2 then
-                        starvation.add_tors(-(amount * 0.4))
-                    end
-                elseif amount > p then
-                    rnd = math.random(1, 2)
-                    if rnd == 1 then
-                        starvation.add_left_hand(-(amount * 0.4))
-                        starvation.add_right_hand(-(amount * 0.4))
-                    end
-                    if rnd == 2 then
-                        starvation.add_tors(-(amount * 0.4))
-                    end
+                rnd = math.random(1, 2)
+                if rnd == 1 then
+                    starvation.add_stat("right_hand", -(amount * 0.4))
+                    starvation.add_stat("left_hand", -(amount * 0.4))
+                else
+                    starvation.add_stat("tors", -(amount * 0.4))
                 end
             end
             -- Контролёр(голова):
             if mob_id == clsid.controller_s then
-                if amount < p then
-                    starvation.add_head(-(amount * 0.4))
-                elseif amount > p then
-                    starvation.add_head(-(amount * 0.4))
-                end
+                starvation.add_stat("head", -(amount * 0.4))
             end
         end
 
         if amount > 0.2 and bone_index and bone_index > 0 then
             local str = " "
-            if bone_index < 5 and xr_conditions.actor_wears_legs_resist() ~= true then
-                str = " попадание в левую ногу "
-                starvation.add_left_leg(-(amount * 0.2))
-                level.add_cam_effector("camera_effects\\hit_back_left.anm", 100, false, "")
-            elseif (bone_index >= 5 and bone_index < 9) and xr_conditions.actor_wears_legs_resist() ~= true then
-                str = " попадание в правую ногу "
-                starvation.add_right_leg(-(amount * 0.2))
-                level.add_cam_effector("camera_effects\\hit_back_right.anm", 100, false, "")
-            elseif (bone_index >= 9 and bone_index < 11) and xr_conditions.actor_wears_torso_resist() ~= true then
-                str = " попадание в туловище "
-                starvation.add_tors(-(amount * 0.2))
-                level.add_cam_effector("camera_effects\\hit_front.anm", 100, false, "")
-            elseif (bone_index >= 11 and bone_index < 18) and xr_conditions.actor_wears_head_resist() ~= true then
-                str = " попадание в голову "
-                starvation.add_head(-(amount * 0.2))
-                level.add_cam_effector("camera_effects\\head_shot.anm", 100, false, "")
-            else
-                starvation.add_right_leg(-(amount * 0.2))
-                level.add_cam_effector("camera_effects\\hit_front.anm", 100, false, "")
-            end
-        elseif (bone_index >= 18 and bone_index < 31) and xr_conditions.actor_wears_arms_resist() ~= true then
-            str = " попадание в левую руку "
-            starvation.add_left_hand(-(amount * 0.2))
-            level.add_cam_effector("camera_effects\\hit_front_left.anm", 100, false, "")
-        elseif (bone_index >= 31 and bone_index < 40) and xr_conditions.actor_wears_arms_resist() ~= true then
-            str = " попадание в правую руку "
-            starvation.add_right_leg(-(amount * 0.2))
-            level.add_cam_effector("camera_effects\\hit_front_right.anm", 100, false, "")
+            local stat, resist, anim
 
-            if (bone_index >= 34) and (bone_index <= 38) then
-                -- по кисти или пальцам
-                r = math.random() * 100
-                need_drop = (r < 70)
+            if bone_index < 5 then
+                str = " попадание в левую ногу "
+                stat = "left_leg"
+                resist = xr_conditions.actor_wears_legs_resist
+                anim = "camera_effects\\hit_back_left.anm"
+            elseif bone_index < 9 then
+                str = " попадание в правую ногу "
+                stat = "right_leg"
+                resist = xr_conditions.actor_wears_legs_resist
+                anim = "camera_effects\\hit_back_right.anm"
+            elseif bone_index < 11 then
+                str = " попадание в туловище "
+                stat = "tors"
+                resist = xr_conditions.actor_wears_torso_resist
+                anim = "camera_effects\\hit_front.anm"
+            elseif bone_index < 18 then
+                str = " попадание в голову "
+                stat = "head"
+                resist = xr_conditions.actor_wears_head_resist
+                anim = "camera_effects\\head_shot.anm"
+            elseif bone_index < 31 then
+                str = " попадание в левую руку "
+                stat = "left_hand"
+                resist = xr_conditions.actor_wears_arms_resist
+                anim = "camera_effects\\hit_front_left.anm"
+            elseif bone_index < 40 then
+                str = " попадание в правую руку "
+                stat = "right_hand"
+                resist = xr_conditions.actor_wears_arms_resist
+                anim = "camera_effects\\hit_front_right.anm"
             end
-            local active_item = db.actor:active_item()
-            if active_item and active_item:section() ~= "bolt" and not active_item:is_knife() then
-                db.actor:drop_item(active_item)
+
+            if stat and resist() ~= true then
+                starvation.add_stat(stat, -(amount * 0.2))
+                level.add_cam_effector(anim, 100, false, "")
             end
         end
     end
 end
-
+        
 function sprint_blocked_true()
     get_actor_obj().condition.cant_spint_power_begin = 1
     get_actor_obj().condition.cant_spint_power_end = 1
@@ -546,80 +459,24 @@ function on_update()
         return
     end
 
-    local head = starvation.get_head()
-    local left_hand = starvation.get_left_hand()
-    local right_hand = starvation.get_right_hand()
-    local tors = starvation.get_tors()
-    local left_leg = starvation.get_left_leg()
-    local right_leg = starvation.get_right_leg()
+    local head = starvation.get_stat("head")
+    local tors = starvation.get_stat("tors")
+    local left_leg = starvation.get_stat("left_leg")
+    local right_leg = starvation.get_stat("right_leg")
 
-    if head > 1 then
-        starvation.set_head(1)
-    elseif head <= 1 and head > 0.75 then
-    elseif head <= 0.75 and head > 0.5 then
-    elseif head <= 0.5 and head > 0.3 then
-    elseif head < 0.3 then
+    if head < 0.3 or tors < 0.3 then
         db.actor:kill(db.actor)
     end
 
-    if left_hand > 1 then
-        starvation.set_left_hand(1)
-    elseif left_hand <= 0.75 and left_hand > 0.5 then
-    elseif left_hand <= 0.5 and left_hand > 0.3 then
-    elseif left_hand < 0.3 then
+    if left_leg < 0.3 or right_leg < 0.3 then
+        sprint_blocked_true()
+    else
+        sprint_blocked_false()
     end
 
-    if right_hand > 1 then
-        starvation.set_right_hand(1)
-    elseif right_hand <= 0.75 and right_hand > 0.5 then
-    elseif right_hand <= 0.5 and right_hand > 0.3 then
-    elseif right_hand < 0.3 then
-    end
-
-    if tors > 1 then
-        starvation.set_tors(1)
-    elseif tors <= 1 and tors > 0.75 then
-    elseif tors <= 0.75 and tors > 0.5 then
-    elseif tors <= 0.5 and tors > 0.3 then
-    elseif tors < 0.3 then
-        db.actor:kill(db.actor)
-    end
-
-    if left_leg > 1 then
-        starvation.set_left_leg(1)
-    elseif left_leg <= 1 and left_leg > 0.75 then
-        sprint_blocked_false()
-    elseif left_leg <= 0.75 and left_leg > 0.5 then
-        sprint_blocked_false()
-    elseif left_leg <= 0.5 and left_leg > 0.3 then
-        sprint_blocked_false()
-    elseif left_leg < 0.3 then
-        sprint_blocked_true()
-    end
-
-    if right_leg > 1 then
-        starvation.set_right_leg(1)
-    elseif right_leg <= 1 and right_leg > 0.75 then
-        sprint_blocked_false()
-    elseif right_leg <= 0.75 and right_leg > 0.5 then
-        sprint_blocked_false()
-    elseif right_leg <= 0.5 and right_leg > 0.3 then
-        sprint_blocked_false()
-    elseif right_leg < 0.3 then
-        sprint_blocked_true()
-    end
-
-    if (left_leg <= 1 and left_leg > 0.75) and (right_leg <= 1 and right_leg > 0.75) then
-        sprint_blocked_false()
-        walk_blocked_false()
-    elseif (left_leg <= 0.75 and left_leg > 0.5) and (right_leg <= 0.75 and right_leg > 0.5) then
-        sprint_blocked_true()
-        walk_blocked_false()
-    elseif (left_leg <= 0.5 and left_leg > 0.3) and (right_leg <= 0.5 and right_leg > 0.3) then
-        sprint_blocked_true()
-        walk_blocked_false()
-    elseif left_leg < 0.3 and right_leg < 0.3 then
-        sprint_blocked_true()
+    if left_leg < 0.3 and right_leg < 0.3 then
         walk_blocked_true()
+    else
+        walk_blocked_false()
     end
 end

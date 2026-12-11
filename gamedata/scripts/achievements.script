@@ -440,7 +440,7 @@ end
 -- Снайпер ----------------------------------------------------------------------------------------------------------------
 
 function check_sniper_condition()
-    local sniping = starvation.get_sniping()
+    local sniping = starvation.get_stat("sniping")
     if sniping == 1.0 and db.actor:dont_has_info("achievement6") then
         db.actor:give_info_portion("achievement6")
     end
@@ -458,7 +458,7 @@ end
 -- Дробью в щщи ----------------------------------------------------------------------------------------------------------------
 
 function check_buck_condition()
-    local buckshoot = starvation.get_buckshoot()
+    local buckshoot = starvation.get_stat("buckshoot")
     if buckshoot == 1.0 and db.actor:dont_has_info("achievement7") then
         db.actor:give_info_portion("achievement7")
     end
@@ -476,7 +476,6 @@ end
 
 -- Если прошли Недостройку ни разу не спалившись --------------------------------------------------------------------------------------
 function check_dar_build_guard_violence()
-    local karma = starvation.get_karma()
     if has_alife_info("dar_kristall_task") and db.actor:dont_has_info("dar_build_guard_violence") then
         db.actor:give_info_portion("achievement8")
     end

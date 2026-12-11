@@ -1,0 +1,66 @@
+function create_level(sid, position, lvid, gvid, dest_position, dest_lvid, dest_gvid, dest_dir_v, mode, shapes, spot_hint)
+    if type(position) == "table" then
+        position = vector():set(unpack(position))
+    end
+    local sobj = alife():create("level_changer", position, lvid, gvid)
+    ASSERT(sobj, "create_level_changer: failed to create level changer")
+
+    level_tasks.add_location_by_id(sobj.id, "level_changer", spot_hint)
+
+    local initial_packet = get_netpk(sobj, 1)
+    local table_lc = initial_packet:get()
+
+    if type(dest_position) == "table" then
+        dest_position = vector():set(unpack(dest_position))
+    end
+    if type(dest_dir_v) == "table" then
+        dest_dir_v = vector():set(unpack(dest_dir_v))
+    end
+
+    table_lc.dest_position = dest_position
+    table_lc.dest_level_vertex_id = dest_lvid
+    table_lc.dest_game_vertex_id = dest_gvid
+    table_lc.dest_direction = dest_dir_v
+    table_lc.dest_level_name = level_system_name_by_gvid(gvid)
+    table_lc.silent_mode = mode
+    table_lc.restrictor_type = 3
+
+    if shapes.shtype == 0 then
+        table_lc.shapes:addSphere(shapes.radius, vector():set(unpack(shapes.center)))
+    else
+        table_lc.shapes:addBox(
+            vector():set(unpack(shapes.v1)),
+            vector():set(unpack(shapes.v2)),
+            vector():set(unpack(shapes.v3)),
+            vector():set(unpack(shapes.offset))
+        )
+    end
+
+    initial_packet:set(table_lc)
+    alife():assign_story_id(sobj.id, sid)
+
+    return alife():object(sobj.id)
+end
+
+function create_level_changer(p_story_id, -- STORY_ID нового level_changer (понадобится нам позже)
+    p_position, -- вектор, координаты точки, в которой будет располагаться центр нового level_changer
+    p_lvertex_id, -- level_vertext_id  - идентифицируют уровень, на котором будет создан level_changer
+    p_gvertex_id, -- game_vertext_id   	
+    p_dest_lv, -- level_vertex_id   - идентифицируют уровень, на который level_changer будет перебрасывать игрока 
+    p_dest_gv, -- game_vertex_id
+    p_dest_pos, -- координаты точки, в которой на новом уровне окажется игрок
+    p_dest_dir, -- направление взгляда игрока
+    p_silent -- следует задать 1, чтобы подавить вопрос о смене уровня (автоматический переход)
+)
+    local sobj = create_level(p_story_id, p_position, p_lvertex_id, p_gvertex_id, p_dest_pos, p_dest_lv, p_dest_gv, p_dest_dir, p_silent, {shtype = 0, radius = radius and radius or 3.5, center = {0, 0, 0}})
+    return sobj
+end
+
+function create_level_changer_patrol(story_id, p_name_1, p_name_2, p_silent, radius, spot_hint, dest_direction)
+    local pt1 = patrol(p_name_1)
+    local pt2 = patrol(p_name_2)
+    local dir = dest_direction or vector():set(0, 0, 0)
+    local sobj = create_level(story_id, pt1:point(0), pt1:level_vertex_id(0), pt1:game_vertex_id(0), pt2:point(0), pt2:level_vertex_id(0), pt2:game_vertex_id(0), dir, p_silent, {shtype = 0, radius = radius and radius or 3.5, center = {0, 0, 0}}, spot_hint)
+    news_manager.send_tip(db.actor, game.translate_string("new_way"))
+    return sobj
+end

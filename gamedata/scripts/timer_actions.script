@@ -156,7 +156,7 @@ function turret2timer_action()
 end
 
 function narko_timer_action()
-    local addiction = starvation.get_addiction()
+    local addiction = starvation.get_stat("addiction")
     if has_alife_info("narko_addiction") and db.actor:alive() and addiction > 0.5 then
         level.add_cam_effector("camera_effects\\dis_consciousness.anm", 100, false, "")
         ogse_st_mgr.start_timer("narko_timer_action", 1000, "timer_actions.narko_timer_action")

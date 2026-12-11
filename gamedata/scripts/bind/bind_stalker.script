@@ -34,11 +34,6 @@ function actor_binder:net_spawn(data)
 
     level.enable_input()
 
-    actor_stats.add_to_ranking(self.object:id())
-
-
-    starvation.on_game_load()
-
     -- xr_companion
     local actor_comm = db.actor:character_community()
     for k, v in pairs(xr_companion.companions) do
@@ -335,13 +330,6 @@ function actor_binder:update(delta)
         update_was_never_called = false
     end
 
-    if db.actor:has_info("abdul_goto_roadbus") then
-        if db.actor:has_info("bar_abdul_rest_off") and db.actor:dont_has_info("perehod_svalka") and db.actor:dont_has_info("perehod_svalka1") then
-            db.actor:give_info_portion("perehod_svalka1")
-            myscript.start_timer()
-        end
-    end
-
     self.am:call("on_update", delta)
 end
 
@@ -443,6 +431,7 @@ function actor_binder:save(packet)
     ogse.save_var("game_difficulty", level.get_game_difficulty())
 
     xr_logic.pstor_save_all(self.object, packet)
+
     starvation.on_game_save()
 
     log3("~~Actor netpacket size %s", packet:w_tell())

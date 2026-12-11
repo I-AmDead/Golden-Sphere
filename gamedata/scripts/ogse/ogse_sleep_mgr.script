@@ -81,19 +81,19 @@ function begin_sleep2(desired_sleep_time)
 
     if inventory.on_belt("af_ball") then
         db.actor.health = 1.0
-        starvation.add_head(0.1 * real_sleep_time)
-        starvation.add_left_hand(0.1 * real_sleep_time)
-        starvation.add_right_hand(0.1 * real_sleep_time)
-        starvation.add_tors(0.1 * real_sleep_time)
-        starvation.add_left_leg(0.1 * real_sleep_time)
-        starvation.add_right_leg(0.1 * real_sleep_time)
+        starvation.add_stat("head", 0.1 * real_sleep_time)
+        starvation.add_stat("left_hand", 0.1 * real_sleep_time)
+        starvation.add_stat("right_hand", 0.1 * real_sleep_time)
+        starvation.add_stat("tors", 0.1 * real_sleep_time)
+        starvation.add_stat("left_leg", 0.1 * real_sleep_time)
+        starvation.add_stat("right_leg", 0.1 * real_sleep_time)
     else
-        starvation.add_head(0.05 * real_sleep_time)
-        starvation.add_left_hand(0.05 * real_sleep_time)
-        starvation.add_right_hand(0.05 * real_sleep_time)
-        starvation.add_tors(0.05 * real_sleep_time)
-        starvation.add_left_leg(0.05 * real_sleep_time)
-        starvation.add_right_leg(0.05 * real_sleep_time)
+        starvation.add_stat("head", 0.02 * real_sleep_time)
+        starvation.add_stat("left_hand", 0.02 * real_sleep_time)
+        starvation.add_stat("right_hand", 0.02 * real_sleep_time)
+        starvation.add_stat("tors", 0.02 * real_sleep_time)
+        starvation.add_stat("left_leg", 0.02 * real_sleep_time)
+        starvation.add_stat("right_leg", 0.02 * real_sleep_time)
     end
 
     -- привет мир

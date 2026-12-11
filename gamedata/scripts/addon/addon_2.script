@@ -127,16 +127,16 @@ function special_arts_effects()
 end
 
 function small_add_karma()
-    local karma = starvation.get_karma()
+    local karma = starvation.get_stat("karma")
     if karma < 0.96 then
-        starvation.add_karma(0.02)
+        starvation.add_stat("karma", 0.02)
     end
 end
 
 -- Накладываем постэффект, если критическая совесть: ---------------------------------------------
 
 function too_much_murders_effect()
-    local murder = starvation.get_murder()
+    local murder = starvation.get_stat("murder")
     if murder > 0.7 then
         level.add_pp_effector("radiation.ppe", 2111, false)
     end
@@ -176,9 +176,9 @@ function deadmask_target_effect()
             hit.power = 10.0
             hit.type = hit.burn
             target:hit(hit)
-            local karma = starvation.get_karma()
+            local karma = starvation.get_stat("karma")
             if karma > 0.3 then
-                starvation.add_karma(-0.3)
+                starvation.add_stat("karma", -0.3)
             end
             soundtrack.actor_deadmask2use_snd()
             db.actor:give_info_portion("deadmask_target")

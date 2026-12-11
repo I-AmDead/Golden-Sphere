@@ -1015,7 +1015,6 @@
 
     <info_portion id="story_task1">
         <task>story_task1</task>
-        <action>addon.set_start_karma</action>
     </info_portion>
 
     <info_portion id="story_task2">

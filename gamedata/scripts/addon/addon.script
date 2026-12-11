@@ -768,7 +768,7 @@ function heli_cargo_items_spawn()
 end
 
 function esc_heli_items_spawn()
-    local karma = starvation.get_karma()
+    local karma = starvation.get_stat("karma")
     if karma >= 0.5 then
         ogse.spawn_item_in_inv("specops_outfit")
         ogse.spawn_item_in_inv("wpn_akm")
@@ -900,7 +900,7 @@ end
 -- Сумки и пачки: ----------------------------------------------------------------------------------------------------------------------------
 
 function equipment_bag_use()
-    local karma = starvation.get_karma()
+    local karma = starvation.get_stat("karma")
     if karma < 0.5 then
         addon_devices.equipment_bag_use1()
         soundtrack.equipment_bag_comment1() -- плохой лут
@@ -912,7 +912,7 @@ function equipment_bag_use()
 end
 
 function medic_pack_use()
-    local karma = starvation.get_karma()
+    local karma = starvation.get_stat("karma")
     if karma < 0.5 then
         addon_devices.medic_pack_use1()
         soundtrack.equipment_bag_comment3() -- плохой лут
@@ -2213,7 +2213,7 @@ end
 
 -- Артефакт "Хамелеон" --------------------------------------------------------------------------------------------------------------------------------------------------------------
 function karma_level()
-    local karma = starvation.get_karma()
+    local karma = starvation.get_stat("karma")
     if karma >= 0.9 then
         return 1
     end
@@ -2277,33 +2277,6 @@ function delete_t_part()
     end
 end
 
-------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-function set_actor_karma()
-    rnd = math.random(1, 7)
-    if rnd == 1 then
-        starvation.set_karma(0.4)
-    end
-    if rnd == 2 then
-        starvation.set_karma(0.2)
-    end
-    if rnd == 3 then
-        starvation.set_karma(0.6)
-    end
-    if rnd == 4 then
-        starvation.set_karma(0.7)
-    end
-    if rnd == 5 then
-        starvation.set_karma(0.1)
-    end
-    if rnd == 6 then
-        starvation.set_karma(0.8)
-    end
-    if rnd == 7 then
-        starvation.set_karma(0.3)
-    end
-end
-
 -- Сердце ликвидатора ---------------------------------------------------------------------------------------------------------------
 
 function af_licvidator_use()
@@ -2355,41 +2328,10 @@ function script_arts_recharge()
         ogse.spawn_item_in_inv("af_watch")
     end
 end
------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-function set_start_addiction()
-    local addiction = starvation.get_addiction()
-    starvation.set_addiction(0.0)
-end
-
-function set_start_karma()
-    local karma = starvation.get_karma()
-    rnd = math.random(1, 5)
-    if rnd == 1 then
-        starvation.set_karma(0.35)
-    end
-    if rnd == 2 then
-        starvation.set_karma(0.45)
-    end
-    if rnd == 3 then
-        starvation.set_karma(0.55)
-    end
-    if rnd == 4 then
-        starvation.set_karma(0.65)
-    end
-    if rnd == 5 then
-        starvation.set_karma(0.75)
-    end
-end
 
 function glowworm_effect()
-    local pos = db.actor:position()
-    local karma = starvation.get_karma()
-    local murder = starvation.get_murder()
-    starvation.set_karma(1.0)
-    if murder > 0.02 then
-        starvation.set_murder(0)
-    end
+    starvation.set_stat("karma", 1.0)
+    starvation.set_stat("murder", 0.0)
     glowworm_level_respawn()
 end
 
@@ -2448,9 +2390,9 @@ end
 -- Повышение снайперского навыка: ----------------------------------------------------------------------------------------------
 
 function sniper_shooting()
-    local sniping = starvation.get_sniping()
+    local sniping = starvation.get_stat("sniping")
     if sniping < 1.0 then
-        starvation.add_sniping(0.05)
+        starvation.add_stat("sniping", 0.05)
     end
     if db.actor:object("wonder_doll") then
         soundtrack.wonderdoll_snipershoot_replik()
@@ -2461,9 +2403,9 @@ end
 -- Убийства (людей) вплотную из дробового оружия: ----------------------------------------------------------------------------------------------
 
 function buck_shooting()
-    local buckshoot = starvation.get_buckshoot()
+    local buckshoot = starvation.get_stat("buckshoot")
     if buckshoot < 1.0 then
-        starvation.add_buckshoot(0.2)
+        starvation.add_stat("buckshoot", 0.05)
     end
     if db.actor:object("wonder_doll") then
         soundtrack.wonderdoll_buckshoot_replik()
@@ -2475,9 +2417,9 @@ end
 
 -- "Изумруд" ----------------------
 function af_emerald_effect()
-    local addiction = starvation.get_addiction()
+    local addiction = starvation.get_stat("addiction")
     if inventory.on_belt("af_emerald") and addiction > 0 then
-        starvation.add_addiction(-0.00005)
+        starvation.add_stat("addiction", -0.00005)
     end
 end
 
@@ -2499,7 +2441,7 @@ end
 
 -- "Паук" -------------------------
 function af_spider_effect()
-    local karma = starvation.get_karma()
+    local karma = starvation.get_stat("karma")
     if inventory.on_belt("af_spider") and karma > 0.6 then
         addon.armor_art_healing()
     end
@@ -2507,7 +2449,6 @@ end
 
 function armor_art_healing()
     local suit = db.actor:item_in_slot(6)
-
     if suit then
         local condition = suit:condition()
         if condition < 0.999 and condition > 0.10 then
@@ -2518,7 +2459,7 @@ end
 
 -- "Пемза" ------------------------------
 function af_pumice_effect()
-    local karma = starvation.get_karma()
+    local karma = starvation.get_stat("karma")
     if inventory.on_belt("af_pumice") and karma > 0.6 then
         weapon_pumice_healing()
     end
@@ -2574,9 +2515,9 @@ end
 -- "Чёртов палец" ----------------------------
 
 function af_fist_effect()
-    local karma = starvation.get_karma()
+    local karma = starvation.get_stat("karma")
     if inventory.on_belt("af_fist") and karma < 0.5 then
-        starvation.set_karma(0.5)
+        starvation.set_stat("karma", 0.5)
         local sat = db.actor.satiety
         db.actor.satiety = sat - 0.1
     end
@@ -2585,7 +2526,7 @@ end
 -- "Батон" -----------------------------------
 
 function af_baton_effect()
-    local karma = starvation.get_karma()
+    local karma = starvation.get_stat("karma")
     if inventory.on_belt("af_baton") and karma > 0.5 then
         local sat = db.actor.satiety
         db.actor.satiety = sat + 0.1

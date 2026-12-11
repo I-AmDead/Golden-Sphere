@@ -41,12 +41,13 @@ function use_medkit()
 end
 
 function use_timer_medkit()
-    starvation.add_head(0.07)
-    starvation.add_left_hand(0.07)
-    starvation.add_right_hand(0.07)
-    starvation.add_tors(0.07)
-    starvation.add_left_leg(0.07)
-    starvation.add_right_leg(0.07)
+    starvation.add_stat("head", 0.05)
+    starvation.add_stat("left_hand", 0.05)
+    starvation.add_stat("right_hand", 0.05)
+    starvation.add_stat("tors", 0.07)
+    starvation.add_stat("left_leg", 0.05)
+    starvation.add_stat("right_leg", 0.05)
+
     if xr_conditions.actor_wears_forester_outfit() == true then
         local hlth = db.actor.health
         db.actor.health = hlth + 0.3
@@ -60,12 +61,13 @@ function use_medkit_army()
 end
 
 function use_timer_medkit_army()
-    starvation.add_head(0.09)
-    starvation.add_left_hand(0.09)
-    starvation.add_right_hand(0.09)
-    starvation.add_tors(0.09)
-    starvation.add_left_leg(0.09)
-    starvation.add_right_leg(0.09)
+    starvation.add_stat("head", 0.07)
+    starvation.add_stat("left_hand", 0.07)
+    starvation.add_stat("right_hand", 0.07)
+    starvation.add_stat("tors", 0.07)
+    starvation.add_stat("left_leg", 0.07)
+    starvation.add_stat("right_leg", 0.07)
+
     if xr_conditions.actor_wears_forester_outfit() == true then
         local hlth = db.actor.health
         db.actor.health = hlth + 0.3
@@ -79,12 +81,13 @@ function use_medkit_sci()
 end
 
 function use_timer_medkit_sci()
-    starvation.add_head(0.1)
-    starvation.add_left_hand(0.1)
-    starvation.add_right_hand(0.1)
-    starvation.add_tors(0.1)
-    starvation.add_left_leg(0.1)
-    starvation.add_right_leg(0.1)
+    starvation.add_stat("head", 0.1)
+    starvation.add_stat("left_hand", 0.1)
+    starvation.add_stat("right_hand", 0.1)
+    starvation.add_stat("tors", 0.1)
+    starvation.add_stat("left_leg", 0.1)
+    starvation.add_stat("right_leg", 0.1)
+
     if xr_conditions.actor_wears_forester_outfit() == true then
         local hlth = db.actor.health
         db.actor.health = hlth + 0.3
@@ -98,12 +101,12 @@ function use_bandage()
 end
 
 function use_timer_bandage()
-    starvation.add_head(0.03)
-    starvation.add_left_hand(0.03)
-    starvation.add_right_hand(0.03)
-    starvation.add_tors(0.03)
-    starvation.add_left_leg(0.03)
-    starvation.add_right_leg(0.03)
+    starvation.add_stat("head", 0.01)
+    starvation.add_stat("left_hand", 0.01)
+    starvation.add_stat("right_hand", 0.01)
+    starvation.add_stat("tors", 0.01)
+    starvation.add_stat("left_leg", 0.01)
+    starvation.add_stat("right_leg", 0.01)
 end
 
 function use_yod()

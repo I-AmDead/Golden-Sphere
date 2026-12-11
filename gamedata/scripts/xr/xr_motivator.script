@@ -412,9 +412,9 @@ function motivator_binder:death_callback(victim, who)
     -- В состоянии озверения: -------------------------------------------------------------------------------------
 
     if who and who.active_item and who:active_item() and (who:id() == db.actor:id() or who:id() == victim:id()) and has_alife_info("rage2") then
-        local murder = starvation.get_murder()
+        local murder = starvation.get_stat("murder")
         if murder < 1.0 then
-            starvation.set_murder(0.0)
+            starvation.set_stat("murder", 0.0)
         end
         db.actor.power = 1.0
         if db.actor:get_bleeding() > 0.1 then

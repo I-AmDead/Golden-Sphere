@@ -1990,7 +1990,7 @@ function agrund_flying_acid_redrik_hit()
 end
 
 function carma_high()
-    local karma = starvation.get_karma()
+    local karma = starvation.get_stat("karma")
     if karma >= 0.4 then
         return true
     end
@@ -1998,7 +1998,7 @@ function carma_high()
 end
 
 function carma_low()
-    local karma = starvation.get_karma()
+    local karma = starvation.get_stat("karma")
     if karma < 0.4 then
         return true
     end
@@ -2006,7 +2006,7 @@ function carma_low()
 end
 -----------------------------
 function carma_wery_bad()
-    local karma = starvation.get_karma()
+    local karma = starvation.get_stat("karma")
     if karma < 0.2 then
         return true
     end
@@ -2014,7 +2014,7 @@ function carma_wery_bad()
 end
 
 function carma_not_wery_bad()
-    local karma = starvation.get_karma()
+    local karma = starvation.get_stat("karma")
     if karma >= 0.2 then
         return true
     end

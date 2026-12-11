@@ -2223,7 +2223,7 @@ function abdul_wound_effect()
 end
 
 function sleep_place_use()
-    local murder = starvation.get_murder()
+    local murder = starvation.get_stat("murder")
     if murder < 0.4 then
         soundtrack.actor_sleep_place_use_snd()
         dsh_sleep.test_for_need_sleep_matras()
@@ -6501,14 +6501,14 @@ end
 -------------------------------------------------------------------------------------------------------------------------------
 
 function karma_up()
-    local murder = starvation.get_murder()
-    local karma = starvation.get_karma()
+    local murder = starvation.get_stat("murder")
+    local karma = starvation.get_stat("karma")
     if karma < 0.9 then
-        starvation.add_karma(0.3)
-    end --	прибавляем чуток к карме;
+        starvation.add_stat("karma", 0.3)
+    end
     if murder > 0.02 then
-        starvation.set_murder(0)
-    end --	зануляем совесть, чтобы можно было спокойно спать;
+        starvation.set_stat("murder", 0.0)
+    end
     if db.actor:object("wonder_doll") then
         soundtrack.wonderdoll_sucess_tip35()
         give_dolltip1()
@@ -6516,9 +6516,9 @@ function karma_up()
 end
 
 function karma_down()
-    local karma = starvation.get_karma()
+    local karma = starvation.get_stat("karma")
     if karma > 0.3 then
-        starvation.add_karma(-0.3)
+        starvation.add_stat("karma", -0.3)
     end
     if db.actor:object("wonder_doll") then
         soundtrack.wonderdoll_sucess_tip37()
@@ -6527,9 +6527,9 @@ function karma_down()
 end
 
 function karma_down2()
-    local karma = starvation.get_karma()
+    local karma = starvation.get_stat("karma")
     if karma > 0.1 then
-        starvation.add_karma(-0.1)
+        starvation.add_stat("karma", -0.1)
     end
     if db.actor:object("wonder_doll") then
         soundtrack.wonderdoll_sucess_tip37()
@@ -6890,16 +6890,15 @@ function spawn_big_condensator()
 end
 
 function spawn_bar_to_mil_lchanger()
-    ogsm_freeplay.create_level_changer(
+    level_changer.create_level_changer(
         592,
         vector():set(15.19, -4.58, 329.57),
         17985,
         1246,
+        vector():set(-334.578491210938, -25.5103607177734, 45.0102348327637),
         16231,
         1546,
-        vector():set(-334.578491210938, -25.5103607177734, 45.0102348327637),
         vector():set(0.0, 0.0, -1.0),
-        "l07_military",
         1
     )
 end
@@ -7146,9 +7145,9 @@ end
 --------------------------------------------------------------------------------------------------------------
 
 function current_level_headhunters_respawn()
-    local murder = starvation.get_murder()
+    local murder = starvation.get_stat("murder")
     if murder < 1.0 then
-        starvation.add_murder(0.02)
+        starvation.add_stat("murder", 0.02)
     end
 end
 
@@ -9635,8 +9634,8 @@ function predb_megaboar_health_think()
 end
 
 function tree_bags_unpack()
-    local karma = starvation.get_karma()
-    if karma > 0.4 then --	повезло;
+    local karma = starvation.get_stat("karma")
+    if karma > 0.4 then
         rnd = math.random(1, 10)
         if rnd == 1 then
             ogse.spawn_item_in_inv("flyaga_full")
@@ -10050,7 +10049,7 @@ function mil_freak_spawn_in()
     local obj = level_object_by_sid(8186)
     ogse.spawn_item_in_inv("mil_shtab_key", obj)
     karma_down()
-    starvation.add_murder(0.3)
+    starvation.add_stat("murder", 0.3)
 end
 
 function watch_used()

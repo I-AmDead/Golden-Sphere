@@ -1,7 +1,5 @@
 opt_eat_animations = false
 opt_wpn_recoil = false
-opt_pop_up_desc = false
-opt_autosave = true
 
 -- новое сохранение настроек
 local file_name = "script_settings.ltx" -- имя файла
@@ -12,8 +10,6 @@ function init()
     local setting_ini = ini_file(full_name, false) -- false тут нужен, значит файл будет искать как указано, без привязки к configs
     opt_eat_animations = get_bool("setting", "option_eat_animations", opt_eat_animations, setting_ini)
     opt_wpn_recoil = get_bool("setting", "option_wpn_recoil", opt_wpn_recoil, setting_ini)
-    opt_pop_up_desc = get_bool("setting", "option_pop_up_description", opt_pop_up_desc, setting_ini)
-    opt_autosave = get_bool("setting", "option_autosave", opt_autosave, setting_ini)
 end
 
 function save()
@@ -23,7 +19,5 @@ function save()
     -- пишем как обычно для ini
     setting_ini:w_bool("setting", "option_eat_animations", opt_eat_animations)
     setting_ini:w_bool("setting", "option_wpn_recoil", opt_wpn_recoil)
-    setting_ini:w_bool("setting", "option_pop_up_description", opt_pop_up_desc)
-    setting_ini:w_bool("setting", "option_autosave", opt_autosave)
     setting_ini:save() -- сохраняем
 end

@@ -36,6 +36,7 @@
             <phrase id="6">
                 <text>bar_abdul_dialog1_phrase_7</text>
                 <give_info>abdul_goto_roadbus</give_info>
+                <action>perbarsvalka.sms_timer</action>
                 <action>dialogs.break_dialog</action>
             </phrase>
         </phrase_list>

@@ -249,7 +249,7 @@ function use_mikstura()
         end
     end
 
-    local karma = starvation.get_karma()
+    local karma = starvation.get_stat("karma")
     if karma >= 0.3 then
         db.actor:give_info_portion("miksture_drink")
         ogse_st_mgr.start_timer("miksture_timer_action", 1000, "timer_actions.miksture_timer_action")
@@ -527,7 +527,7 @@ t["af_licvidator"] = function()
     local fx_particle1 = particles_object("explosions\\group_items\\expl_flash_alpha")
     local fx_particle2 = particles_object("explosions\\group_items\\expl_03_wave")
     local snd = xr_sound.get_safe_sound_object([[ambient\mon_explosion]])
-    local karma = starvation.get_karma()
+    local karma = starvation.get_stat("karma")
     db.actor:hide_weapon()
     ogse_st_mgr.start_timer("restore_weapon", 1, "xr_effects.restore_weapon")
     addon.af_licvidator_use()
@@ -803,19 +803,22 @@ t["montirovka"] = function()
 end
 
 t["vint"] = function()
-    local murder = starvation.get_murder()
-    local addiction = starvation.get_addiction()
+    local murder = starvation.get_stat("murder")
+    local addiction = starvation.get_stat("addiction")
+
     if addiction >= 0.6 then
         ogse_st_mgr.start_timer("nnarko_timer_action", 1000, "timer_actions.narko_timer_action")
         db.actor:give_info_portion("narko_addiction")
     elseif addiction < 0.6 then
-        starvation.add_addiction(0.2)
+        starvation.add_stat("addiction", 0.2)
     end
+
     db.actor:disable_info_portion("bonebreak")
     db.actor:disable_info_portion("pain")
+
     if murder > 0.02 then
-        starvation.set_murder(0)
-    end --	зануляем совесть, чтобы можно было спокойно спать;
+        starvation.set_stat("addiction", 0)
+    end
 end
 
 t["mobile_changer_33"] = function()

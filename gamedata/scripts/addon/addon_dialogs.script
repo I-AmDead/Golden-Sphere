@@ -555,7 +555,7 @@ end
 function spawn_body_habar1()
     local obj = level_object_by_sid(8183)
     if obj and obj:position():distance_to_sqr(db.actor:position()) <= 5 * 5 then
-        local karma = starvation.get_karma()
+        local karma = starvation.get_stat("karma")
         if karma >= 0.5 then
             local sobj = alife():create("body_habar1", vector():set(40.50, 1.27, 35.82), 322585, 90) -- в кустах у автобусной остановки
             local sobj_id = sobj.id
@@ -575,7 +575,7 @@ end
 function spawn_body_habar2()
     local obj = level_object_by_sid(8081)
     if obj and obj:position():distance_to_sqr(db.actor:position()) <= 5 * 5 then
-        local karma = starvation.get_karma()
+        local karma = starvation.get_stat("karma")
         if karma >= 0.5 then
             local sobj = alife():create("body_habar2", vector():set(-202.28, -19.93, -125.58), 50431, 58) -- в деревне, за погребом
             local sobj_id = sobj.id
@@ -595,7 +595,7 @@ end
 function spawn_body_habar3()
     local obj = level_object_by_sid(8082)
     if obj and obj:position():distance_to_sqr(db.actor:position()) <= 5 * 5 then
-        local karma = starvation.get_karma()
+        local karma = starvation.get_stat("karma")
         if karma >= 0.5 then
             local sobj = alife():create("body_habar3", vector():set(-9.29, 6.65, 129.08), 267902, 95) -- у ж\д моста
             local sobj_id = sobj.id
@@ -615,7 +615,7 @@ end
 function spawn_body_habar4()
     local obj = level_object_by_sid(8083)
     if obj and obj:position():distance_to_sqr(db.actor:position()) <= 5 * 5 then
-        local karma = starvation.get_karma()
+        local karma = starvation.get_stat("karma")
         if karma >= 0.5 then
             local sobj = alife():create("body_habar4", vector():set(-58.90, -19.17, -207.97), 218468, 106) -- напротив хутора, через дорогу, у камней
             local sobj_id = sobj.id
@@ -635,7 +635,7 @@ end
 function spawn_body_habar5()
     local obj = level_object_by_sid(8084)
     if obj and obj:position():distance_to_sqr(db.actor:position()) <= 5 * 5 then
-        local karma = starvation.get_karma()
+        local karma = starvation.get_stat("karma")
         if karma >= 0.5 then
             local sobj = alife():create("body_habar5", vector():set(-35.70, 2.41, 57.44), 242395, 82) -- у мельницы, под кустами
             local sobj_id = sobj.id
@@ -655,7 +655,7 @@ end
 function spawn_body_habar6()
     local obj = level_object_by_sid(8085)
     if obj and obj:position():distance_to_sqr(db.actor:position()) <= 5 * 5 then
-        local karma = starvation.get_karma()
+        local karma = starvation.get_stat("karma")
         if karma >= 0.5 then
             local sobj = alife():create("body_habar6", vector():set(-79.57, -7.30, -61.21), 186585, 76) -- рядом с вагончиком, в кустах
             local sobj_id = sobj.id
@@ -675,7 +675,7 @@ end
 function spawn_body_habar7()
     local obj = level_object_by_sid(8086)
     if obj and obj:position():distance_to_sqr(db.actor:position()) <= 5 * 5 then
-        local karma = starvation.get_karma()
+        local karma = starvation.get_stat("karma")
         if karma >= 0.5 then
             local sobj = alife():create("body_habar7", vector():set(15.99, -4.76, -85.86), 293629, 112) -- недалеко от АТП, под деревом у холма
             local sobj_id = sobj.id
@@ -695,7 +695,7 @@ end
 function spawn_body_habar8()
     local obj = level_object_by_sid(8087)
     if obj and obj:position():distance_to_sqr(db.actor:position()) <= 5 * 5 then
-        local karma = starvation.get_karma()
+        local karma = starvation.get_stat("karma")
         if karma >= 0.5 then
             local sobj = alife():create("body_habar8", vector():set(341.21, 14.64, 202.34), 585865, 146) -- в куче камней рядом с локомотивом
             local sobj_id = sobj.id
@@ -715,7 +715,7 @@ end
 function spawn_body_habar9()
     local obj = level_object_by_sid(8088)
     if obj and obj:position():distance_to_sqr(db.actor:position()) <= 5 * 5 then
-        local karma = starvation.get_karma()
+        local karma = starvation.get_stat("karma")
         if karma >= 0.5 then
             local sobj = alife():create("body_habar9", vector():set(287.74, 14.81, 8.81), 558802, 139) -- под деревом, у дороги к туннелю в ТД
             local sobj_id = sobj.id
@@ -735,7 +735,7 @@ end
 function spawn_body_habar10()
     local obj = level_object_by_sid(8182)
     if obj and obj:position():distance_to_sqr(db.actor:position()) <= 5 * 5 then
-        local karma = starvation.get_karma()
+        local karma = starvation.get_stat("karma")
         if karma >= 0.5 then
             local sobj = alife():create("body_habar10", vector():set(-94.43, 2.18, 110.96), 168332, 84) -- У туннеля с электрой, слева за камнями
             local sobj_id = sobj.id
@@ -755,7 +755,7 @@ end
 function spawn_body_habar11()
     local obj = level_object_by_sid(8142)
     if obj and obj:position():distance_to_sqr(db.actor:position()) <= 5 * 5 then
-        local karma = starvation.get_karma()
+        local karma = starvation.get_stat("karma")
         if karma >= 0.5 then
             local sobj = alife():create("body_habar11", vector():set(-201.61, -13.23, -163.23), 50382, 53) -- Деревня, на трубе разруш. дома
             local sobj_id = sobj.id
@@ -777,7 +777,7 @@ end
 function spawn_body_habar12()
     local obj = level_object_by_sid(8107)
     if obj and obj:position():distance_to_sqr(db.actor:position()) <= 5 * 5 then
-        local karma = starvation.get_karma()
+        local karma = starvation.get_stat("karma")
         if karma >= 0.5 then
             local sobj = alife():create("body_habar12", vector():set(-152.30, -2.98, 146.98), 64846, 344) -- Ложбинка у экскаватора, в одной из труб
             local sobj_id = sobj.id
@@ -797,7 +797,7 @@ end
 function spawn_body_habar14()
     local obj = level_object_by_sid(8109)
     if obj and obj:position():distance_to_sqr(db.actor:position()) <= 5 * 5 then
-        local karma = starvation.get_karma()
+        local karma = starvation.get_stat("karma")
         if karma >= 0.5 then
             local sobj = alife():create("body_habar14", vector():set(-102.41, -1.23, -224.53), 111112, 271) -- Кладбище техники, в кузове ЗИЛ-а
             local sobj_id = sobj.id
@@ -817,7 +817,7 @@ end
 function spawn_body_habar15()
     local obj = level_object_by_sid(8110)
     if obj and obj:position():distance_to_sqr(db.actor:position()) <= 5 * 5 then
-        local karma = starvation.get_karma()
+        local karma = starvation.get_stat("karma")
         if karma >= 0.5 then
             local sobj = alife():create("body_habar15", vector():set(-56.20, 19.41, 103.51), 173668, 332) -- На куче с аномальной зоной, в хреновине с трубой
             local sobj_id = sobj.id
@@ -845,7 +845,7 @@ end
 function spawn_body_habar17()
     local obj = level_object_by_sid(8112)
     if obj and obj:position():distance_to_sqr(db.actor:position()) <= 5 * 5 then
-        local karma = starvation.get_karma()
+        local karma = starvation.get_stat("karma")
         if karma >= 0.5 then
             local sobj = alife():create("body_habar17", vector():set(-49.66, 0.39, 54.93), 142238, 334) -- Слева от входа в ангар, в строит. мусоре
             local sobj_id = sobj.id
@@ -865,7 +865,7 @@ end
 function spawn_body_habar18()
     local obj = level_object_by_sid(8196)
     if obj and obj:position():distance_to_sqr(db.actor:position()) <= 5 * 5 then
-        local karma = starvation.get_karma()
+        local karma = starvation.get_stat("karma")
         if karma >= 0.5 then
             local sobj = alife():create("body_habar18", vector():set(9.55, 0.39, 245.40), 288694, 179) -- Рядом с фермой, под сухими кустами
             local sobj_id = sobj.id
@@ -885,7 +885,7 @@ end
 function spawn_body_habar19()
     local obj = level_object_by_sid(8199)
     if obj and obj:position():distance_to_sqr(db.actor:position()) <= 5 * 5 then
-        local karma = starvation.get_karma()
+        local karma = starvation.get_stat("karma")
         if karma >= 0.5 then
             local sobj = alife():create("body_habar19", vector():set(57.65, 1.77, 375.01), 344510, 196) -- Рядом с дорогой на КПП, за пнем
             local sobj_id = sobj.id
@@ -905,7 +905,7 @@ end
 function spawn_body_habar20()
     local obj = level_object_by_sid(8200)
     if obj and obj:position():distance_to_sqr(db.actor:position()) <= 5 * 5 then
-        local karma = starvation.get_karma()
+        local karma = starvation.get_stat("karma")
         if karma >= 0.5 then
             local sobj = alife():create("body_habar20", vector():set(123.39, 6.68, 341.32), 427195, 233) -- На дереве рядом с убежищем, что на Кордоне
             local sobj_id = sobj.id
@@ -925,7 +925,7 @@ end
 function spawn_body_habar21()
     local obj = level_object_by_sid(8201)
     if obj and obj:position():distance_to_sqr(db.actor:position()) <= 5 * 5 then
-        local karma = starvation.get_karma()
+        local karma = starvation.get_stat("karma")
         if karma >= 0.5 then
             local sobj = alife():create("body_habar21", vector():set(181.51, 6.78, 294.17), 484335, 238) -- Под кустом на холме, рядом с вертом и электрой
             local sobj_id = sobj.id
@@ -945,7 +945,7 @@ end
 function spawn_body_habar22()
     local obj = level_object_by_sid(8208)
     if obj and obj:position():distance_to_sqr(db.actor:position()) <= 5 * 5 then
-        local karma = starvation.get_karma()
+        local karma = starvation.get_stat("karma")
         if karma >= 0.5 then
             local sobj = alife():create("body_habar22", vector():set(164.23, -7.76, 20.10), 468182, 137) -- под большим деревом за АТП
             local sobj_id = sobj.id
@@ -965,7 +965,7 @@ end
 function spawn_body_habar23()
     local obj = level_object_by_sid(8304)
     if obj and obj:position():distance_to_sqr(db.actor:position()) <= 5 * 5 then
-        local karma = starvation.get_karma()
+        local karma = starvation.get_stat("karma")
         if karma >= 0.5 then
             local sobj = alife():create("body_habar23", vector():set(106.83, 9.51, 156.65), 270878, 364) -- на втором ярусе разрушенного 3-этажн. здания
             local sobj_id = sobj.id
@@ -985,7 +985,7 @@ end
 function spawn_body_habar24()
     local obj = level_object_by_sid(8305)
     if obj and obj:position():distance_to_sqr(db.actor:position()) <= 5 * 5 then
-        local karma = starvation.get_karma()
+        local karma = starvation.get_stat("karma")
         if karma >= 0.5 then
             local sobj = alife():create("body_habar24", vector():set(167.91, -3.57, 128.69), 320535, 375) -- Под деревом у болотца, что по дороге в Долину
             local sobj_id = sobj.id
@@ -1005,7 +1005,7 @@ end
 function spawn_body_habar25()
     local obj = level_object_by_sid(8306)
     if obj and obj:position():distance_to_sqr(db.actor:position()) <= 5 * 5 then
-        local karma = starvation.get_karma()
+        local karma = starvation.get_stat("karma")
         if karma >= 0.5 then
             local sobj = alife():create("body_habar25", vector():set(-167.73, 4.38, 8.06), 33522, 308) -- на локомотиве у входа в тоннель
             local sobj_id = sobj.id
@@ -1025,7 +1025,7 @@ end
 function spawn_body_habar26()
     local obj = level_object_by_sid(8307)
     if obj and obj:position():distance_to_sqr(db.actor:position()) <= 5 * 5 then
-        local karma = starvation.get_karma()
+        local karma = starvation.get_stat("karma")
         if karma >= 0.5 then
             local sobj = alife():create("body_habar26", vector():set(-208.66, 0.39, -35.39), 23177, 307) -- в трубе по дороге на АГРО
             local sobj_id = sobj.id
@@ -1107,7 +1107,7 @@ end
 function spawn_body_habar38()
     local obj = level_object_by_sid(8647)
     if obj and obj:position():distance_to_sqr(db.actor:position()) <= 5 * 5 then
-        local karma = starvation.get_karma()
+        local karma = starvation.get_stat("karma")
         if karma >= 0.5 then
             local sobj = alife():create("body_habar38", vector():set(-208.40, 32.09, 279.03), 618126, 2873) -- на утёсе у входа в пещеру недалеко от палатки
             local sobj_id = sobj.id
@@ -1133,7 +1133,7 @@ end
 function spawn_body_habar40()
     local obj = level_object_by_sid(8859)
     if obj and obj:position():distance_to_sqr(db.actor:position()) <= 5 * 5 then
-        local karma = starvation.get_karma()
+        local karma = starvation.get_stat("karma")
         if karma >= 0.5 then
             local sobj = alife():create("body_habar40", vector():set(332.51, -46.77, -150.26), 82391, 2086) -- лес на Радаре, под камнями у верта.
             local sobj_id = sobj.id
@@ -3389,17 +3389,16 @@ function spawn_x18doctors_trap_zone()
 end
 
 function spawn_x18exit()
-    ogsm_freeplay.create_level_changer(
+    level_changer.create_level_changer(
         8475,
         vector():set(-1.54, 16.31, -13.64),
         2388,
         1129,
+        vector():set(122.86351776123, -2.86983823776245, -255.919952392578),
         320180,
         812,
-        vector():set(122.86351776123, -2.86983823776245, -255.919952392578),
         vector():set(0.0, 0.0, -1.0),
-        "l04_darkvalley",
-        2
+        1
     )
     release_x18turrets()
 end
@@ -3831,7 +3830,7 @@ function fotocamera_out(first_speaker, second_speaker)
 end
 
 function spawn_garb_klim_habar()
-    local karma = starvation.get_karma()
+    local karma = starvation.get_stat("karma")
     if karma >= 0.5 then
         local sobj = alife():create("garb_klim_habar", vector():set(206.40, -0.83, 165.96), 347155, 378) -- в кустах у перехода на ТД
         local sobj_id = sobj.id
@@ -4182,7 +4181,7 @@ function army_receiver_in(first_speaker, second_speaker)
 end
 
 function karma_low()
-    local karma = starvation.get_karma()
+    local karma = starvation.get_stat("karma")
     if karma < 0.5 then
         return true
     else
@@ -4191,7 +4190,7 @@ function karma_low()
 end
 
 function karma_high()
-    local karma = starvation.get_karma()
+    local karma = starvation.get_stat("karma")
     if karma >= 0.5 then
         return true
     else
@@ -4527,7 +4526,7 @@ function give_reductor(first_speaker, second_speaker)
 end
 
 function spawn_exit_to_bar()
-    ogsm_freeplay.create_level_changer(8980, vector():set(-15.13, 1.15, 290.03), 163658, 258, 86991, 1289, vector():set(386.98, 10.11, -434.53), vector():set(0.0, 0.0, -1.0), "l05_bar", 2)
+    level_changer.create_level_changer(8980, vector():set(-15.13, 1.15, 290.03), 163658, 258, vector():set(386.98, 10.11, -434.53), 86991, 1289, vector():set(0.0, 0.0, -1.0), 1)
 end
 
 -- Мы в Баре: ------------------------------------------------------------------------------------------------------------
@@ -5897,7 +5896,7 @@ end
 
 function faint_man1habar_spawn1()
     if db.actor:dont_has_info("deadmask_task1") then
-        local karma = starvation.get_karma()
+        local karma = starvation.get_stat("karma")
         if karma >= 0.5 then
             local sobj = alife():create("faint_man1_habar", vector():set(-112.71, 8.09, 74.46), 143669, 81)
             local sobj_id = sobj.id
@@ -6081,18 +6080,17 @@ function all_guard_yan_burers_dead()
 end
 
 function spawn_yan_to_x16lchanger()
-    ogsm_freeplay.create_level_changer(
+    level_changer.create_level_changer(
         8701,
         vector():set(-6.63, -8.93, -13.70),
         38975,
         1461, -- позиция создаваемого перехода
+        vector():set(113.76, 4.78, -13.25), -- позиция после перехода
         7057, -- lvertex после перехода
         1544, -- gvertex после перехода
-        vector():set(113.76, 4.78, -13.25), -- позиция после перехода
         vector():set(0.0, 0.0, -1.0), -- направление взгляда после перехода
-        "l08u_brainlab", -- уровень после перехода
         0
-    ) --	если 1, то без запроса, если 0, то с запросом.
+    )
 end
 
 function release_yan_zavod_guard_burers()
