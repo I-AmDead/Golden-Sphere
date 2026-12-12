@@ -141,60 +141,38 @@ function on_hit(obj, amount, local_direction, who, bone_index)
         end
 
         -- Арбалет: ----------------------------
-        if who and who.active_item and who:active_item() and who:active_item():section() == "wpn_crossbow" then
-            addon_dialogs.rad_crossbow_seek_effect()
-        end
+        if who and who.active_item and who:active_item() then
+            if who:active_item():section() == "wpn_crossbow" then
+                addon_dialogs.rad_crossbow_seek_effect()
+            end
 
-        -- Пси-винтовка: ----------------------------
-        if who and who.active_item and who:active_item() and who:active_item():section() == "wpn_psy" then
-            if db.actor.psy_health > 0.45 then
-                h.type = hit.telepatic
-                h.power = psy_pwr
+            if who:active_item():section() == "wpn_psy" then -- Пси-винтовка
+                if db.actor.psy_health > 0.2 then
+                    h.type = hit.telepatic
+                    h.power = psy_pwr
+                    h.impulse = 0
+                    h.draftsman = db.actor
+                    h.bone = "bip01_spine"
+                    h.direction = vector():set(0, 0, 0)
+                    db.actor:hit(h)
+                    starvation.add_stat("head", -(amount * 0.4))
+                    return
+                else
+                    db.actor:give_info_portion("actor_psy_death")
+                    db.actor:kill(db.actor)
+                end
+            elseif who:active_item():section() == "wpn_laser" then -- Лазер
+                h.type = hit.burn
+                h.power = 0.25
                 h.impulse = 0
                 h.draftsman = db.actor
-                h.bone = "bip01_spine" --	должна учитываться защита комбеза
+                h.bone = "bip01_spine"
                 h.direction = vector():set(0, 0, 0)
                 db.actor:hit(h)
+                addon.laser_hit_effect()
                 starvation.add_stat("head", -(amount * 0.4))
-            elseif db.actor.psy_health < 0.45 then
-                if db.actor:dont_has_info("actor_psy_death") then
-                    db.actor:give_info_portion("actor_psy_death")
-                end
-                db.actor:kill(db.actor)
+                return
             end
-        end
-
-        -- Лазер: ----------------------------
-        if who and who.active_item and who:active_item() and who:active_item():section() == "wpn_laser" then
-            h.type = hit.burn
-            h.power = 0.25
-            h.impulse = 0
-            h.draftsman = db.actor
-            h.bone = "bip01_spine" --	должна учитываться защита комбеза
-            h.direction = vector():set(0, 0, 0)
-            db.actor:hit(h)
-            addon.laser_hit_effect()
-            starvation.add_stat("head", -(amount * 0.4))
-        end
-
-        -- Огнестрел общий(по методу исключения) ----------------------------
-        if
-            who
-            and who.active_item
-            and who:active_item()
-            and IsStalker(who)
-            and who:active_item():section() ~= "wpn_psy"
-            and who:active_item():section() ~= "wpn_laser"
-            and who:active_item():section() ~= "wpn_crossbow"
-        then
-            h.type = hit.fire_wound
-            h.power = 0.5 * hit_diff
-            h.impulse = 0
-            h.draftsman = db.actor
-            h.direction = db.actor:position():sub(who:position())
-            h.bone = "bip01_spine" -- должна учитываться защита комбеза
-            db.actor:hit(h)
-            starvation.add_stat("head", -(amount * 0.4))
         end
 
         -- Экспериментальный костюм: --------------------------------------------------------------------
