@@ -1,0 +1,72 @@
+[trash_object]
+class                                    = O_PHYS_S
+remove_time                              = 60
+cform                                    = skeleton
+script_binding                           = bind_trash.init
+
+throw_offset_x                           = -0.1
+throw_offset_y                           = 0.2
+
+throw_dir                                = right
+
+throw_impulse_z                          = 50
+throw_impulse_y                          = 0.05
+
+keep_visual                              = true
+
+[conserva_trash]:trash_object
+visual                                   = gwr\equipment\conserva\conserva_trash.ogf
+
+throw_dir                                = left
+
+throw_offset_y                           = -0.5
+throw_offset_x                           = 0.2
+throw_offset_z                           = 0.6
+
+throw_impulse_z                          = 1
+
+[energy_drink_trash]:trash_object
+visual                                   = gwr\equipment\energy_drink\energy_drink_trash.ogf
+
+break_particles                          = explosions\explosion_bottle
+break_sound                              = material\bottle\collide\bottle_break_1
+
+throw_impulse_z                          = 6.0
+
+[kefir_trash]:trash_object
+visual                                   = gwr\equipment\kefir\kefir_trash.ogf
+
+break_particles                          = explosions\explosion_bottle
+break_sound                              = material\bottle\collide\bottle_break_1
+
+throw_impulse_z                          = 25.0
+
+[antirad_trash]:trash_object
+visual                                   = gwr\equipment\antirad\antirad_trash.ogf
+
+throw_offset_y                           = -0.6
+throw_offset_x                           = -0.2
+throw_offset_z                           = -0.6
+
+throw_impulse_y                          = -9
+throw_impulse_z                          = 18
+
+[medkit_trash]:trash_object
+visual                                   = gwr\equipment\medkit\medkit_trash.ogf
+
+throw_offset_y                           = -0.6
+throw_offset_x                           = -0.2
+throw_offset_z                           =  0.6
+
+throw_impulse_y                          = -9
+throw_impulse_z                          = 18
+
+[bandage_trash]:trash_object
+visual                                   = gwr\equipment\bandage\bandage_trash.ogf
+
+throw_offset_y                           = -0.6
+throw_offset_x                           = -0.2
+throw_offset_z                           = -0.6
+
+throw_impulse_y                          = -9
+throw_impulse_z                          = 18
