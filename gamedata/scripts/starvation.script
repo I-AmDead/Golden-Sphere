@@ -33,21 +33,3 @@ end
 function add_stat(name, amount)
     stats[name] = math.clamp(stats[name] + amount, 0.0, 1.0)
 end
-
-function on_chahge()
-    -- Запускаем эффекты при достижении нужных значений.
-
-    if stats.addiction > 0.5 then
-        get_hud():AddCustomStatic("addiction", true)
-
-        if db.actor:dont_has_info("narko_addiction") then
-            db.actor:give_info_portion("narko_addiction")
-        end
-    else
-        get_hud():RemoveCustomStatic("addiction", true)
-
-        if has_alife_info("narko_addiction") then
-            db.actor:disable_info_portion("narko_addiction")
-        end
-    end
-end
