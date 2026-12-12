@@ -361,32 +361,32 @@ function on_hit(obj, amount, local_direction, who, bone_index)
             local stat, resist, anim
 
             if bone_index < 5 then
-                str = " попадание в левую ногу "
+                str = game.translate_string("message_hit_left_leg")
                 stat = "left_leg"
                 resist = xr_conditions.actor_wears_legs_resist
                 anim = "camera_effects\\hit_back_left.anm"
             elseif bone_index < 9 then
-                str = " попадание в правую ногу "
+                str = game.translate_string("message_hit_right_leg")
                 stat = "right_leg"
                 resist = xr_conditions.actor_wears_legs_resist
                 anim = "camera_effects\\hit_back_right.anm"
             elseif bone_index < 11 then
-                str = " попадание в туловище "
+                str = game.translate_string("message_hit_torso")
                 stat = "tors"
                 resist = xr_conditions.actor_wears_torso_resist
                 anim = "camera_effects\\hit_front.anm"
             elseif bone_index < 18 then
-                str = " попадание в голову "
+                str = game.translate_string("message_hit_head")
                 stat = "head"
                 resist = xr_conditions.actor_wears_head_resist
                 anim = "camera_effects\\head_shot.anm"
             elseif bone_index < 31 then
-                str = " попадание в левую руку "
+                str = game.translate_string("message_hit_left_arm")
                 stat = "left_hand"
                 resist = xr_conditions.actor_wears_arms_resist
                 anim = "camera_effects\\hit_front_left.anm"
             elseif bone_index < 40 then
-                str = " попадание в правую руку "
+                str = game.translate_string("message_hit_right_arm")
                 stat = "right_hand"
                 resist = xr_conditions.actor_wears_arms_resist
                 anim = "camera_effects\\hit_front_right.anm"
